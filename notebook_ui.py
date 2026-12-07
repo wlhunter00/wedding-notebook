@@ -124,6 +124,14 @@ def venue_details(html):
 
 def polish_page(doc, path):
     """Fold secondary homepage prose without replacing the app owner's copy."""
+    # Model-generated research tables need the same contained scrolling as
+    # imported tables. Keep every cell and source link unchanged.
+    for table in doc.select('table'):
+        if table.find_parent(class_='scroll') is None:
+            table.wrap(doc.new_tag('div', attrs={
+                'class': 'scroll', 'tabindex': '0',
+                'aria-label': 'Table, scroll horizontally',
+            }))
     comparison_section = doc.select_one('.venue-comparison')
     if comparison_section and path != '/':
         prefix = list(comparison_section.previous_siblings)
