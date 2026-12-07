@@ -122,12 +122,13 @@ for filename, path, title, group in research:
 
 # Link venue names to source-backed URLs, never guessed addresses.
 venue_links = json.loads((ROOT/'content/venue-links.json').read_text())
+location_links = {'Central/inland OC': '/destinations/centralinland-orange-county/', 'Hamptons / South Fork': '/destinations/hamptons/'}
 for page in pages.values():
     for row in page['body'].select('tr'):
         cells = row.find_all('td',recursive=False)
         if not cells or cells[0].find('a'): continue
         name = cells[0].get_text(' ',strip=True)
-        url = next((url for key,url in venue_links.items() if key.casefold() in name.casefold()), None)
+        url = next((url for key,url in (venue_links | location_links).items() if key.casefold() in name.casefold()), None)
         headers = row.find_parent('table').find_all('th')
         is_venue_table = headers and headers[0].get_text(' ',strip=True) == 'Venue'
         if not url and is_venue_table:
@@ -198,6 +199,40 @@ base_style = audit.style.string
 
 for path, page in pages.items():
     doc = page['body']
+    # Names in recommendations, examples, corrections, and source titles matter
+    # just as much as names in table cells. Leave existing citations untouched.
+    names = dict(venue_links)
+    if path in ['/venues/milan/', '/destinations/como/']:
+        names['Four Seasons'] = names['Four Seasons Hotel Milano']
+        names['Park Hyatt'] = names['Park Hyatt Milan']
+    elif path == '/destinations/kyoto/':
+        names['Four Seasons'] = names['Four Seasons Hotel Kyoto']
+        names['Park Hyatt'] = names['Park Hyatt Kyoto']
+        names['Ritz-Carlton'] = names['The Ritz-Carlton Kyoto']
+    if path == '/destinations/la-jolla/':
+        names['The Lodge'] = names['The Lodge at Torrey Pines']
+    if path == '/venues/':
+        names['Wall Street'] = names['Cipriani 42nd']
+        names['25 Broadway'] = names['Cipriani 42nd']
+    normalized = {name.replace('’', "'").casefold(): url for name,url in names.items()}
+    expressions = [re.escape(name.replace('’', "'")).replace("'", "['’]") for name in sorted(names,key=len,reverse=True)]
+    venue_pattern = re.compile(r'(?<!\w)(?:' + '|'.join(expressions) + r')(?!\w)', re.IGNORECASE)
+    for node in list(doc.find_all(string=True)):
+        if node.find_parent(['a','script','style','code','button']): continue
+        value = str(node)
+        matches = list(venue_pattern.finditer(value))
+        if not matches: continue
+        fragments = []
+        position = 0
+        for match in matches:
+            fragments.append(value[position:match.start()])
+            link = doc.new_tag('a', href=normalized[match.group().replace('’', "'").casefold()])
+            link['class'] = ['venue-link']
+            link.string = match.group()
+            fragments.append(link)
+            position = match.end()
+        fragments.append(value[position:])
+        node.replace_with(*fragments)
     for link in doc.select('a[href]'):
         href = link['href']
         if href.startswith('#'):
