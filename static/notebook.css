@@ -7,7 +7,7 @@
   --status-no-bg: #f0ded9;
   --status-no-fg: #893f34;
 }
-.page-content a { overflow-wrap: anywhere; }
+.page-content { overflow-wrap: anywhere; }
 summary { min-height: 44px; padding-block: 10px; }
 body:has(.venue-comparison) .page { max-width: 1320px; }
 body:has(.venue-comparison) .page-header { margin-bottom: 16px; }
