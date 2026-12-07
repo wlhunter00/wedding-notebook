@@ -203,7 +203,16 @@
     "cost_table": 2,
     "cost_kind": "reported",
     "bare_cost_thousands": true,
-    "url": "/research/curated/la-jolla/"
+    "url": "/research/curated/la-jolla/",
+    "overrides": {
+      "la-valencia": {"official_url": "https://www.lavalencia.com/weddings-events/venues"},
+      "scripps-seaside-forum": {"official_url": "https://scripps.ucsd.edu/about/venues/seaside-forum"},
+      "the-lodge-at-torrey-pines": {"official_url": "https://www.lodgetorreypines.com/wedding-venues"},
+      "estancia-la-jolla": {"official_url": "https://www.estancialajolla.com/la-jolla-wedding-venues/"},
+      "rancho-valencia": {"official_url": "https://ranchovalencia.com/san-diego-weddings/venues/"},
+      "la-jolla-woman-s-club": {"official_url": "https://lajollawomansclub.org/weddings"},
+      "lauberge-del-mar": {"official_url": "https://www.laubergedelmar.com/weddings/"}
+    }
   },
   {
     "id": "manhattan",
