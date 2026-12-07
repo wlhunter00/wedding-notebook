@@ -20,3 +20,9 @@ Build dependencies are Beautiful Soup and Mistune. The production server uses th
 Replace a research file under `content/`, run the build and verification, commit, start the next production version on a different port, and redeploy the same App name `wedding-notebook`. Keep this managing session available: archiving or ending it takes its App offline.
 
 The original single-page Wedding Cost Audit remains managed by its original session and is not overwritten. No remote repository was supplied or created; version history lives in this local git repository, and a portable source archive accompanies the handoff.
+
+## Verification and link research
+
+`verify.py` checks every internal page/anchor/asset reference, every retained original audit table’s exact cell values, comparison-to-destination links, venue-name links, and the original source URL set. Sorting and column resizing use the final audit’s original script unchanged. The deployed home and comparison layouts were visually inspected; a recorded end-to-end test was not requested.
+
+Official-venue-link discovery used four searches on the Exa MCP integration: a combined NYC/Long Island venue search; Gotham Hall; Crescent Beach Club and Wölffer; and Glasshouse Chelsea specifically (not the larger Hell’s Kitchen venue). No built-in web search was used, and no cost estimates were changed. The Glasshouse search exposed a conflicting current capacity, now explicitly noted on the 200-guest shortlist.
