@@ -21,6 +21,8 @@ Replace a research file under `content/`, run the build and verification, commit
 
 The original single-page Wedding Cost Audit remains managed by its original session and is not overwritten. No remote repository was supplied or created; version history lives in this local git repository, and a portable source archive accompanies the handoff.
 
+`content/front-runners.json` maintains the current regional favorites. The overview, planning notes, and matching destination pages show these consistently with direct venue links; they are shortlist preferences, not bookings or final location decisions.
+
 ## Verification and link research
 
 `verify.py` checks every internal page/anchor/asset reference, every retained original audit table’s exact cell values, comparison-to-destination links, venue-name links, and the original source URL set. Sorting and column resizing use the final audit’s original script unchanged. The deployed home and comparison layouts were visually inspected; a recorded end-to-end test was not requested.

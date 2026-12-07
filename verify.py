@@ -80,6 +80,12 @@ for path,url in [('/venues/milan/','https://www.fourseasons.com/milan/weddings/v
         if link.get_text(strip=True)=='Four Seasons' and link['href']!=url:
             errors.append(f'Four Seasons links to wrong city: {path}')
 
+for favorite in json.loads((ROOT/'content/front-runners.json').read_text()):
+    for path in ['/', '/plan/', favorite['destination']]:
+        notice=docs[path].select_one('.page-content .front-runner-notice')
+        if not notice or not any(link.get('href')==favorite['url'] and favorite['name'] in link.get_text() for link in notice.find_all('a')):
+            errors.append(f'Front-runner missing or not directly linked: {favorite["name"]} on {path}')
+
 source_links={a['href'] for a in source.select('#sources a[href]')}
 library_links={a['href'] for a in docs['/sources/'].select('#sources a[href]')}
 if not source_links.issubset(library_links): errors.append('Original source citation removed or changed')

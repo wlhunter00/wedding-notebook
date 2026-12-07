@@ -14,6 +14,7 @@ OUT = ROOT / 'dist'
 OUT.mkdir(exist_ok=True)
 shutil.copytree(ROOT / 'static', OUT / 'assets', dirs_exist_ok=True)
 audit = BeautifulSoup((ROOT / 'content/audit.html').read_text(), 'html.parser')
+front_runners = json.loads((ROOT / 'content/front-runners.json').read_text())
 pages = {}
 anchors = {}
 
@@ -87,12 +88,13 @@ for area_index, (id, title) in enumerate([('socal-downtown-los-angeles','Downtow
         nodes.append(str(sibling))
     url = '/destinations/' + id.removeprefix('socal-') + '/'
     add(url,title,'Southern California',''.join(nodes), 'Venue fit, published pricing, and the original source links.')
-    if id == 'socal-temecula-wine-country':
-        pages[url]['body'].insert(0, BeautifulSoup('<aside class="notice"><p class="eyebrow">Your Temecula front-runner</p><p><strong><a href="https://www.pontewinery.com/wedding-weekend/">Ponte Winery & Vineyard Inn ↗</a></strong></p><p>Will’s pick for Temecula. A regional favorite, not a booking or a final destination decision.</p></aside>','html.parser'))
     for el in pages[url]['body'].select('[id]'): anchors[el['id']] = url
     area_cards += f'<a class="area-link" href="{url}">{escape(title)} →</a>'
     # The overview keeps the full budget model but moves these venue tables to focused pages.
 socal_page = pages['/destinations/socal/']['body']
+for favorite in front_runners:
+    notice = f'<aside class="notice front-runner-notice"><p class="eyebrow">Your {escape(favorite["area"])} front-runner</p><p><strong><a href="{escape(favorite["url"])}">{escape(favorite["name"])} ↗</a></strong></p><p>{escape(favorite["note"])}</p></aside>'
+    pages[favorite['destination']]['body'].insert(0, BeautifulSoup(notice,'html.parser'))
 venue_heading = socal_page.find(id='socal-venue-shortlist')
 for sibling in list(venue_heading.next_siblings):
     sibling.extract()
@@ -168,7 +170,7 @@ home += card('/destinations/', 'Explore destinations', 'Coast, city, wine countr
 home += card('/venues/', 'Find a room that fits', 'Venue notes for a larger celebration, plus a closer look at Milan.', '03 / The practical details')
 home += card('/research/', 'Follow the research', 'The source library, corrections, and the assumptions behind every estimate.', '04 / The fine print')
 home += '''</div></section><section class="home-section"><div class="section-heading"><h2>Where things stand</h2><a href="/plan/">Planning notes →</a></div><div class="status-grid"><div><span>Guest count</span><strong>100–250</strong><small>Exploring, not decided</small></div><div><span>Location & date</span><strong>Still open</strong><small>Room for the right place</small></div><div><span>Budget</span><strong>Not set yet</strong><small>Comparing the possibilities</small></div></div></section><aside class="quiet-note">All costs are planning estimates, not live quotes. Research dates and source links stay with the notes. <a href="/method/">How to read the numbers →</a></aside>'''
-home += '<aside class="quiet-note"><strong>A Temecula favorite:</strong> Will’s front-runner is <a href="/destinations/temecula-wine-country/">Ponte Winery & Vineyard Inn</a>. <a href="https://www.pontewinery.com/wedding-weekend/">Open Ponte’s wedding page ↗</a></aside>'
+home += '<aside class="quiet-note front-runner-notice"><strong>Current front-runners:</strong> ' + '; '.join(f'<a href="{escape(item["url"])}">{escape(item["name"])}</a> in {escape(item["area"])}' for item in front_runners) + '. <a href="/plan/">Shortlist notes →</a></aside>'
 add('/', 'Our wedding notebook', 'Home', home)
 
 location_body = '<p class="lead">A smaller page for every possibility. Choose a region, then go a little deeper.</p><div class="jump-links">' + ''.join(f'<a href="#{slug(r)}">{r}</a>' for r in ['California','New York','Europe','Japan']) + '</div>'
@@ -188,7 +190,7 @@ for url, title, desc in [('/method/','How the estimates work','Scope, currencies
 add('/research/','Research & sources','Research',research_body+'</div>')
 
 plan = '''<p class="lead">A clear record of what is open, what matters, and what comes next.</p><section><h2>Still open</h2><p>No location, date, season, budget, or guest count has been decided. The current exploration is roughly 100 to 250 attending guests.</p></section><section><h2>What matters so far</h2><ul><li>Family is in Ridgefield, Connecticut, so East Coast access matters.</li><li>In the LA area, start with the water or wine country: Malibu, Temecula, and the Orange County coast.</li><li>Hudson Valley is off the list because a close friend is marrying there. New York suburbs, Long Island, and New Jersey remain open.</li></ul></section><section><h2>Make the next comparison useful</h2><ol><li>Pick a guest-count scenario in <a href="/compare/">Compare budgets</a>.</li><li>Open a few <a href="/destinations/">destination pages</a> and compare guest travel, not just the wedding-day total.</li><li>For venues, confirm seated dinner <em>with dancing</em> and the same-sized rain backup.</li><li>Before requesting a quote, choose the same scope: date options, headcount, minimums, room fees, food and bar, rentals, tax, administration, and gratuity.</li></ol><p>No vendor will be contacted without an approved draft.</p></section><aside class="quiet-note">This notebook organizes the research. To add a decision or update a page, <a href="https://app.devin.ai/sessions/88ae85f283364c2183a7dd95b9522d80">request a change</a>.</aside>'''
-plan = '<aside class="notice"><p class="eyebrow">Current shortlist lead</p><p><strong><a href="https://www.pontewinery.com/wedding-weekend/">Ponte Winery & Vineyard Inn</a></strong> is Will’s pick for Temecula. This is a regional front-runner, not a booking or a final location decision. <a href="/destinations/temecula-wine-country/">See the Temecula notes →</a></p></aside>' + plan
+plan = '<aside class="notice front-runner-notice"><p class="eyebrow">Current front-runners</p><ul>' + ''.join(f'<li><strong><a href="{escape(item["url"])}">{escape(item["name"])}</a></strong> — {escape(item["note"])} <a href="{escape(item["destination"])}">{escape(item["area"])} notes →</a></li>' for item in front_runners) + '</ul></aside>' + plan
 add('/plan/','Planning notes','Planning',plan)
 add('/search/','Search the notebook','Search','<p class="lead">Find a place, a venue, or a detail in the research.</p><form class="search-form" action="/search/"><label for="query">Search all pages</label><div><input id="query" name="q" type="search" placeholder="Try Malibu, 200 guests, or rain backup" autocomplete="off"><button class="primary">Search</button></div></form><p id="search-status" role="status"></p><div id="search-results" class="search-results"></div>')
 
