@@ -104,6 +104,8 @@ if not source_links.issubset(library_links): errors.append('Original source cita
 # Newly supplied venue research must retain every figure, table, and source.
 markdown=mistune.create_markdown(escape=False, plugins=['table','strikethrough','url'])
 for filename, path in [('foundry-research.md','/venues/the-foundry/'),('tavern-on-the-green.md','/venues/tavern-on-the-green/')]:
+    if not docs[path].select_one('.related a[href="/research/"]'):
+        errors.append(f'Original venue related-navigation missing: {path}')
     raw=(ROOT/'content'/filename).read_text()
     raw=re.sub(r'^---\n.*?\n---\n','',raw,flags=re.S)
     raw=re.sub(r'^# .*\n','',raw,count=1)

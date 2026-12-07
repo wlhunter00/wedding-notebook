@@ -17,6 +17,9 @@ def identity(value):
     return re.sub(r'[^a-z0-9]+', '', value)
 
 def venue_id(name):
+    # Keep the historical URL and one identity after the Tre Posti rebrand.
+    if 'brindare' in name.casefold():
+        return 'tre-posti'
     name = name.split(' | ')[0].split('(')[0].strip()
     name = re.sub(r'\s+[—–]\s+Luxury.*$', '', name)
     key = identity(name)

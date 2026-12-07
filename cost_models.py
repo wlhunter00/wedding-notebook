@@ -32,10 +32,45 @@ def florence_models(inputs):
     return out
 
 
+def brindare_models(inputs, venue):
+    """Current official venue inputs + unchanged, sourced Napa vendor allowances."""
+    out = {}
+    gross = (1 + inputs['service_rate']) * (1 + inputs['tax_rate'])
+    for guests in inputs['guests']:
+        g = str(guests)
+        bartenders = inputs['bartender_usd_per_50'] * ((guests + 49) // 50)
+        totals = [round((inputs['site_usd'] + max(guests * food, inputs['food_minimum_usd']) + bartenders) * gross
+                        + rentals * (1 + inputs['tax_rate']) + vendors + transport)
+                  for food, rentals, vendors, transport in zip(inputs['food_per_guest_usd'], inputs['rental_top_up_usd'], inputs['vendors_usd'], inputs['transport_usd'])]
+        old = venue['reported_costs'][g]
+        out[g] = {
+            'low': totals[0], 'middle': totals[1], 'high': totals[2],
+            'original': f'{old["text"]} · historical Tre Posti wedding-day model; retained, not a current quote',
+            'adjustments': [
+                f'Current official-packet scenario: {inputs["scenario"]}; no season/date is selected. Replace the old $5k/$10k/$15k gross site allowances with $13,500 plus 22% service and the packet’s 8.25% tax. Use max({guests} × $145/$200/$260 food/bar allowance, $22,500 published F&B floor), not floor plus menu spend. The old food/bar/staff line remains a model, not a quoted package.',
+                f'Itemize the packet’s required $300-per-50 bartender fee: ${bartenders:,} before 22% service and 8.25% tax. Conservatively added; reconcile any bar staffing already inside the retained blended allowance rather than paying twice.',
+                'Retain Napa report allowances: $0/$4,000/$12,000 rental additions (plus 8.25% tax); $20,000/$32,000/$55,000 other vendors/day-of extras including photography, flowers, music, planning and attire/beauty; $2,000/$4,000/$7,000 local transport. Recomputed from the original inputs, not an arithmetic delta on rounded historic totals. All three model levels use the same peak-Saturday venue terms.'
+            ],
+            'gaps': [
+                'Undated packet, not a binding wedding-date proposal. Confirm current fees/tax and their bases, selected menus/hosted-bar consumption, whether the F&B floor excludes labor and which inventory is included. Mandatory fees are modeled, not certified.',
+                'Approved-list planner and professional month-of coordinator are required. Existing planning/vendor allowance is retained; confirm scope and price. Packet inventory language says both 150 and 180; reconcile it. Heaters, moves, upgrades and payment fees depend on selections and remain unpriced, not assumed free.',
+                '150 is the Harvest Room dinner-and-dance limit; winter caps at 125. Obtain the full wet-weather layout. No same-brief cost is invented for 200/250, where a tent or relocation is required. Reconcile possible bartender overlap with the historical blended staff allowance.'
+            ],
+            'sources': list(inputs['sources']), 'complete': False,
+            'kind': 'official-fees-plus-model',
+            'rank_note': 'official peak-Saturday site/F&B floor + retained Napa vendor allowances · provisional'
+        }
+    return out
+
+
 def normalize(data):
     for venue in data['venues']:
         out = venue['comparison_costs'] = {}
         inputs = data.get('cost_inputs',{}).get(venue['id'])
+        if inputs and inputs['report']=='brindare':
+            out.update(brindare_models(inputs, venue))
+            # No extrapolation above the permanent indoor rain-plan limit.
+            continue
         if inputs and inputs['report']=='florence':
             out.update(florence_models(inputs))
             inputs=None

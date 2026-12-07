@@ -123,7 +123,7 @@ def table(venues, destinations, selected=''):
         location = destinations[venue['destination']]
         scenario = {str(g): {'fit': fit_html(venue, g), 'cost': cost_html(venue, g), 'fitStatus': capacity(venue, g)['status'], 'priced': venue.get('comparison_costs',{}).get(str(g),{}).get('complete',False), 'costSort':venue.get('comparison_costs',{}).get(str(g),{}).get('middle'), 'fitSort':FIT[capacity(venue,g)['status']]} for g in GUESTS}
         scenarios[venue['id']] = scenario
-        search = ' '.join([venue['name'], location['title'], location['region']] + [value['text'] for value in venue['facts'].values()]).lower()
+        search = ' '.join([venue['name'], location['title'], location['region']] + venue.get('aliases', []) + [value['text'] for value in venue['facts'].values()]).lower()
         hidden = ' hidden' if venue['design']['status'] in ['unreviewed', 'not-aligned','on-hold'] else ''
         html += f'<tr data-venue="{venue["id"]}" data-name="{escape(venue["name"],quote=True)}" data-favorite="{str(venue["selection"]=="front-runner").lower()}" data-design="{venue["design"]["status"]}" data-destination="{escape(venue["destination"])}" data-search="{escape(search, quote=True)}"{hidden}><td><small class="price-rank"></small><strong>{venue_name(venue)}</strong><span class="selection-label">{SELECTION[venue["selection"]]}</span><span class="design-label">{DESIGN[venue["design"]["status"]]}</span><a class="venue-location" href="/shortlist/destinations/{venue["destination"]}/">{escape(location["title"])}</a><a class="venue-details" href="/shortlist/venues/{venue["id"]}/">Full comparison & sources →</a></td>'
         html += f'<td class="guest-fit">{scenario["150"]["fit"]}</td><td class="wedding-cost">{scenario["150"]["cost"]}</td>'

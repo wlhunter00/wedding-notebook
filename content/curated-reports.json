@@ -15,7 +15,59 @@
     "fit_table": 3,
     "cost_table": 1,
     "cost_kind": "full",
-    "url": "/research/curated/napa/"
+    "url": "/research/curated/napa/",
+    "overrides": {
+      "tre-posti": {
+        "name": "Brindare Estate",
+        "aliases": ["Tre Posti", "Brindare Napa", "Brindare Estate + Catering"],
+        "official_url": "https://brindarenapa.com/",
+        "cost_notes": {
+          "text": "Current name: Brindare Estate / Brindare Napa, formerly Tre Posti, at 641 Main Street, St. Helena. The current comparison rebases the original Napa wedding-day allowances onto the supplied official packet's May–October Saturday/holiday-Sunday site fee and F&B floor. Other seasons and weekdays are shown separately in the current packet notes; no date or booking is assumed. Original Tre Posti figures and source URLs remain in the historical report.",
+          "sources": ["https://brindarenapa.com/", "https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf", "/venues/brindare-estate/", "/research/curated/napa/"]
+        },
+        "facts": {
+          "outdoor": {
+            "text": "The current packet describes Garden Grove, Vineyard, Vignetto, Courtyard and Harvest Room settings. The original Napa assessment favors the garden/vineyard outdoor dinner and a permanent indoor room, not an interchangeable tent. Outdoor activity ends at 10 p.m.; confirm the actual ceremony, meal and dancing layout for the chosen season.",
+            "sources": ["https://brindarenapa.com/venues", "https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf", "/research/curated/napa/"]
+          },
+          "architecture": {
+            "text": "The historical Napa design assessment gives architecture/character 2/2 and total design fit 12/12, based on the garden-dinner setting and Harvest Room. This is an attributed style assessment, not a verified floor plan or booking. The venue now trades as Brindare Estate.",
+            "sources": ["/research/curated/napa/", "https://brindarenapa.com/"]
+          },
+          "light": {
+            "text": "The original Napa report describes large windows and a skylight in the Harvest Room. Treat daylight/scenic quality as the report's design assessment, to verify with current photos and an in-person layout review. The official packet confirms a 150-person indoor seated-dinner-and-dancing limit, not the same layout at every count.",
+            "sources": ["/research/curated/napa/", "https://brindarenapa.com/venues", "https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf"]
+          },
+          "travel": {
+            "text": "St. Helena, Napa Valley. Use the original Napa report's airport and ground-transfer guidance; no flight schedule or exact wedding-day drive time is verified. The retained model includes $2k/$4k/$7k local host-paid transport allowances, not a promised simultaneous seat for every guest.",
+            "sources": ["https://brindarenapa.com/", "/research/curated/napa/"]
+          },
+          "lodging": {
+            "text": "No on-site guest-room inventory is established in the supplied packet. The original Napa report suggests Harvest Inn and Southbridge for a St. Helena block/shuttle loop; availability, room guarantees and any host-funded lodging are not quoted or included in the wedding-day model.",
+            "sources": ["https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf", "/research/curated/napa/"]
+          },
+          "backup": {
+            "text": "The official packet names the Harvest Room as the permanent indoor rain backup for seated dinner AND dancing at 150 guests or fewer. Above 150, it requires a tent or another venue at extra cost; neither is a verified scenic indoor backup. Room photography and scaled ceremony/cocktail/meal/dance plans still need review.",
+            "sources": ["https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf", "https://brindarenapa.com/venues"]
+          },
+          "season": {
+            "text": "The packet has separate May–October, November/April and December–March rates. Winter weddings are limited to 125 guests or fewer. Outdoor music/events must conclude at 10 p.m.; later package hours require the indoor space, not later outdoor dancing. The packet is undated and is not a wedding-date quote.",
+            "sources": ["https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf"]
+          },
+          "dealbreakers": {
+            "text": "In-house catering only; an approved-list planner and professional month-of coordinator are required. Confirm whether one contract meets both requirements. No permanent indoor dinner-and-dance backup above 150; winter is capped at 125. Confirm the conflicting 150-versus-180 included-inventory limits, service/tax bases, bartender charges and any room flip, rentals, heaters, relocation or payment fees. Current official packet supersedes old-name pricing evidence, not the preserved historical source text.",
+            "sources": ["https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf", "/venues/brindare-estate/"]
+          }
+        },
+        "fit": {
+          "100": {"status": "supported", "text": "Official packet: Harvest Room supports seated dinner and dancing for 150 or fewer, including 100. Winter weddings are limited to 125. Verify the full wet-weather ceremony and cocktail layout.", "sources": ["https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf"]},
+          "150": {"status": "conditional", "text": "Official packet expressly supports 150 for seated dinner AND dancing in the Harvest Room. This is the stated indoor limit, so obtain a scaled layout and flip plan. Winter weddings cap at 125 and do not fit 150.", "sources": ["https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf"]},
+          "200": {"status": "no", "text": "Outdoor capacity is not the issue: the official rain plan above 150 requires a tent or relocation, with extra costs. No permanent indoor dinner-and-dance backup for 200; not priced as a same-brief wedding.", "sources": ["https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf"]},
+          "250": {"status": "no", "text": "No permanent indoor rain backup for 250: the official packet requires a tent or relocation above 150, at additional cost. A tent does not meet the scenic indoor-backup brief.", "sources": ["https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf"]}
+        },
+        "additional_reports": ["/venues/brindare-estate/"]
+      }
+    }
   },
   {
     "id": "long-island",

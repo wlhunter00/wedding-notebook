@@ -108,13 +108,14 @@ venue_heading.insert_after(BeautifulSoup('<div class="area-links">'+area_cards+'
 markdown = mistune.create_markdown(escape=False, plugins=['table','strikethrough','url'])
 venue_research = [
  ('foundry-research.md','/venues/the-foundry/','The Foundry','Long Island City · Guest-count fit, seasonal limits, rentals, catering, and curfew.'),
- ('tavern-on-the-green.md','/venues/tavern-on-the-green/','Tavern on the Green','Central Park · Room capacities, packages, fees, budget scenarios, and tour questions.')]
+ ('tavern-on-the-green.md','/venues/tavern-on-the-green/','Tavern on the Green','Central Park · Room capacities, packages, fees, budget scenarios, and tour questions.'),
+ ('brindare-estate-update.md','/venues/brindare-estate/','Brindare Estate: current name & official packet','St. Helena · Seasonal published fees, indoor rain limit, and the preserved Tre Posti evidence.')]
 research = [
  ('hamptons-research.md','/destinations/hamptons/','The Hamptons','New York'),
  ('socal-research.md','/research/southern-california/','Southern California research','Research'),
  ('milan-venues.md','/venues/milan/','Milan venue shortlist','Venues'),
  ('audit-validation.md','/research/validation/','What the audit verifies','Research')]
-research += [(filename, url, title, 'New York venues') for filename, url, title, _ in venue_research]
+research += [(filename, url, title, 'Venue research' if filename == 'brindare-estate-update.md' else 'New York venues') for filename, url, title, _ in venue_research]
 research += [(item['filename'], item['url'], item['title'], 'Curated research') for item in json.loads((ROOT/'content/curated-reports.json').read_text())]
 file_links = {'wedding-cost-audit.html':'/compare/'}
 for filename, path, title, group in research:
@@ -220,6 +221,7 @@ legacy_locations = [(key,title,region,f'/destinations/{key}/') for key,title,reg
 legacy_locations += [('hamptons','The Hamptons','New York','/destinations/hamptons/')]
 legacy_locations += [(key.removeprefix('socal-'), pages['/destinations/'+key.removeprefix('socal-')+'/']['title'], 'California', '/destinations/'+key.removeprefix('socal-')+'/') for key in ['socal-downtown-los-angeles','socal-malibu-coast-and-canyons','socal-temecula-wine-country','socal-coastal-orange-county','socal-centralinland-orange-county']]
 shortlist = install_curated(add, pages, ROOT, legacy_locations)
+pages['/research/curated/napa/']['body'].insert(0, BeautifulSoup('<aside class="notice"><strong>Current-name and pricing correction:</strong> <a href="/shortlist/venues/tre-posti/">Brindare Estate</a> is the current name of the venue this original report calls Tre Posti. <a href="/venues/brindare-estate/">Read the current official seasonal packet and updated model →</a> The historical wording, estimates and source URLs below are retained unchanged; they are not the latest published rate card.</aside>', 'html.parser'))
 ranking_locations = {key: {'title': title, 'region': region} for key, title, region, _ in legacy_locations}
 ranking_locations['queens'] = {'title': 'Queens / Long Island City', 'region': 'New York'}
 for key, details in shortlist['destinations'].items():
