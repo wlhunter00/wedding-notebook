@@ -45,6 +45,9 @@ class VillaViennaTests(unittest.TestCase):
                         for v in self.data['venues']} | self.data['destinations']
         rows = {v['id']: v for v in extract(self.data, destinations, ROOT)}
         self.assertTrue(set(order) <= rows.keys())
+        # Region labels are persisted in ranking URLs/local storage. Keep the old
+        # label so an existing Temecula exclusion also covers the new Pala venue.
+        self.assertEqual({rows[key]['region'] for key in order}, {'Temecula wine country'})
         self.assertIn('Temecula research #4 (conditional, outdoor-only)', rows['villa-vienna']['flags'])
         self.assertIn('Temecula research #1', rows['ponte']['flags'])
         self.assertEqual(rows['villa-vienna']['dna']['backup'], 0)
