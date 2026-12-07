@@ -82,6 +82,9 @@ body:has(.venue-comparison) .page-header .lead { display: none; }
 .expanded-comparison[open] + .venue-browser { display: none; }
 .expanded-comparison .caption { font-size: 11px; color: var(--text-muted); }
 .shortlist-table { font-size: 12px; }
+/* Beat generic scroll-table widths; eight evidence columns need real space. */
+.expanded-comparison .shortlist-table:not(.columns-resized) { min-width: 2100px; }
+.expanded-comparison .shortlist-table.columns-resized { min-width: 0; }
 .shortlist-table th { background: var(--soft); }
 .shortlist-table td p { font-size: 12px; }
 .shortlist-table .cost-range { font-size: 16px; }

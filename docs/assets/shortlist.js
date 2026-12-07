@@ -70,7 +70,11 @@
     form.addEventListener('submit',e=>e.preventDefault());
     form.addEventListener('input',change);
     form.addEventListener('change',change);
-    form.addEventListener('reset',()=>queueMicrotask(change));
+    // A real Reset click can flush microtasks before the browser restores the
+    // controls. Refresh in the next task, after the reset's default action.
+    form.addEventListener('reset',()=>setTimeout(change,0));
+    // Fresh history loads restore controls after render; cached DOM is current.
+    addEventListener('pageshow',event=>{if(!event.persisted)setTimeout(update,0);});
     update();
   }
 })();
