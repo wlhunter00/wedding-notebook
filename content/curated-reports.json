@@ -1,0 +1,205 @@
+[
+  {
+    "id": "napa",
+    "filename": "napa-research.md",
+    "title": "Napa & Sonoma: garden and wine-country venues",
+    "destination": "napa",
+    "profile_names": [
+      "Tre Posti — St. Helena",
+      "Charles Krug Winery — St. Helena",
+      "CIA at Greystone — St. Helena",
+      "Stanly Ranch — south Napa",
+      "V. Sattui Winery — St. Helena",
+      "Jacuzzi Family Vineyards — Sonoma Carneros"
+    ],
+    "fit_table": 3,
+    "cost_table": 1,
+    "cost_kind": "full",
+    "url": "/research/curated/napa/"
+  },
+  {
+    "id": "long-island",
+    "filename": "long-island-garden-venues.md",
+    "title": "Long Island: Hamptons, North Fork & North Shore",
+    "destination": "long-island",
+    "fit_table": 0,
+    "cost_table": 1,
+    "cost_kind": "reported",
+    "url": "/research/curated/long-island/"
+  },
+  {
+    "id": "santa-barbara",
+    "filename": "santa-barbara-research.md",
+    "title": "Santa Barbara: gardens, glasshouses & wine country",
+    "destination": "santa-barbara",
+    "fit_table": 2,
+    "cost_table": 3,
+    "cost_kind": "full",
+    "url": "/research/curated/santa-barbara/"
+  },
+  {
+    "id": "milan",
+    "filename": "milan-scenic-venues.md",
+    "title": "Milan metro: scenic venues beyond hotel ballrooms",
+    "destination": "milan",
+    "table_profiles": true,
+    "fit_table": 1,
+    "cost_table": 2,
+    "cost_kind": "partial",
+    "url": "/research/curated/milan/"
+  },
+  {
+    "id": "florence",
+    "filename": "florence-venues.md",
+    "title": "Florence metro: garden, villa & wine-country venues",
+    "destination": "florence",
+    "fit_table": 1,
+    "url": "/research/curated/florence/"
+  },
+  {
+    "id": "san-diego",
+    "filename": "san-diego-research.md",
+    "title": "San Diego city & coast: gardens and estates",
+    "destination": "san-diego",
+    "url": "/research/curated/san-diego/"
+  },
+  {
+    "id": "brooklyn",
+    "filename": "brooklyn-garden-venues.md",
+    "title": "Brooklyn: gardens, glass and rain-ready venues",
+    "destination": "brooklyn",
+    "fit_table": 0,
+    "cost_table": 0,
+    "cost_kind": "reported",
+    "cost_columns": {
+      "150": 6,
+      "200": 7
+    },
+    "replace_existing": [
+      "palm-house"
+    ],
+    "url": "/research/curated/brooklyn/"
+  },
+  {
+    "id": "socal",
+    "filename": "socal-wine-garden-venues.md",
+    "title": "Southern California: LA, Malibu, Orange County & Temecula",
+    "destination": "downtown-los-angeles",
+    "profile_names": [
+      "Ponte Winery & Vineyard Inn",
+      "Europa Village Wineries & Resort",
+      "South Coast Winery Resort & Spa",
+      "Calamigos Ranch",
+      "Bel-Air Bay Club",
+      "The Resort at Pelican Hill",
+      "Casino San Clemente",
+      "Casa Romantica Cultural Center & Gardens",
+      "Rancho Las Lomas",
+      "Franciscan Gardens",
+      "Serra Plaza",
+      "The Ebell of Los Angeles",
+      "Castle Green",
+      "Vibiana",
+      "La Venta Inn"
+    ],
+    "destination_by_venue": {
+      "Ponte": "temecula-wine-country",
+      "Europa": "temecula-wine-country",
+      "South Coast": "temecula-wine-country",
+      "Calamigos": "malibu-coast-and-canyons",
+      "Bel-Air": "malibu-coast-and-canyons",
+      "Pelican": "coastal-orange-county",
+      "Casino": "coastal-orange-county",
+      "Casa Romantica": "coastal-orange-county",
+      "Rancho Las Lomas": "centralinland-orange-county",
+      "Franciscan": "centralinland-orange-county",
+      "Serra Plaza": "centralinland-orange-county"
+    },
+    "fit_table": 1,
+    "cost_table": 1,
+    "cost_kind": "middle",
+    "replace_existing": [
+      "ponte"
+    ],
+    "url": "/research/curated/socal/",
+    "fit_name_col": 1,
+    "packed_cost_column": 6
+  },
+  {
+    "id": "nj-ct-suburbs",
+    "filename": "nj-ct-suburbs-venues.md",
+    "title": "New Jersey, Connecticut & NY suburbs: estates and gardens",
+    "destination": "nj-ct-suburbs",
+    "fit_table": 0,
+    "url": "/research/curated/nj-ct-suburbs/",
+    "fit_name_col": 1,
+    "cost_table": 0,
+    "packed_cost_column": 9,
+    "cost_kind": "full",
+    "not_comparable_ids": [
+      "winvian-farm",
+      "oheka-castle"
+    ]
+  },
+  {
+    "id": "la-jolla",
+    "filename": "la-jolla-venues.md",
+    "title": "La Jolla & coastal San Diego: scenic indoor-outdoor venues",
+    "destination": "la-jolla",
+    "table_profiles": true,
+    "fit_table": 0,
+    "cost_table": 2,
+    "cost_kind": "reported",
+    "bare_cost_thousands": true,
+    "url": "/research/curated/la-jolla/"
+  },
+  {
+    "id": "manhattan",
+    "filename": "manhattan-garden-venues.md",
+    "title": "Manhattan: gardens, daylight & distinctive rooms",
+    "destination": "manhattan",
+    "profile_level": "h2",
+    "cost_table": 0,
+    "cost_kind": "reported",
+    "replace_existing": [
+      "tavern-on-the-green"
+    ],
+    "url": "/research/curated/manhattan/",
+    "packed_cost_column": 4,
+    "packed_cost_guests": [
+      "150",
+      "200"
+    ]
+  },
+  {
+    "id": "rome",
+    "filename": "rome-venues.md",
+    "title": "Rome metro: gardens, villas & glasshouses",
+    "destination": "rome",
+    "table_profiles": true,
+    "names_table": 1,
+    "name_col": 1,
+    "fit_table": 2,
+    "url": "/research/curated/rome/"
+  },
+  {
+    "id": "venice",
+    "filename": "venice-venues.md",
+    "title": "Venice metro: gardens, daylight & a real rain plan",
+    "destination": "venice",
+    "table_profiles": true,
+    "names_table": 1,
+    "name_col": 1,
+    "extra_profiles": [
+      {
+        "name": "Hotel Cipriani, A Belmond Hotel",
+        "heading": "1. Current front-runner:"
+      }
+    ],
+    "fit_table": 2,
+    "url": "/research/curated/venice/",
+    "replace_existing": [
+      "hotel-cipriani"
+    ]
+  }
+]

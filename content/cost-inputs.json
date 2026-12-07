@@ -1,0 +1,389 @@
+{
+  "note": "Original report partial figures in EUR thousands. Add only the named omitted categories; unpriced commitments remain explicit gaps.",
+  "venues": {
+    "villa-aurelia": {
+      "report": "rome",
+      "scenarios": {
+        "150": [
+          42.5,
+          75
+        ],
+        "200": [
+          50,
+          90
+        ]
+      },
+      "gap": "Report’s hire-and-food model, before extra vendors and unconfirmed VAT/bar/weather requirements; upper bound is not a venue quote."
+    },
+    "torcrescenza": {
+      "report": "rome",
+      "scenarios": {
+        "150": [
+          30.5,
+          43
+        ],
+        "200": [
+          38,
+          54
+        ]
+      },
+      "gap": "Report’s hire-and-food model, before extra vendors and unconfirmed VAT/bar/weather requirements; upper bound is not a venue quote."
+    },
+    "villa-dino": {
+      "report": "rome",
+      "scenarios": {
+        "150": [
+          23.5,
+          37
+        ],
+        "200": [
+          30,
+          48
+        ]
+      },
+      "gap": "Report’s hire-and-food model, before extra vendors and unconfirmed VAT/bar/weather requirements; upper bound is not a venue quote."
+    },
+    "la-serra-eventi-green": {
+      "report": "rome",
+      "scenarios": {
+        "150": [
+          17.25,
+          17.25
+        ],
+        "200": [
+          23,
+          23
+        ]
+      },
+      "gap": "Original is a food/menu-only input or starting floor; hire/buyout fee, VAT, bar, compulsory rooms and exceptional production remain to quote."
+    },
+    "villa-miani": {
+      "report": "rome",
+      "scenarios": {
+        "150": [
+          55,
+          58
+        ],
+        "200": [
+          65,
+          68
+        ]
+      },
+      "gap": "Report’s hire-and-food model, before extra vendors and unconfirmed VAT/bar/weather requirements; upper bound is not a venue quote."
+    },
+    "casina-valadier": {
+      "report": "rome",
+      "scenarios": {
+        "150": [
+          33.5,
+          44
+        ],
+        "200": [
+          41,
+          55
+        ]
+      },
+      "gap": "Report’s hire-and-food model, before extra vendors and unconfirmed VAT/bar/weather requirements; upper bound is not a venue quote."
+    },
+    "tenuta-di-fiorano": {
+      "report": "rome",
+      "scenarios": {
+        "150": [
+          18.75,
+          21.75
+        ],
+        "200": [
+          25,
+          29
+        ]
+      },
+      "gap": "Report’s hire-and-food model, before extra vendors and unconfirmed VAT/bar/weather requirements; upper bound is not a venue quote."
+    },
+    "antiche-scuderie-odescalchi": {
+      "report": "rome",
+      "scenarios": {
+        "150": [
+          22.5,
+          33
+        ],
+        "200": [
+          30,
+          44
+        ]
+      },
+      "gap": "Original is a food/menu-only input or starting floor; hire/buyout fee, VAT, bar, compulsory rooms and exceptional production remain to quote."
+    },
+    "borgo-di-tragliata": {
+      "report": "rome",
+      "scenarios": {
+        "150": [
+          16.5,
+          27
+        ],
+        "200": [
+          22,
+          36
+        ]
+      },
+      "gap": "Original is a food/menu-only input or starting floor; hire/buyout fee, VAT, bar, compulsory rooms and exceptional production remain to quote."
+    },
+    "villa-foscarini-rossi": {
+      "report": "venice",
+      "scenarios": {
+        "150": [
+          27.5,
+          39.5
+        ]
+      },
+      "gap": "VAT, exact drinks/inventory, minimum spend and event-space or mandatory lodging commitments are not all confirmed. A menu/hire starting price is not a price ceiling; personal attire remains unpriced."
+    },
+    "villa-barbarich": {
+      "report": "venice",
+      "scenarios": {
+        "150": [
+          21,
+          21
+        ]
+      },
+      "gap": "VAT, exact drinks/inventory, minimum spend and event-space or mandatory lodging commitments are not all confirmed. A menu/hire starting price is not a price ceiling; personal attire remains unpriced."
+    },
+    "villa-widmann": {
+      "report": "venice",
+      "scenarios": {
+        "150": [
+          24.7,
+          36.7
+        ]
+      },
+      "gap": "VAT, exact drinks/inventory, minimum spend and event-space or mandatory lodging commitments are not all confirmed. A menu/hire starting price is not a price ceiling; personal attire remains unpriced."
+    },
+    "ca-marcello": {
+      "report": "venice",
+      "scenarios": {
+        "150": [
+          25.5,
+          37.5
+        ]
+      },
+      "gap": "VAT, exact drinks/inventory, minimum spend and event-space or mandatory lodging commitments are not all confirmed. A menu/hire starting price is not a price ceiling; personal attire remains unpriced."
+    },
+    "palazzo-nani-bernardo": {
+      "report": "venice",
+      "scenarios": {
+        "150": [
+          35,
+          53
+        ]
+      },
+      "gap": "VAT, exact drinks/inventory, minimum spend and event-space or mandatory lodging commitments are not all confirmed. A menu/hire starting price is not a price ceiling; personal attire remains unpriced."
+    },
+    "villa-borromeo": {
+      "report": "venice",
+      "scenarios": {
+        "150": [
+          25,
+          39.5
+        ]
+      },
+      "gap": "VAT, exact drinks/inventory, minimum spend and event-space or mandatory lodging commitments are not all confirmed. A menu/hire starting price is not a price ceiling; personal attire remains unpriced."
+    },
+    "villa-razzolini-loredan": {
+      "report": "venice",
+      "scenarios": {
+        "150": [
+          13.5,
+          13.5
+        ]
+      },
+      "gap": "VAT, exact drinks/inventory, minimum spend and event-space or mandatory lodging commitments are not all confirmed. A menu/hire starting price is not a price ceiling; personal attire remains unpriced."
+    },
+    "hotel-excelsior-lido": {
+      "report": "venice",
+      "scenarios": {
+        "150": [
+          29.85,
+          29.85
+        ]
+      },
+      "gap": "VAT, exact drinks/inventory, minimum spend and event-space or mandatory lodging commitments are not all confirmed. A menu/hire starting price is not a price ceiling; personal attire remains unpriced."
+    },
+    "villa-corsini-a-mezzomonte": {
+      "report": "florence",
+      "site_eur": {
+        "100": [
+          8540,
+          16470
+        ],
+        "150": [
+          8540,
+          16470
+        ],
+        "200": [
+          12200,
+          17080
+        ]
+      },
+      "food_eur": {
+        "100": [
+          240,
+          275,
+          380
+        ],
+        "150": [
+          223,
+          275,
+          380
+        ]
+      },
+      "original": "Report hire €7–13.5k +22% VAT at up to 150; high-season up to 200 €10–14k +VAT. Published food example €215 at 100 / €198 at 150, VAT/standard tabletop included; bar separate or unconfirmed.",
+      "gap": "Season/weekday choices span the hire range. The low 100/150 food model adds the Florence source’s €25 basic bar allowance to the published meal example; larger-count catering is a proxy. Extra gardens, approved rooms, production/VAT treatment and exact bar remain to quote.",
+      "sources": [
+        "https://italianvenues.com/weddings/venues/villa-corsini-mezzomonte/",
+        "https://www.wedawai.com/villa-corsini-chianti-italy"
+      ]
+    },
+    "villa-medicea-di-lilliano-wine-estate": {
+      "report": "florence",
+      "site_eur": {
+        "100": [
+          13753,
+          17956
+        ],
+        "150": [
+          13753,
+          17956
+        ]
+      },
+      "original": "Report planner sheet: €13,753–17,956 day-only/no nights. Three-night weekend is a different product with room charges; no published menu.",
+      "gap": "Confirm day-only hire availability, VAT inclusions, menu/bar and mandatory room commitments. Regional food/vendor allowances are not Lilliano quotes; 150 is already the indoor ceiling.",
+      "sources": [
+        "https://www.italyweddings.com/villas/vsc01/"
+      ]
+    },
+    "villa-castelletti": {
+      "report": "florence",
+      "site_eur": {
+        "100": [
+          4000,
+          9000
+        ],
+        "150": [
+          4000,
+          9000
+        ],
+        "200": [
+          4000,
+          9000
+        ],
+        "250": [
+          4000,
+          9000
+        ]
+      },
+      "original": "Report: Aisle models €4–9k venue-only; La Lista instead gives an unspecified €15–20k directory band. Neither is a rate card.",
+      "gap": "The calculation uses the explicit venue-only €4–9k input, not the incomparable €15–20k band. Verify which spaces and fees it buys, VAT, actual in-house catering and any hotel/room requirements. The upper number is not a quote ceiling.",
+      "sources": [
+        "https://aisle.wedding/venues/villa-castelletti-50058-signa-fi",
+        "https://www.lalista.com/directory/villa-castelletti/"
+      ]
+    },
+    "villa-tolomei": {
+      "report": "florence",
+      "site_eur": {
+        "100": [
+          3050,
+          3050
+        ],
+        "150": [
+          3050,
+          3050
+        ],
+        "200": [
+          3050,
+          3050
+        ]
+      },
+      "food_eur": {
+        "100": [
+          235,
+          275,
+          380
+        ],
+        "150": [
+          235,
+          275,
+          380
+        ],
+        "200": [
+          235,
+          275,
+          380
+        ]
+      },
+      "original": "Report menu €210 pp including VAT; loggia €2,500 +VAT; full-estate/rooms buyout €60k two nights or €75k three nights is separate.",
+      "gap": "Model assumes loggia-only hire with 22% non-food VAT (€3,050), not a mandatory buyout, plus food/bar from €210 menu + €25 basic bar allowance through the regional €380 high. Actual inclusions, garden use and buyout requirement are unknown. Even 150/200 indoor dinner remains a layout question.",
+      "sources": [
+        "https://italianvenues.com/weddings/venues/villa-tolomei/"
+      ]
+    },
+    "tenuta-di-artimino-villa-la-ferdinanda": {
+      "report": "florence",
+      "site_eur": {
+        "100": [
+          8906,
+          20496
+        ],
+        "150": [
+          9089,
+          20679
+        ],
+        "200": [
+          9272,
+          20862
+        ]
+      },
+      "original": "Report event-only hire €6.5–13k before VAT medium season, €8–16k high season; setup €800 +tax for 100 chairs/table, then €3 each.",
+      "gap": "Model uses the €6.5–16k hire span plus the reported setup line and a 22% VAT assumption; selected spaces/date may differ. Regional food/vendor lines are proxies; menu minimum, actual VAT and room requirement need a written quote.",
+      "sources": [
+        "https://italianvenues.com/weddings/venues/tenuta-di-artimino/",
+        "https://roamrecs.com/guide/tenuta-di-artimino-wedding-guide"
+      ]
+    },
+    "fattoria-lavacchio": {
+      "report": "florence",
+      "site_eur": {
+        "100": [
+          800,
+          1500
+        ],
+        "150": [
+          800,
+          1500
+        ]
+      },
+      "original": "Report directory starts at €800 off peak / €1,500 peak, with a separate unpriced exclusivity fee; no usable buyout quote.",
+      "gap": "Exclusivity hire, mandatory rooms, VAT and exact menu/bar remain unpriced. The visible amount is a provisional known-input model plus regional allowances, not the complete private-event cost; its low starting hire must not be read as cheaper than an exclusive venue.",
+      "sources": [
+        "https://theromantictourist.com/specialists/old-mill-of-lavacchio/packages/weddings-celebrations-venue-in-florence"
+      ]
+    },
+    "castello-vicchiomaggio": {
+      "report": "florence",
+      "site_eur": {
+        "100": [
+          5000,
+          5000
+        ],
+        "150": [
+          5000,
+          5000
+        ]
+      },
+      "original": "Report rental from €5k and menu €115–145 pp; a separate three-night €79k/36 or €129k/60 package includes rooms/multiple events, not this day-only product.",
+      "gap": "Hire is an open-ended starting floor, not a ceiling. Actual menu/bar/VAT, minimum guests and any exclusive nights need a quote. Regional full-reception and vendor allowances replace—not add to—the published menu starting range. 150 is conditional at the indoor limit.",
+      "sources": [
+        "https://www.matrimonio.com/castelli-matrimoni/castello-vicchiomaggio--e19681"
+      ]
+    }
+  }
+}

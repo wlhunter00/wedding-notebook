@@ -12,5 +12,19 @@
     "url": "https://www.bbg.org/visit/weddings-events",
     "destination": "/destinations/brooklyn/",
     "note": "Will named Palm House another front-runner, alongside Ponte."
+  },
+  {
+    "name": "Villa Aurelia",
+    "area": "Rome",
+    "url": "https://villaaurelia.it/en/",
+    "destination": "/shortlist/destinations/rome/",
+    "note": "Will and Ally’s Rome leader and style reference; not booked."
+  },
+  {
+    "name": "Hotel Cipriani, A Belmond Hotel",
+    "area": "Venice",
+    "url": "https://www.belmond.com/en/hotels/europe/italy/hotel-cipriani-venice/celebrations",
+    "destination": "/shortlist/destinations/venice/",
+    "note": "Will and Ally’s Venice leader; garden and wet-weather layouts still need a written plan."
   }
 ]

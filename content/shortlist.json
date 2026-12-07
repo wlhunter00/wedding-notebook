@@ -1,0 +1,1325 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-06",
+  "excluded_destinations": [
+    "hudson",
+    "portugal",
+    "san-sebastian",
+    "tokyo",
+    "kyoto"
+  ],
+  "destinations": {
+    "napa": {
+      "title": "Napa & Sonoma",
+      "region": "United States · California"
+    },
+    "florence": {
+      "title": "Florence & nearby wine hills",
+      "region": "Italy",
+      "legacy_url": "/research/curated/florence/"
+    },
+    "rome": {
+      "title": "Rome & surrounding estates",
+      "region": "Italy",
+      "legacy_url": "/research/curated/rome/"
+    },
+    "venice": {
+      "title": "Venice & mainland villas",
+      "region": "Italy",
+      "legacy_url": "/research/curated/venice/"
+    },
+    "nj-ct-suburbs": {
+      "title": "New Jersey, Connecticut & NY suburbs",
+      "region": "United States · Northeast",
+      "legacy_url": "/research/curated/nj-ct-suburbs/"
+    },
+    "milan": {
+      "title": "Milan metro & Franciacorta",
+      "region": "Italy",
+      "legacy_url": "/venues/milan/"
+    }
+  },
+  "venues": [
+    {
+      "id": "ponte",
+      "name": "Ponte Winery & Vineyard Inn",
+      "destination": "temecula-wine-country",
+      "selection": "front-runner",
+      "preference": "Will’s winner for Temecula; a core style reference.",
+      "design": {
+        "status": "reference",
+        "text": "A core reference chosen by Will. Confirm the exact outdoor and indoor settings rather than assuming every room matches.",
+        "sources": [
+          "/plan/#style-brief"
+        ]
+      },
+      "official_url": "https://www.pontewinery.com/wedding-weekend/",
+      "research_url": "/destinations/temecula-wine-country/",
+      "fit": {
+        "250": {
+          "status": "conditional",
+          "text": "Reception lists 280 seated, but the indoor ceremony lists only 200. A full 250-person wet-weather ceremony plan is not established.",
+          "sources": [
+            "https://www.herecomestheguide.com/wedding-venues/southern-california/ponte-winery-and-vineyard-inn"
+          ]
+        },
+        "default": {
+          "status": "conditional",
+          "text": "280 seated reception indoors; ceremony 300 outside or 200 inside. Confirm dinner plus dancing and the full rain layout.",
+          "sources": [
+            "https://www.herecomestheguide.com/wedding-venues/southern-california/ponte-winery-and-vineyard-inn"
+          ]
+        }
+      },
+      "costs": {},
+      "cost_notes": {
+        "text": "Directory package from $135/person, 22% charge, site from $1k–$4k. These are components, not a wedding-day total. The old Temecula regional middle is not a Ponte quote.",
+        "sources": [
+          "/destinations/temecula-wine-country/"
+        ]
+      },
+      "facts": {
+        "outdoor": {
+          "text": "Wine-country reference; the directory lists outdoor ceremony capacity of 300. Confirm the exact outdoor dinner setting.",
+          "sources": [
+            "https://www.herecomestheguide.com/wedding-venues/southern-california/ponte-winery-and-vineyard-inn"
+          ]
+        },
+        "backup": {
+          "text": "Indoor ceremony 200; indoor seated reception 280. Scenic quality and a matching dinner-and-dancing rain plan still need confirmation.",
+          "sources": [
+            "https://www.herecomestheguide.com/wedding-venues/southern-california/ponte-winery-and-vineyard-inn"
+          ]
+        },
+        "season": {
+          "text": "Venue-specific season and weather research pending.",
+          "sources": []
+        },
+        "travel": {
+          "text": "Venue-specific airport, transfer, and shuttle comparison pending.",
+          "sources": []
+        },
+        "lodging": {
+          "text": "Room inventory, block rates, and any stay requirement still need research.",
+          "sources": []
+        },
+        "dealbreakers": {
+          "text": "At 250, the listed indoor ceremony capacity is insufficient. No same-scope full-day estimate or confirmed full rain layout yet.",
+          "sources": [
+            "/destinations/temecula-wine-country/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "palm-house",
+      "name": "Brooklyn Botanic Garden — Palm House",
+      "destination": "brooklyn",
+      "selection": "front-runner",
+      "preference": "Another leader for Will; also a reference Ally likes.",
+      "design": {
+        "status": "reference",
+        "text": "A core garden, architecture and natural-light reference chosen by Will and Ally.",
+        "sources": [
+          "/plan/#style-brief"
+        ]
+      },
+      "official_url": "https://www.bbg.org/visit/weddings-events",
+      "research_url": "/research/validation/",
+      "fit": {
+        "250": {
+          "status": "no",
+          "text": "250 is the seated-only figure; the Garden lists 220 with a dance floor. Not a supported 250-person dinner-and-dancing layout.",
+          "sources": [
+            "https://www.bbg.org/visit/weddings-events"
+          ]
+        },
+        "default": {
+          "status": "supported",
+          "text": "Garden lists 220 with a dance floor; exclusive caterer lists 225 without the same layout distinction. Confirm the chosen floor plan.",
+          "sources": [
+            "https://www.bbg.org/visit/weddings-events",
+            "https://www.unionsquareevents.com/brooklyn-botanic-garden/"
+          ]
+        }
+      },
+      "costs": {},
+      "cost_notes": {
+        "text": "Secondary menus from $220/person are not a complete current Palm House package. Rental, minimums, charge bases, and the full wedding-day total remain unverified.",
+        "sources": [
+          "/research/validation/",
+          "https://vowcost.com/venue/brooklyn-botanic-garden"
+        ]
+      },
+      "facts": {
+        "outdoor": {
+          "text": "The garden and light-filled Palm House are core style references, not evidence that every event portion can be outside.",
+          "sources": [
+            "/plan/#style-brief",
+            "https://www.bbg.org/visit/weddings-events"
+          ]
+        },
+        "backup": {
+          "text": "Palm House dinner-and-dancing capacity is published, but the exact ceremony/weather fallback and its visual quality need confirmation. The Atrium is not a 200-person substitute.",
+          "sources": [
+            "/research/validation/"
+          ]
+        },
+        "season": {
+          "text": "Garden-season, heat, and rain-plan comparison pending.",
+          "sources": []
+        },
+        "travel": {
+          "text": "New York guests can use local transport; Connecticut family can use Metro-North plus a transfer. Venue-specific shuttles still need checking.",
+          "sources": [
+            "/travel/"
+          ]
+        },
+        "lodging": {
+          "text": "Venue-specific hotel blocks and walking/transfer distances pending.",
+          "sources": []
+        },
+        "dealbreakers": {
+          "text": "250 with dancing exceeds the published layout. Exclusive caterer; current full pricing and ceremony rain plan are not verified.",
+          "sources": [
+            "/research/validation/",
+            "https://www.unionsquareevents.com/brooklyn-botanic-garden/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "glasshouse-reference",
+      "name": "The Glasshouse",
+      "destination": "manhattan",
+      "selection": "style-reference",
+      "preference": "Ally likes the vibe. Exact venue identity needs confirmation before assigning facts.",
+      "design": {
+        "status": "reference",
+        "text": "Ally’s style reference. Venue identity and all physical details remain unverified here.",
+        "sources": [
+          "/plan/#style-brief"
+        ]
+      },
+      "official_url": null,
+      "research_url": "/plan/#style-brief",
+      "fit": {
+        "default": {
+          "status": "unknown",
+          "text": "Do not use Glasshouse Chelsea’s figures for this reference. Confirm which Glasshouse Ally means.",
+          "sources": [
+            "/plan/#style-brief"
+          ]
+        }
+      },
+      "costs": {},
+      "cost_notes": {
+        "text": "No price assigned until the venue identity and a same-scope estimate are confirmed.",
+        "sources": []
+      },
+      "facts": {
+        "outdoor": {
+          "text": "Style reference only; outdoor setting not yet verified.",
+          "sources": []
+        },
+        "backup": {
+          "text": "Style reference only; venue identity, indoor layout, and backup not yet verified.",
+          "sources": []
+        },
+        "season": {
+          "text": "Not yet researched for the confirmed venue.",
+          "sources": []
+        },
+        "travel": {
+          "text": "Exact address and transfer plan pending venue identification.",
+          "sources": []
+        },
+        "lodging": {
+          "text": "Not yet researched for the confirmed venue.",
+          "sources": []
+        },
+        "dealbreakers": {
+          "text": "The older audit discussed Glasshouse Chelsea. It must not be treated as the same venue without confirmation.",
+          "sources": [
+            "/venues/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tavern-on-the-green",
+      "name": "Tavern on the Green",
+      "destination": "manhattan",
+      "selection": "style-reference",
+      "preference": "A setting Ally likes; published venue research is available.",
+      "design": {
+        "status": "reference",
+        "text": "Ally’s Central Park reference. Confirm that the exact booked space and rain configuration deliver the same feeling.",
+        "sources": [
+          "/plan/#style-brief"
+        ]
+      },
+      "official_url": "https://www.tavernonthegreen.com/private-events-venue/weddings/",
+      "research_url": "/venues/tavern-on-the-green/",
+      "fit": {
+        "100": {
+          "status": "conditional",
+          "text": "Indoor rooms list 100 seated but can be tight with dancing; confirm a dance-floor plan or use South Terrace / Atrium.",
+          "sources": [
+            "/venues/tavern-on-the-green/"
+          ]
+        },
+        "250": {
+          "status": "conditional",
+          "text": "Requires Main Courtyard (250 tented) or a multi-space/full buyout. South Terrace does not fit 250 with dancing.",
+          "sources": [
+            "/venues/tavern-on-the-green/"
+          ]
+        },
+        "default": {
+          "status": "supported",
+          "text": "South Terrace / Atrium supports up to 200 seated with dancing. Above 100, do not substitute an indoor room capped at 100.",
+          "sources": [
+            "/venues/tavern-on-the-green/"
+          ]
+        }
+      },
+      "costs": {
+        "100": {
+          "low": 83000,
+          "high": 101000,
+          "currency": "USD",
+          "scope": "partial",
+          "comparable": false,
+          "note": "Published planning range can rise if the peak $50k F&B minimum applies; resolve that minimum before comparing.",
+          "sources": [
+            "/venues/tavern-on-the-green/"
+          ]
+        },
+        "150": {
+          "low": 112000,
+          "high": 130000,
+          "currency": "USD",
+          "scope": "wedding-day",
+          "comparable": true,
+          "note": "Landmark $340/pp; room/rentals, ceremony, 27% gratuity/admin, 8.875% tax and outside vendors. Excludes December’s $70k minimum and Courtyard tenting; not a quote.",
+          "sources": [
+            "/venues/tavern-on-the-green/"
+          ]
+        },
+        "200": {
+          "low": 141000,
+          "high": 160000,
+          "currency": "USD",
+          "scope": "wedding-day",
+          "comparable": true,
+          "note": "Same Landmark scope, including outside vendors. Excludes December’s $70k minimum and Main Courtyard tenting; not a quote.",
+          "sources": [
+            "/venues/tavern-on-the-green/"
+          ]
+        },
+        "250": {
+          "low": 170000,
+          "high": 190000,
+          "currency": "USD",
+          "scope": "partial",
+          "comparable": false,
+          "note": "Research says ~$170k–$190k+, with Main Courtyard tenting extra. Not a complete comparable total at this guest count.",
+          "sources": [
+            "/venues/tavern-on-the-green/"
+          ]
+        }
+      },
+      "cost_notes": {
+        "text": "Planning estimates use the Landmark package, not a current dated quote. Dance floor is rented separately and included within the research’s outside-vendor allowance.",
+        "sources": [
+          "/venues/tavern-on-the-green/"
+        ]
+      },
+      "facts": {
+        "outdoor": {
+          "text": "Main Courtyard is outdoors; South Terrace / Atrium is half-tented in summer and enclosed/heated in winter.",
+          "sources": [
+            "/venues/tavern-on-the-green/"
+          ]
+        },
+        "backup": {
+          "text": "Indoor rooms cap at 100 seated. At 150–200, assess the Atrium enclosure’s scenery and weather comfort; at 250 the courtyard requires tenting.",
+          "sources": [
+            "/venues/tavern-on-the-green/"
+          ]
+        },
+        "season": {
+          "text": "Season changes the Atrium enclosure. December starts at a $70k F&B minimum, outside the baseline model.",
+          "sources": [
+            "/venues/tavern-on-the-green/"
+          ]
+        },
+        "travel": {
+          "text": "Central Park West at 67th Street; Metro-North to Grand Central plus a cab/subway. Shared park arrival with restaurant diners unless bought out.",
+          "sources": [
+            "/venues/tavern-on-the-green/"
+          ]
+        },
+        "lodging": {
+          "text": "No bridal suite; nearby hotel getting-ready plans needed. Room-block prices are not researched.",
+          "sources": [
+            "/venues/tavern-on-the-green/"
+          ]
+        },
+        "dealbreakers": {
+          "text": "Public restaurant remains open without buyout. Music listings conflict: 10pm restrictions versus 1am park close. Confirm space-specific sound cutoff and rain plan.",
+          "sources": [
+            "/venues/tavern-on-the-green/"
+          ]
+        }
+      }
+    },
+    {
+      "id": "the-foundry",
+      "name": "The Foundry",
+      "destination": "queens",
+      "selection": "research-lead",
+      "preference": "Requested for research; not named as a leader or a confirmed style match.",
+      "design": {
+        "status": "unreviewed",
+        "text": "Earlier research lead, not yet assessed against the new shared design brief. Hidden by the default style filter.",
+        "sources": [
+          "/venues/the-foundry/"
+        ]
+      },
+      "official_url": "https://www.thefoundry.info/weddings-events",
+      "research_url": "/venues/the-foundry/",
+      "fit": {
+        "150": {
+          "status": "conditional",
+          "text": "Dinner in tented courtyard (165 max), then dancing inside; Apr–Oct only. No equivalent 150-person indoor seated rain backup.",
+          "sources": [
+            "/venues/the-foundry/"
+          ]
+        },
+        "200": {
+          "status": "no",
+          "text": "180 is the hard maximum regardless of additional areas. Not a 200-person venue.",
+          "sources": [
+            "https://www.thefoundry.info/faqs"
+          ]
+        },
+        "250": {
+          "status": "no",
+          "text": "180 is the hard maximum regardless of additional areas. Not a 250-person venue.",
+          "sources": [
+            "https://www.thefoundry.info/faqs"
+          ]
+        },
+        "default": {
+          "status": "supported",
+          "text": "Up to 125 seated indoors with dancing, split between main floor and mezzanine. Confirm the exact guest layout.",
+          "sources": [
+            "https://www.thefoundry.info/faqs"
+          ]
+        }
+      },
+      "costs": {
+        "150": {
+          "low": 59000,
+          "high": 93000,
+          "currency": "USD",
+          "scope": "partial",
+          "comparable": false,
+          "note": "Venue + tent + Greenhouse + catering on a peak Saturday. Before rentals, bar if excluded, music, photo, flowers, planner and attire. Not a full-day budget.",
+          "sources": [
+            "/venues/the-foundry/"
+          ]
+        }
+      },
+      "cost_notes": {
+        "text": "Tulle Together forecasts ~$125k all-in at 120 guests; this is not a 100/150/200/250 scenario and is not extrapolated here.",
+        "sources": [
+          "/venues/the-foundry/"
+        ]
+      },
+      "facts": {
+        "outdoor": {
+          "text": "Courtyard dinner seats up to 165 in a tent; dancing is inside.",
+          "sources": [
+            "https://www.thefoundry.info/faqs"
+          ]
+        },
+        "backup": {
+          "text": "125 seated indoors with dancing; a 150-person courtyard dinner does not have an equivalent indoor seated fallback.",
+          "sources": [
+            "/venues/the-foundry/"
+          ]
+        },
+        "season": {
+          "text": "No courtyard tent from first week of November to last week of March; 126–165 seated dinner depends on Apr–Oct.",
+          "sources": [
+            "/venues/the-foundry/"
+          ]
+        },
+        "travel": {
+          "text": "Long Island City. Venue-specific public transport, airport transfer, and shuttle comparison pending.",
+          "sources": [
+            "/venues/the-foundry/"
+          ]
+        },
+        "lodging": {
+          "text": "Hotel blocks, walkability, and any room requirements need research.",
+          "sources": []
+        },
+        "dealbreakers": {
+          "text": "180 hard cap; courtyard dependence above 125; approved caterers and required rental supplier. 12:30am curfew conflicts with a midnight gallery listing; contract controls.",
+          "sources": [
+            "/venues/the-foundry/"
+          ]
+        }
+      }
+    }
+  ],
+  "active_destinations": [
+    "napa",
+    "long-island",
+    "santa-barbara",
+    "milan",
+    "florence",
+    "san-diego",
+    "brooklyn",
+    "temecula-wine-country",
+    "malibu-coast-and-canyons",
+    "coastal-orange-county",
+    "centralinland-orange-county",
+    "downtown-los-angeles",
+    "nj-ct-suburbs",
+    "la-jolla",
+    "manhattan",
+    "rome",
+    "venice",
+    "queens"
+  ],
+  "venue_overrides": {
+    "ponte": {
+      "official_url": "https://www.pontewinery.com/wedding-weekend/",
+      "fit": {
+        "100": {
+          "status": "supported",
+          "text": "Vineyard Pavilion is officially listed for 200; 100 is within the report’s supported wedding range. Confirm the booked indoor ceremony and dance arrangement.",
+          "sources": [
+            "/research/curated/socal/"
+          ]
+        },
+        "150": {
+          "status": "supported",
+          "text": "Vineyard Pavilion is officially listed for 200; 150 is within the report’s supported wedding range. Confirm the complete wet-weather floor plan.",
+          "sources": [
+            "/research/curated/socal/"
+          ]
+        },
+        "200": {
+          "status": "conditional",
+          "text": "200 is the official Vineyard Pavilion ceiling, not 280. Require a signed dinner-and-dancing layout and wet ceremony/flip plan at the limit.",
+          "sources": [
+            "/research/curated/socal/"
+          ]
+        },
+        "250": {
+          "status": "no",
+          "text": "Does not fit the official 200-person Vineyard Pavilion limit. Do not use the older directory figure of 280 for this space.",
+          "sources": [
+            "/research/curated/socal/"
+          ]
+        }
+      },
+      "facts": {
+        "backup": {
+          "text": "Vineyard Pavilion: official capacity 200, not the older directory’s 280. At 200, confirm seated dinner, dance floor and rain ceremony together; a headline maximum is not a scaled layout.",
+          "sources": [
+            "/research/curated/socal/"
+          ]
+        },
+        "dealbreakers": {
+          "text": "10 p.m. curfew. The official Vineyard Pavilion limit is 200. Confirm which space is contracted, wet-weather ceremony/flip arrangements, minimums, service and tax bases.",
+          "sources": [
+            "/research/curated/socal/"
+          ]
+        }
+      }
+    },
+    "palm-house": {
+      "fit": {
+        "100": {
+          "status": "supported",
+          "text": "Brooklyn report’s dinner-and-dancing/full-list rain screen supports 100–200, not 250. Written current caterer layout and full ceremony/flip plan still required.",
+          "sources": [
+            "/research/curated/brooklyn/"
+          ]
+        },
+        "150": {
+          "status": "supported",
+          "text": "Brooklyn report’s dinner-and-dancing/full-list rain screen supports 100–200, not 250. Written current caterer layout and full ceremony/flip plan still required.",
+          "sources": [
+            "/research/curated/brooklyn/"
+          ]
+        },
+        "200": {
+          "status": "supported",
+          "text": "Brooklyn report’s dinner-and-dancing/full-list rain screen supports 100–200, not 250. Written current caterer layout and full ceremony/flip plan still required.",
+          "sources": [
+            "/research/curated/brooklyn/"
+          ]
+        },
+        "250": {
+          "status": "no",
+          "text": "Brooklyn report’s dinner-and-dancing/full-list rain screen supports 100–200, not 250. Written current caterer layout and full ceremony/flip plan still required.",
+          "sources": [
+            "/research/curated/brooklyn/"
+          ]
+        }
+      },
+      "reported_costs": {
+        "100": {
+          "text": "$122–144k",
+          "low": 122000,
+          "high": 144000,
+          "report_id": "brooklyn",
+          "kind": "reported",
+          "sources": [
+            "/research/curated/brooklyn/"
+          ],
+          "note": "Peak Saturday modeled floor is the same at 100–200; excludes personal attire."
+        },
+        "150": {
+          "text": "$122–144k",
+          "low": 122000,
+          "high": 144000,
+          "report_id": "brooklyn",
+          "kind": "reported",
+          "sources": [
+            "/research/curated/brooklyn/"
+          ],
+          "note": "Peak Saturday modeled floor is the same at 100–200; excludes personal attire."
+        },
+        "200": {
+          "text": "$122–144k",
+          "low": 122000,
+          "high": 144000,
+          "report_id": "brooklyn",
+          "kind": "reported",
+          "sources": [
+            "/research/curated/brooklyn/"
+          ],
+          "note": "Peak Saturday modeled floor is the same at 100–200; excludes personal attire."
+        }
+      }
+    },
+    "villa-aurelia": {
+      "selection": "front-runner",
+      "preference": "Will and Ally’s Rome leader; a core reference for the shared design brief.",
+      "official_url": "https://villaaurelia.it/en/",
+      "design": {
+        "status": "reference",
+        "text": "Your Rome reference: formal gardens, a characterful villa, large windows and a scenic salon backup. The design match does not remove the indoor capacity limit.",
+        "sources": [
+          "/research/curated/rome/",
+          "/plan/#style-brief"
+        ]
+      },
+      "fit": {
+        "100": {
+          "status": "supported",
+          "text": "Secret Garden supports outdoor dinner; Sala Aurelia’s official 180 seated capacity gives headroom at 100. Confirm the dinner/dance, ceremony and aperitivo flow.",
+          "sources": [
+            "/research/curated/rome/"
+          ]
+        },
+        "150": {
+          "status": "conditional",
+          "text": "Outdoor dinner is supported. Sala Aurelia officially seats 180 before a dance layout: 150 is plausible, but requires a drawn dinner/dance or room-flip plan.",
+          "sources": [
+            "/research/curated/rome/"
+          ]
+        },
+        "200": {
+          "status": "no",
+          "text": "No native single-room wet dinner plan for 200: Sala Aurelia’s official seated limit is 180. Other salons are separate rooms; marquee or split-room alternatives are not equivalent.",
+          "sources": [
+            "/research/curated/rome/"
+          ]
+        },
+        "250": {
+          "status": "no",
+          "text": "No native single-room wet dinner plan for 250: Sala Aurelia’s official seated limit is 180. Do not substitute a directory maximum for the official floor plan.",
+          "sources": [
+            "/research/curated/rome/"
+          ]
+        }
+      },
+      "facts": {
+        "outdoor": {
+          "text": "Formal Italian garden for ceremony, lemon gardens/terraces for aperitivo, and the hedge-lined Secret Garden for dinner. The official Secret Garden plan lists 450 at rounds of ten outdoors.",
+          "sources": [
+            "/research/curated/rome/"
+          ]
+        },
+        "backup": {
+          "text": "Sala Aurelia: 180 seated officially, before dance-floor planning. At 100 it has headroom; 150 needs an approved layout/flip; 200–250 have no native single-room wet dinner. Separate upstairs salons are not one combined ballroom.",
+          "sources": [
+            "/research/curated/rome/"
+          ]
+        },
+        "architecture": {
+          "text": "Historic Janiculum villa with Palladian-patterned floors, a coffered ceiling, frescoed rooms and views over Rome.",
+          "sources": [
+            "/research/curated/rome/"
+          ]
+        },
+        "light": {
+          "text": "Large salon windows and garden/city-facing rooms; more polished villa salon than greenhouse.",
+          "sources": [
+            "/research/curated/rome/"
+          ]
+        },
+        "travel": {
+          "text": "Report planning buffers: 15–30 minutes from central Rome and 25–45 minutes from FCO by car, longer in traffic. Confirm hilltop drop-off, narrow load-in and return shuttles.",
+          "sources": [
+            "/research/curated/rome/"
+          ]
+        },
+        "lodging": {
+          "text": "No overnight guest rooms; prep rooms are day-use. Consider Janiculum/Trastevere hotel blocks rather than assuming a villa stay.",
+          "sources": [
+            "/research/curated/rome/"
+          ]
+        },
+        "season": {
+          "text": "May–October hire is seasonal in planner accounts. Public accounts differ on overtime; one reports outdoor music moving inside at 22:30 and standard finish 01:00. Contract each sound and departure limit.",
+          "sources": [
+            "/research/curated/rome/"
+          ]
+        },
+        "dealbreakers": {
+          "text": "180-seat official indoor ceiling; no verified full-group indoor solution at 200–250. Rate and approved-caterer accounts conflict, no official rate card found, and marquee infrastructure would need a separate permitted quote.",
+          "sources": [
+            "/research/curated/rome/"
+          ]
+        }
+      },
+      "cost_notes": {
+        "text": "No complete comparable Villa Aurelia wedding-day estimate is verified. A rounded €20–30k hire plus €150–300/guest catering model gives €42.5–75k (~$46.5–82k) at 150 BEFORE extras, surcharges, applicable catering tax and any weather structure. Planner/package products have different scopes and must not be merged into one quote.",
+        "sources": [
+          "/research/curated/rome/"
+        ]
+      }
+    },
+    "hotel-cipriani": {
+      "name": "Hotel Cipriani, A Belmond Hotel",
+      "selection": "front-runner",
+      "preference": "Will and Ally’s Venice leader. Compare the exact gardens and historic Granaries rooms, not a generic resort ballroom.",
+      "official_url": "https://www.belmond.com/en/hotels/europe/italy/hotel-cipriani-venice/celebrations",
+      "design": {
+        "status": "reference",
+        "text": "Your Venice leader: gardens and lagoon views, with historic waterfront Granaries as the indoor alternative. Longhi has more character and daylight than a generic hotel function room, but is not a Palm House-like glasshouse.",
+        "sources": [
+          "/research/curated/venice/"
+        ]
+      },
+      "fit": {
+        "100": {
+          "status": "conditional",
+          "text": "Garden dinner and Longhi/Tiziano rain alternatives are plausible; confirm the held rooms and a dance layout or separate dance room.",
+          "sources": [
+            "/research/curated/venice/"
+          ]
+        },
+        "150": {
+          "status": "conditional",
+          "text": "Casanova Gardens outdoors; price Longhi dinner plus Tiziano dancing, or a signed Longhi-with-floor plan. Confirm wet ceremony and aperitivo as well.",
+          "sources": [
+            "/research/curated/venice/"
+          ]
+        },
+        "200": {
+          "status": "conditional",
+          "text": "Longhi’s 220 banquet maximum is not 200 with a dance floor. Report recommends Longhi dinner and Tiziano dancing; secure both and a wet ceremony plan.",
+          "sources": [
+            "/research/curated/venice/"
+          ]
+        },
+        "250": {
+          "status": "conditional",
+          "text": "Not a verified 250-person outdoor banquet; official garden sheets conflict at 220/250. Indoor dinner requires split rooms. Only reconsider with signed plans and acceptance of that compromise.",
+          "sources": [
+            "/research/curated/venice/"
+          ]
+        }
+      },
+      "facts": {
+        "outdoor": {
+          "text": "Casanova Gardens or Antique Garden, with lagoon-edge aperitivo. Fondamenta Terrace is listed for 200 cocktails, not 200 seated dinner. Do not assume the pool deck or accommodation courtyards are event spaces.",
+          "sources": [
+            "/research/curated/venice/"
+          ]
+        },
+        "backup": {
+          "text": "Historic Granaries: Longhi 220 banquet; Tiziano 120 banquet. These are not dinner-plus-dance capacities. At 150–200 hold Longhi for dinner and Tiziano for dancing; 250 requires split dinner rooms.",
+          "sources": [
+            "/research/curated/venice/"
+          ]
+        },
+        "architecture": {
+          "text": "Restored waterfront Granaries have historic character. Longhi is the stronger dinner backup; Tiziano reads as a more traditional small ballroom.",
+          "sources": [
+            "/research/curated/venice/"
+          ]
+        },
+        "light": {
+          "text": "Longhi has daylight and lagoon frontage, but not a glasshouse’s continuous garden connection.",
+          "sources": [
+            "/research/curated/venice/"
+          ]
+        },
+        "dealbreakers": {
+          "text": "Official garden-capacity sheets conflict; 250 is unverified outdoors and split indoors. Confirm room availability, any hotel buyout/minimum stay, boat logistics, sound limits and all mandatory commitments in a dated proposal.",
+          "sources": [
+            "/research/curated/venice/"
+          ]
+        }
+      },
+      "reported_costs": {
+        "100": {
+          "text": "€72–117k / $79–128k",
+          "sources": [
+            "/research/curated/venice/"
+          ],
+          "note": "Event-spaces-only wedding-day model, only if sold separately. Not a hotel buyout quote; mandatory room commitments and exact layout/boat needs remain to confirm."
+        },
+        "150": {
+          "text": "€88–139k / $96–152k",
+          "sources": [
+            "/research/curated/venice/"
+          ],
+          "note": "Event-spaces-only wedding-day model, only if sold separately. Not a hotel buyout quote; mandatory room commitments and exact layout/boat needs remain to confirm."
+        },
+        "200": {
+          "text": "€101–158k / $110–173k",
+          "sources": [
+            "/research/curated/venice/"
+          ],
+          "note": "Event-spaces-only wedding-day model, only if sold separately. Not a hotel buyout quote; mandatory room commitments and exact layout/boat needs remain to confirm."
+        },
+        "250": {
+          "text": "€117–180k / $127–196k",
+          "sources": [
+            "/research/curated/venice/"
+          ],
+          "note": "Event-spaces-only wedding-day model, only if sold separately. Not a hotel buyout quote; mandatory room commitments and exact layout/boat needs remain to confirm."
+        }
+      }
+    },
+    "oheka-castle": {
+      "design": {
+        "status": "on-hold",
+        "text": "Hold: the Long Island report raises ownership/deposit-risk concerns, while the suburbs report shortlists it. Verify independently before considering a booking.",
+        "sources": [
+          "/research/curated/long-island/",
+          "/research/curated/nj-ct-suburbs/"
+        ]
+      }
+    },
+    "cia-at-greystone": {
+      "fit": {
+        "100": {
+          "status": "supported",
+          "text": "The report supports the Historic Barrel Room dinner-and-dancing setup at these counts, with indoor ceremony and flip to confirm. Herb Terrace cannot hold a 200–250 seated outdoor dinner.",
+          "sources": [
+            "/research/curated/napa/"
+          ]
+        },
+        "150": {
+          "status": "supported",
+          "text": "The report supports the Historic Barrel Room dinner-and-dancing setup at these counts, with indoor ceremony and flip to confirm. Herb Terrace cannot hold a 200–250 seated outdoor dinner.",
+          "sources": [
+            "/research/curated/napa/"
+          ]
+        },
+        "200": {
+          "status": "conditional",
+          "text": "The report supports the Historic Barrel Room dinner-and-dancing setup at these counts, with indoor ceremony and flip to confirm. Herb Terrace cannot hold a 200–250 seated outdoor dinner.",
+          "sources": [
+            "/research/curated/napa/"
+          ]
+        },
+        "250": {
+          "status": "conditional",
+          "text": "The report supports the Historic Barrel Room dinner-and-dancing setup at these counts, with indoor ceremony and flip to confirm. Herb Terrace cannot hold a 200–250 seated outdoor dinner.",
+          "sources": [
+            "/research/curated/napa/"
+          ]
+        }
+      }
+    },
+    "the-foundry": {
+      "additional_reports": [
+        "/research/curated/manhattan/"
+      ]
+    },
+    "wolffer-estate-vineyard": {
+      "fit": {
+        "100": {
+          "status": "conditional",
+          "text": "175 hard cap in the report; outdoor/covered-terrace format and ceremony rain tent above 100 need approval. Not a 200- or 250-person option.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "150": {
+          "status": "conditional",
+          "text": "175 hard cap in the report; outdoor/covered-terrace format and ceremony rain tent above 100 need approval. Not a 200- or 250-person option.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "200": {
+          "status": "no",
+          "text": "175 hard cap in the report; outdoor/covered-terrace format and ceremony rain tent above 100 need approval. Not a 200- or 250-person option.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "250": {
+          "status": "no",
+          "text": "175 hard cap in the report; outdoor/covered-terrace format and ceremony rain tent above 100 need approval. Not a 200- or 250-person option.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        }
+      }
+    },
+    "raphael-vineyard": {
+      "fit": {
+        "100": {
+          "status": "conditional",
+          "text": "Approximately 175 indoors is reported by a secondary source, not an official dinner-plus-dance diagram. Confirm outdoor ceremony and 100–150 dance layout; not 200–250.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "150": {
+          "status": "conditional",
+          "text": "Approximately 175 indoors is reported by a secondary source, not an official dinner-plus-dance diagram. Confirm outdoor ceremony and 100–150 dance layout; not 200–250.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "200": {
+          "status": "no",
+          "text": "Approximately 175 indoors is reported by a secondary source, not an official dinner-plus-dance diagram. Confirm outdoor ceremony and 100–150 dance layout; not 200–250.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "250": {
+          "status": "no",
+          "text": "Approximately 175 indoors is reported by a secondary source, not an official dinner-plus-dance diagram. Confirm outdoor ceremony and 100–150 dance layout; not 200–250.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        }
+      }
+    },
+    "sparkling-pointe": {
+      "fit": {
+        "100": {
+          "status": "conditional",
+          "text": "Use the 2026–27 packet’s 100 seated indoors rather than the website’s 120. Above 100 requires a couple-funded tent, not an equivalent scenic indoor room.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "150": {
+          "status": "conditional",
+          "text": "Use the 2026–27 packet’s 100 seated indoors rather than the website’s 120. Above 100 requires a couple-funded tent, not an equivalent scenic indoor room.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "200": {
+          "status": "conditional",
+          "text": "Use the 2026–27 packet’s 100 seated indoors rather than the website’s 120. Above 100 requires a couple-funded tent, not an equivalent scenic indoor room.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "250": {
+          "status": "conditional",
+          "text": "Use the 2026–27 packet’s 100 seated indoors rather than the website’s 120. Above 100 requires a couple-funded tent, not an equivalent scenic indoor room.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        }
+      }
+    },
+    "nyit-de-seversky-mansion": {
+      "fit": {
+        "100": {
+          "status": "supported",
+          "text": "Official ballroom plan: 150 with dance floor. At 200–250 dinner/dancing split across connected rooms, not one room.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "150": {
+          "status": "supported",
+          "text": "Official ballroom plan: 150 with dance floor. At 200–250 dinner/dancing split across connected rooms, not one room.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "200": {
+          "status": "conditional",
+          "text": "Official ballroom plan: 150 with dance floor. At 200–250 dinner/dancing split across connected rooms, not one room.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "250": {
+          "status": "conditional",
+          "text": "Official ballroom plan: 150 with dance floor. At 200–250 dinner/dancing split across connected rooms, not one room.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        }
+      }
+    },
+    "canoe-place-inn-cottages": {
+      "fit": {
+        "100": {
+          "status": "conditional",
+          "text": "Ballroom reception listed to 250, indoor ceremony only 200. Confirm dance-floor and full wet ceremony/flip, especially at 250.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "150": {
+          "status": "conditional",
+          "text": "Ballroom reception listed to 250, indoor ceremony only 200. Confirm dance-floor and full wet ceremony/flip, especially at 250.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "200": {
+          "status": "conditional",
+          "text": "Ballroom reception listed to 250, indoor ceremony only 200. Confirm dance-floor and full wet ceremony/flip, especially at 250.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "250": {
+          "status": "conditional",
+          "text": "Ballroom reception listed to 250, indoor ceremony only 200. Confirm dance-floor and full wet ceremony/flip, especially at 250.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        }
+      }
+    },
+    "rg-ny": {
+      "fit": {
+        "100": {
+          "status": "conditional",
+          "text": "Report supports up to 200 in barn/peak tent configurations, with layout to confirm. At 250 the raw Las Vides field requires complete tent and infrastructure, not the barn.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "150": {
+          "status": "conditional",
+          "text": "Report supports up to 200 in barn/peak tent configurations, with layout to confirm. At 250 the raw Las Vides field requires complete tent and infrastructure, not the barn.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "200": {
+          "status": "conditional",
+          "text": "Report supports up to 200 in barn/peak tent configurations, with layout to confirm. At 250 the raw Las Vides field requires complete tent and infrastructure, not the barn.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "250": {
+          "status": "conditional",
+          "text": "Report supports up to 200 in barn/peak tent configurations, with layout to confirm. At 250 the raw Las Vides field requires complete tent and infrastructure, not the barn.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        }
+      }
+    },
+    "bedell-cellars": {
+      "fit": {
+        "100": {
+          "status": "conditional",
+          "text": "200 seated maximum; no documented equally scenic indoor full-group rain plan at 150–200. Not 250.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "150": {
+          "status": "conditional",
+          "text": "200 seated maximum; no documented equally scenic indoor full-group rain plan at 150–200. Not 250.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "200": {
+          "status": "conditional",
+          "text": "200 seated maximum; no documented equally scenic indoor full-group rain plan at 150–200. Not 250.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "250": {
+          "status": "no",
+          "text": "200 seated maximum; no documented equally scenic indoor full-group rain plan at 150–200. Not 250.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        }
+      }
+    },
+    "san-diego-botanic-garden": {
+      "fit": {
+        "100": {
+          "status": "supported",
+          "text": "Dickinson Conservatory caps at 150 seated indoors; 150 needs a dinner/dance layout. No full indoor alternative for 200–250.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "150": {
+          "status": "conditional",
+          "text": "Dickinson Conservatory caps at 150 seated indoors; 150 needs a dinner/dance layout. No full indoor alternative for 200–250.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "200": {
+          "status": "no",
+          "text": "Dickinson Conservatory caps at 150 seated indoors; 150 needs a dinner/dance layout. No full indoor alternative for 200–250.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "250": {
+          "status": "no",
+          "text": "Dickinson Conservatory caps at 150 seated indoors; 150 needs a dinner/dance layout. No full indoor alternative for 200–250.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        }
+      },
+      "name": "San Diego Botanic Garden — Dickinson Conservatory"
+    },
+    "the-prado": {
+      "fit": {
+        "100": {
+          "status": "supported",
+          "text": "Report supports the Grand Ballroom dinner-and-dancing arrangement at all four counts; published dancing capacity is 320. Confirm exact ceremony and rain turnover.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "150": {
+          "status": "supported",
+          "text": "Report supports the Grand Ballroom dinner-and-dancing arrangement at all four counts; published dancing capacity is 320. Confirm exact ceremony and rain turnover.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "200": {
+          "status": "supported",
+          "text": "Report supports the Grand Ballroom dinner-and-dancing arrangement at all four counts; published dancing capacity is 320. Confirm exact ceremony and rain turnover.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "250": {
+          "status": "supported",
+          "text": "Report supports the Grand Ballroom dinner-and-dancing arrangement at all four counts; published dancing capacity is 320. Confirm exact ceremony and rain turnover.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        }
+      },
+      "name": "The Prado at Balboa Park"
+    },
+    "japanese-friendship-garden": {
+      "fit": {
+        "100": {
+          "status": "supported",
+          "text": "100 fits inside with a dance floor. 150 uses a covered Koi Deck/split arrangement, not equivalent fully enclosed indoor dinner. No full indoor backup at 200–250.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "150": {
+          "status": "conditional",
+          "text": "100 fits inside with a dance floor. 150 uses a covered Koi Deck/split arrangement, not equivalent fully enclosed indoor dinner. No full indoor backup at 200–250.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "200": {
+          "status": "no",
+          "text": "100 fits inside with a dance floor. 150 uses a covered Koi Deck/split arrangement, not equivalent fully enclosed indoor dinner. No full indoor backup at 200–250.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "250": {
+          "status": "no",
+          "text": "100 fits inside with a dance floor. 150 uses a covered Koi Deck/split arrangement, not equivalent fully enclosed indoor dinner. No full indoor backup at 200–250.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        }
+      },
+      "name": "Japanese Friendship Garden — Inamori Pavilion"
+    },
+    "the-inn-at-rancho-santa-fe": {
+      "fit": {
+        "100": {
+          "status": "supported",
+          "text": "Azalea I caps at 150 indoors; 150 needs layout approval. Above 150 has no verified single-room indoor option in the report.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "150": {
+          "status": "conditional",
+          "text": "Azalea I caps at 150 indoors; 150 needs layout approval. Above 150 has no verified single-room indoor option in the report.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "200": {
+          "status": "no",
+          "text": "Azalea I caps at 150 indoors; 150 needs layout approval. Above 150 has no verified single-room indoor option in the report.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "250": {
+          "status": "no",
+          "text": "Azalea I caps at 150 indoors; 150 needs layout approval. Above 150 has no verified single-room indoor option in the report.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        }
+      },
+      "name": "The Inn at Rancho Santa Fe"
+    },
+    "rancho-bernardo-inn": {
+      "fit": {
+        "100": {
+          "status": "supported",
+          "text": "100–200 can use the garden-facing Bernardo Ballroom (reported 220); 250 moves to the more conventional Aragon Ballroom, a design compromise.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "150": {
+          "status": "supported",
+          "text": "100–200 can use the garden-facing Bernardo Ballroom (reported 220); 250 moves to the more conventional Aragon Ballroom, a design compromise.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "200": {
+          "status": "supported",
+          "text": "100–200 can use the garden-facing Bernardo Ballroom (reported 220); 250 moves to the more conventional Aragon Ballroom, a design compromise.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "250": {
+          "status": "conditional",
+          "text": "100–200 can use the garden-facing Bernardo Ballroom (reported 220); 250 moves to the more conventional Aragon Ballroom, a design compromise.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        }
+      },
+      "name": "Rancho Bernardo Inn"
+    },
+    "fairmont-grand-del-mar": {
+      "fit": {
+        "100": {
+          "status": "supported",
+          "text": "100–150 can use the Capella with dancing (reported 170); 200–250 move to the formal hotel ballroom, a material design compromise.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "150": {
+          "status": "supported",
+          "text": "100–150 can use the Capella with dancing (reported 170); 200–250 move to the formal hotel ballroom, a material design compromise.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "200": {
+          "status": "conditional",
+          "text": "100–150 can use the Capella with dancing (reported 170); 200–250 move to the formal hotel ballroom, a material design compromise.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        },
+        "250": {
+          "status": "conditional",
+          "text": "100–150 can use the Capella with dancing (reported 170); 200–250 move to the formal hotel ballroom, a material design compromise.",
+          "sources": [
+            "/research/curated/san-diego/"
+          ]
+        }
+      },
+      "name": "Fairmont Grand Del Mar"
+    },
+    "winvian-farm": {},
+    "crossed-keys-estate": {},
+    "saltwater-farm-vineyard": {},
+    "sands-point-preserve-hempstead-house": {
+      "fit": {
+        "100": {
+          "status": "no",
+          "text": "Report lists a 150-guest minimum; larger weddings need an approved connected-room dinner/dancing and full-weather plan.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "150": {
+          "status": "conditional",
+          "text": "Report lists a 150-guest minimum; larger weddings need an approved connected-room dinner/dancing and full-weather plan.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "200": {
+          "status": "conditional",
+          "text": "Report lists a 150-guest minimum; larger weddings need an approved connected-room dinner/dancing and full-weather plan.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        },
+        "250": {
+          "status": "conditional",
+          "text": "Report lists a 150-guest minimum; larger weddings need an approved connected-room dinner/dancing and full-weather plan.",
+          "sources": [
+            "/research/curated/long-island/"
+          ]
+        }
+      },
+      "name": "Sands Point Preserve — Hempstead House"
+    }
+  }
+}

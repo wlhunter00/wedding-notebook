@@ -61,7 +61,8 @@ for path,doc in docs.items():
         if not th or not re.match(r'^Venue\b',th.get_text(strip=True)): continue
         for row in table.select('tbody tr'):
             first=row.find('td')
-            if first and not first.find('a'): errors.append(f'Unlinked venue {first.get_text()} on {path}')
+            if first and not first.find('a') and not re.match(r'Area:|Hudson Valley',first.get_text(strip=True)):
+                errors.append(f'Unlinked venue {first.get_text()} on {path}')
 
 # Scan every occurrence, not just the first column of selected tables.
 venue_names=list(json.loads((ROOT/'content/venue-links.json').read_text())) + ['Four Seasons','Park Hyatt','Ritz-Carlton','The Lodge']

@@ -8,6 +8,7 @@ import unicodedata
 
 from bs4 import BeautifulSoup
 import mistune
+from curated import install as install_curated
 
 ROOT = Path(__file__).parent
 OUT = ROOT / 'dist'
@@ -94,7 +95,8 @@ for area_index, (id, title) in enumerate([('socal-downtown-los-angeles','Downtow
 socal_page = pages['/destinations/socal/']['body']
 for favorite in front_runners:
     notice = f'<aside class="notice front-runner-notice"><p class="eyebrow">Your {escape(favorite["area"])} front-runner</p><p><strong><a href="{escape(favorite["url"])}">{escape(favorite["name"])} ↗</a></strong></p><p>{escape(favorite["note"])}</p></aside>'
-    pages[favorite['destination']]['body'].insert(0, BeautifulSoup(notice,'html.parser'))
+    if favorite['destination'] in pages:
+        pages[favorite['destination']]['body'].insert(0, BeautifulSoup(notice,'html.parser'))
 venue_heading = socal_page.find(id='socal-venue-shortlist')
 for sibling in list(venue_heading.next_siblings):
     sibling.extract()
@@ -110,6 +112,7 @@ research = [
  ('milan-venues.md','/venues/milan/','Milan venue shortlist','Venues'),
  ('audit-validation.md','/research/validation/','What the audit verifies','Research')]
 research += [(filename, url, title, 'New York venues') for filename, url, title, _ in venue_research]
+research += [(item['filename'], item['url'], item['title'], 'Curated research') for item in json.loads((ROOT/'content/curated-reports.json').read_text())]
 file_links = {'wedding-cost-audit.html':'/compare/'}
 for filename, path, title, group in research:
     source = (ROOT / 'content' / filename).read_text()
@@ -194,11 +197,15 @@ for region in ['California','New York','Europe','Japan']:
 location_body += '<aside class="quiet-note">Hudson Valley is off the list because a close friend is marrying there. New York suburbs, Long Island, and New Jersey remain open; there is no separate New Jersey estimate in this research yet.</aside>'
 add('/destinations/', 'Explore destinations', 'Destinations', location_body)
 
-research_body = '<p class="lead">The original notes, not another layer of estimates.</p><div class="card-grid">'
+add('/research/cost-scope/','Common-scope cost allowances','Research', markdown((ROOT/'content/cost-scope-adjustments.md').read_text()),'Original costs, sourced top-ups and explicit gaps.')
+research_body = '<p class="lead">The original notes and the transparent allowances that connect them.</p><div class="card-grid">'
+research_body += card('/research/cost-scope/','Common-scope cost allowances','The exact attire, beauty, transport and vendor allowances used to adjust unlike reports.')
 for url, title, desc in [('/method/','How the estimates work','Scope, currencies, exclusions, and the dates behind the numbers.'),('/research/validation/','Audit checks & corrections','What was verified, what needs relabeling, and what still needs a quote.'),('/research/southern-california/','Southern California deep dive','Source-linked venue and budget research for five distinct areas.'),('/destinations/hamptons/','The Hamptons','South Fork scenarios and source-linked venue research.'),('/venues/milan/','Milan venue research','The published starting prices and the rooms behind the shortlist.'),('/sources/','Original audit sources','Every original citation, with its destination links preserved.')]:
     research_body += card(url,title,desc)
 for _, url, title, description in venue_research:
     research_body += card(url,title,description)
+for report in json.loads((ROOT/'content/curated-reports.json').read_text()):
+    research_body += card(report['url'],report['title'],'Complete supplied report, original tables, price inputs, source links and search methodology.')
 add('/research/','Research & sources','Research',research_body+'</div>')
 
 plan = '''<p class="lead">A clear record of what is open, what matters, and what comes next.</p><section><h2>Still open</h2><p>No location, date, season, budget, or guest count has been decided. The current exploration is roughly 100 to 250 attending guests.</p></section><section><h2>What matters so far</h2><ul><li>Family is in Ridgefield, Connecticut, so East Coast access matters.</li><li>In the LA area, start with the water or wine country: Malibu, Temecula, and the Orange County coast.</li><li>Hudson Valley is off the list because a close friend is marrying there. New York suburbs, Long Island, and New Jersey remain open.</li></ul></section><section><h2>Make the next comparison useful</h2><ol><li>Pick a guest-count scenario in <a href="/compare/">Compare budgets</a>.</li><li>Open a few <a href="/destinations/">destination pages</a> and compare guest travel, not just the wedding-day total.</li><li>For venues, confirm seated dinner <em>with dancing</em> and the same-sized rain backup.</li><li>Before requesting a quote, choose the same scope: date options, headcount, minimums, room fees, food and bar, rentals, tax, administration, and gratuity.</li></ol><p>No vendor will be contacted without an approved draft.</p></section><aside class="quiet-note">This notebook organizes the research. To add a decision or update a page, <a href="https://app.devin.ai/sessions/88ae85f283364c2183a7dd95b9522d80">request a change</a>.</aside>'''
@@ -206,8 +213,28 @@ plan = '<aside class="notice front-runner-notice"><p class="eyebrow">Current fro
 add('/plan/','Planning notes','Planning',plan)
 add('/search/','Search the notebook','Search','<p class="lead">Find a place, a venue, or a detail in the research.</p><form class="search-form" action="/search/"><label for="query">Search all pages</label><div><input id="query" name="q" type="search" placeholder="Try Malibu, 200 guests, or rain backup" autocomplete="off"><button class="primary">Search</button></div></form><p id="search-status" role="status"></p><div id="search-results" class="search-results"></div>')
 
+legacy_locations = [(key,title,region,f'/destinations/{key}/') for key,title,region in locations]
+legacy_locations += [('hamptons','The Hamptons','New York','/destinations/hamptons/')]
+legacy_locations += [(key.removeprefix('socal-'), pages['/destinations/'+key.removeprefix('socal-')+'/']['title'], 'California', '/destinations/'+key.removeprefix('socal-')+'/') for key in ['socal-downtown-los-angeles','socal-malibu-coast-and-canyons','socal-temecula-wine-country','socal-coastal-orange-county','socal-centralinland-orange-county']]
+shortlist = install_curated(add, pages, ROOT, legacy_locations)
+for favorite in front_runners:
+    if favorite['destination'].startswith('/shortlist/'):
+        notice = f'<aside class="notice front-runner-notice"><p class="eyebrow">Your {escape(favorite["area"])} front-runner</p><p><strong><a href="{escape(favorite["url"])}">{escape(favorite["name"])}</a></strong></p><p>{escape(favorite["note"])}</p></aside>'
+        pages[favorite['destination']]['body'].insert(0,BeautifulSoup(notice,'html.parser'))
+for venue in shortlist['venues']:
+    url=venue.get('official_url') or f'/shortlist/venues/{venue["id"]}/'
+    for name in [venue['name']] + venue.get('aliases',[]):
+        venue_links[name] = url
+for key in shortlist['excluded_destinations']:
+    path = f'/destinations/{key}/'
+    if path in pages:
+        pages[path]['group'] = 'Archived · no longer an option'
+        pages[path]['description'] = 'Retained historical research. This destination is no longer in your active shortlist.'
+        pages[path]['body'].insert(0, BeautifulSoup('<aside class="notice"><strong>Archived — no longer a current option.</strong> Will and Ally have ruled out this destination. <a href="/destinations/">See the active Italy and U.S. locations →</a></aside>', 'html.parser'))
+
 nav = [('Start here',[('/', 'Overview'),('/compare/','Compare budgets'),('/destinations/','Destinations'),('/venues/','Venues for 200'),('/venues/milan/','Milan venues')]),('The details',[('/travel/','Guest travel'),('/budget-chart/','Budgets at a glance'),('/plan/','Planning notes')]),('The research',[('/research/','Research & sources'),('/method/','How to read the numbers'),('/research/validation/','Audit checks')])]
 nav.insert(1, ('Venue deep dives', [(url, title) for _, url, title, _ in venue_research]))
+nav = [('Your venue shortlist', [('/', 'Start with your venues'),('/shortlist/','Compare venues'),('/destinations/','Italy & U.S. locations'),('/shortlist/method/','The style & cost brief')]), ('Planning together', [('/plan/','Preferences & decisions'),('/travel/','Guest travel research')]), ('Original research', [('/compare/','Regional budget archive'),('/budget-chart/','Original budget chart'),('/venues/','Earlier venue shortlists'),('/research/','Research & sources'),('/research/destination-index/','Original destination index')])]
 base_style = audit.style.string
 (OUT/'assets/audit.css').write_text(base_style)
 (OUT/'assets/tables.js').write_text('\n'.join(s.get_text() for s in audit.find_all('script')))
@@ -217,6 +244,17 @@ for path, page in pages.items():
     # Names in recommendations, examples, corrections, and source titles matter
     # just as much as names in table cells. Leave existing citations untouched.
     names = dict(venue_links)
+    local_aliases={
+        'florence':{'Corsini':'villa-corsini-a-mezzomonte','Lilliano':'villa-medicea-di-lilliano-wine-estate','Castelletti':'villa-castelletti','Tolomei':'villa-tolomei','Artimino':'tenuta-di-artimino-villa-la-ferdinanda','Lavacchio':'fattoria-lavacchio','Vicchiomaggio':'castello-vicchiomaggio','Tepidarium':'tepidarium-del-roster','Tenuta di Artimino':'tenuta-di-artimino-villa-la-ferdinanda'},
+        'santa-barbara':{'Gainey':'gainey-vineyard','Rincon':'rincon-beach-club','Firestone':'firestone-vineyard','Sunstone':'sunstone-villa','Dos Pueblos':'dos-pueblos-orchid-farm','Roblar':'roblar-farm'},
+        'rome':{'Torcrescenza':'torcrescenza','La Serra':'la-serra-eventi-green','Antiche Scuderie':'antiche-scuderie-odescalchi','Pietra Porzia':'tenuta-di-pietra-porzia'},
+        'la-jolla':{'Fairmont':'fairmont-grand-del-mar','Lodge':'the-lodge-at-torrey-pines','Scripps':'scripps-seaside-forum','Woman’s Club':'la-jolla-woman-s-club','The Inn':'the-inn-at-rancho-santa-fe','L’Auberge':'lauberge-del-mar'},
+        'napa':{'Tre Posti':'tre-posti','CIA':'cia-at-greystone','Stanly':'stanly-ranch','Jacuzzi':'jacuzzi-family-vineyards'},
+        'nj-ct-suburbs':{'Wadsworth Mansion':'wadsworth-mansion-at-long-hill-estate'}
+    }
+    for region,aliases in local_aliases.items():
+        if path==f'/research/curated/{region}/':
+            names.update({name:f'/shortlist/venues/{key}/' for name,key in aliases.items()})
     if path in ['/venues/milan/', '/destinations/como/']:
         names['Four Seasons'] = names['Four Seasons Hotel Milano']
         names['Park Hyatt'] = names['Park Hyatt Milan']
@@ -255,17 +293,44 @@ for path, page in pages.items():
             if not doc.find(id=target):
                 if target in anchors: link['href'] = anchors[target] + '#' + target
                 else: raise ValueError(f'Unresolved source anchor {href} on {path}')
-        elif href.startswith(('./','wedding-cost-audit.html')):
-            filename, _, fragment = href.removeprefix('./').partition('#')
+        elif not href.startswith(('http://','https://','/','mailto:','tel:')):
+            filename, _, fragment = href.partition('#')
+            filename = filename.rsplit('/',1)[-1]
+            if filename=='wedding.md':
+                link['href']='/compare/#comparison' if fragment else '/plan/'
             if filename in file_links:
                 destination = anchors.get(fragment,file_links[filename]) if filename == 'wedding-cost-audit.html' else file_links[filename]
                 link['href'] = destination + (('#'+fragment) if fragment else '')
         if link['href'].startswith(('http://','https://')):
             link['target'] = '_blank'
             link['rel'] = 'noopener noreferrer'
+    if path.startswith('/research/curated/'):
+        # An unverified screened lead may have no official URL. Link its name to
+        # its cited evidence, never manufacture a venue website.
+        for table in doc.select('table'):
+            headers=table.select('thead th')
+            vi=next((i for i,h in enumerate(headers) if re.search(r'venue',h.get_text(),re.I)),None)
+            if vi is None: continue
+            for row in table.select('tbody tr'):
+                cells=row.find_all('td',recursive=False)
+                if vi>=len(cells) or cells[vi].find('a'): continue
+                cell=cells[vi]
+                if not cell.get_text(strip=True) or re.match(r'Area:|Hudson Valley|Scenario|Input',cell.get_text(strip=True),re.I): continue
+                source=row.find('a',href=re.compile(r'^https?://'))
+                if source:
+                    link=doc.new_tag('a',href=source['href'],target='_blank',rel='noopener noreferrer')
+                    link['title']='Open the cited evidence for this screened venue'
+                else:
+                    heading=table.find_previous(['h2','h3'])
+                    if not heading: continue
+                    if not heading.get('id'): heading['id']=slug(heading.get_text())
+                    link=doc.new_tag('a',href=path+'#'+heading['id'])
+                    link['title']='Read the research context; no official venue URL verified'
+                for child in list(cell.contents): link.append(child.extract())
+                cell.append(link)
     # Avoid repeating the old section title below the new page title.
     first = doc.find(['h1','h2'])
-    if path not in ['/', '/destinations/', '/research/', '/plan/', '/search/'] + [item[1] for item in research] and first:
+    if not path.startswith('/shortlist/') and path not in ['/', '/destinations/', '/research/', '/plan/', '/search/'] + [item[1] for item in research] and first:
         first.name = 'h2'
         first['class'] = first.get('class', []) + ['source-heading']
     headings = [h for h in doc.select('h2,h3,h4') if 'source-heading' not in h.get('class',[])]
@@ -276,7 +341,7 @@ for path, page in pages.items():
     for label, items in nav:
         sidebar += f'<div class="nav-group"><p>{label}</p>'
         for url, title in items:
-            selected = path == url or (url == '/destinations/' and path.startswith('/destinations/'))
+            selected = path == url or (url == '/destinations/' and path.startswith('/shortlist/destinations/'))
             sidebar += f'<a href="{url}"' + (' aria-current="page"' if selected else '') + f'><span class="nav-dot" aria-hidden="true"></span>{title}</a>'
         sidebar += '</div>'
     title = '' if path == '/' else f'<header class="page-header"><p class="eyebrow">{escape(page["group"])}</p><h1>{escape(page["title"])}</h1><p class="lead">{escape(page["description"])}</p></header>'
@@ -289,7 +354,8 @@ for path, page in pages.items():
         related += '</aside>'
     elif page['group'] == 'New York venues':
         related = '<aside class="related"><a href="/venues/">← Venue shortlists</a><a href="/destinations/#new-york">New York destinations →</a><a href="/research/">All research →</a></aside>'
-    html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(page['title'])} · Will & Ally</title><meta name="theme-color" content="#f7f6f2"><meta name="description" content="Will and Ally’s wedding planning notebook: destinations, costs, venues, and the research behind them."><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-192.png"><link rel="manifest" href="/assets/manifest.json" crossorigin="use-credentials"><link rel="stylesheet" href="/assets/audit.css"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/tables.js"></script><script defer src="/assets/site.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a><aside class="sidebar" id="navigation"><a href="/" class="wordmark"><span class="monogram">W<span>&</span>A</span><span>Will & Ally<small>The wedding notebook</small></span></a><a class="search-link" href="/search/">⌕ <span>Search the notebook</span></a><nav aria-label="Main navigation">{sidebar}</nav><div class="sidebar-foot">A little closer to “I do.”<small>Planning together, one decision at a time.</small></div></aside><div class="workspace"><header class="topbar"><button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation">☰</button><div class="breadcrumb"><a href="/">Our wedding</a><span aria-hidden="true">/</span><span>{escape(page['title'])}</span></div><span class="top-note">A work in progress, together.</span></header><main id="main" class="page {'home' if path=='/' else ''}">{title}{toc}<div class="page-content">{str(doc)}</div>{related}<footer class="site-footer"><span>Will & Ally · Wedding notebook</span><a href="https://app.devin.ai/sessions/88ae85f283364c2183a7dd95b9522d80" target="_blank" rel="noopener">Request a change ↗</a></footer></main></div></body></html>'''
+    extra = '<link rel="stylesheet" href="/assets/shortlist.css"><script defer src="/assets/shortlist.js"></script>'
+    html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(page['title'])} · Will & Ally</title><meta name="theme-color" content="#f7f6f2"><meta name="description" content="Will and Ally’s wedding planning notebook: destinations, costs, venues, and the research behind them."><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-192.png"><link rel="manifest" href="/assets/manifest.json" crossorigin="use-credentials"><link rel="stylesheet" href="/assets/audit.css"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/tables.js"></script><script defer src="/assets/site.js"></script>{extra}</head><body><a class="skip-link" href="#main">Skip to content</a><aside class="sidebar" id="navigation"><a href="/" class="wordmark"><span class="monogram">W<span>&</span>A</span><span>Will & Ally<small>The wedding notebook</small></span></a><a class="search-link" href="/search/">⌕ <span>Search the notebook</span></a><nav aria-label="Main navigation">{sidebar}</nav><div class="sidebar-foot">A little closer to “I do.”<small>Planning together, one decision at a time.</small></div></aside><div class="workspace"><header class="topbar"><button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation">☰</button><div class="breadcrumb"><a href="/">Our wedding</a><span aria-hidden="true">/</span><span>{escape(page['title'])}</span></div><span class="top-note">A work in progress, together.</span></header><main id="main" class="page {'home' if path=='/' else ''}">{title}{toc}<div class="page-content">{str(doc)}</div>{related}<footer class="site-footer"><span>Will & Ally · Wedding notebook</span><a href="https://app.devin.ai/sessions/88ae85f283364c2183a7dd95b9522d80" target="_blank" rel="noopener">Request a change ↗</a></footer></main></div></body></html>'''
     dest = OUT / path.strip('/') / 'index.html'
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(html)

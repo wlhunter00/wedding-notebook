@@ -1,0 +1,107 @@
+"""Traceable adjustments: keep originals, add only identified missing categories.
+
+Unquantified gaps remain in the ranking, explicitly provisional; never zero-fill
+them or extrapolate a smaller wedding to a different attending headcount.
+"""
+from report_catalog import amounts
+
+RATE = 1.0939  # The supplied reports' November 23 ECB reference, not live FX.
+FLORENCE = '/research/curated/florence/'
+SOCA = '/research/southern-california/'
+ADJUSTMENTS = '/research/cost-scope/'
+ATTIRE_SOURCES = [ADJUSTMENTS,'https://www.zola.com/expert-advice/average-wedding-dress-cost','https://www.zola.com/expert-advice/how-much-does-a-tuxedo-rental-cost','https://www.zola.com/expert-advice/average-wedding-cost-la']
+
+
+def money(low, high):
+    return f'${round(low):,}–${round(high):,}' if low != high else f'${round(low):,}'
+
+
+def florence_models(inputs):
+    """Venue-specific hire anchors plus explicitly borrowed, fixed-scope lines."""
+    out={}
+    for g,site in inputs['site_eur'].items():
+        n=int(g)
+        food=inputs.get('food_eur',{}).get(g,[195,275,380])
+        vendors={100:(27000,45000,70000),150:(27000,45000,70000),200:(30000,49000,76000),250:(34000,54000,83000)}[n]
+        totals=[site[0]+n*food[0]+vendors[0],sum(site)/2+n*food[1]+vendors[1],site[1]+n*food[2]+vendors[2]]
+        out[g]={'low':round(totals[0]*RATE),'middle':round(totals[1]*RATE),'high':round(totals[2]*RATE),
+                'original':inputs['original'],
+                'adjustments':[f'Calculation at {n}: venue-specific hire €{site[0]:,.0f}–€{site[1]:,.0f} + {n} × €{food[0]}/€{food[1]}/€{food[2]} food/bar gross-model allowance + €{vendors[0]:,}/€{vendors[1]:,}/€{vendors[2]:,} core vendors, production, attire/beauty and local shuttles. Food and vendor lines use the Florence report’s low/middle/high model, not a venue offer. Published menu anchors are shown above, not added a second time. Hire middle is its range midpoint. Converted at $1.0939/€.'],
+                'gaps':[inputs['gap']], 'sources':[FLORENCE,ADJUSTMENTS]+inputs['sources'],
+                'complete':False,'kind':'adjusted-partial','rank_note':'venue hire midpoint + explicit middle allowances; provisional'}
+    return out
+
+
+def normalize(data):
+    for venue in data['venues']:
+        out = venue['comparison_costs'] = {}
+        inputs = data.get('cost_inputs',{}).get(venue['id'])
+        if inputs and inputs['report']=='florence':
+            out.update(florence_models(inputs))
+            inputs=None
+        if inputs:
+            for g, pair in inputs['scenarios'].items():
+                low,high=[n*1000 for n in pair]
+                vendors=({100:(27000,70000),150:(27000,70000),200:(30000,76000),250:(34000,83000)}[int(g)] if inputs['report']=='rome' else (22000,45000) if venue['id']=='palazzo-nani-bernardo' else (19000,42000))
+                out[g]={'low':round((low+vendors[0])*RATE),'high':round((high+vendors[1])*RATE),'middle':round((low+high+sum(vendors))/2*RATE),
+                        'original':f'€{low:,.0f}–€{high:,.0f} · report’s partial input, not a complete wedding',
+                        'adjustments':[f'+€{vendors[0]:,}–€{vendors[1]:,} core vendors/production/local logistics allowance from the '+('Florence' if inputs['report']=='rome' else 'Venice')+' report. Cross-region proxy for Rome; not a venue offer. Converted at the reports’ $1.0939/€, not live FX.'],
+                        'gaps':[inputs['gap']], 'sources':['/research/curated/'+inputs['report']+'/',FLORENCE] if inputs['report']=='rome' else ['/research/curated/venice/'],
+                        'complete':False,'kind':'adjusted-partial','rank_note':'adjusted range midpoint · provisional'}
+        for g in ['100','150','200','250']:
+            original = venue.get('reported_costs',{}).get(g)
+            cost = venue['costs'].get(g)
+            if original and 'low' not in original:
+                nums = amounts(original['text'])
+                if nums: original = dict(original,low=min(nums),high=max(nums))
+            # A newer report has priority over a historical model of another scope.
+            if original:
+                low,high = original['low'],original['high']
+                middle = original.get('middle') or (low+high)/2
+                sources = list(original['sources'])
+                label = original['text']
+                kind = original.get('kind','reported')
+                report = original.get('report_id','venice' if venue['id']=='hotel-cipriani' else '')
+            elif cost:
+                low,high = cost['low'],cost['high']
+                middle = cost.get('middle') or (low+high)/2
+                sources = list(cost['sources'])
+                label = money(low,high) + ' USD'
+                kind = 'full' if cost.get('comparable') else 'partial'
+                report = ''
+            else:
+                continue
+            additions, gaps = [], []
+            if report == 'la-jolla':
+                # Explicit exclusion in La Jolla; transferred, not a local quote.
+                low += 1000; high += 4000; middle += 2000
+                additions.append('+$1,000 / $2,000 / $4,000 low/middle/high host-paid local transport allowance, transferred from the Southern California coastal-OC model. Quote the actual San Diego route/fleet.')
+                sources.append(SOCA)
+            if report in ['brooklyn','la-jolla','manhattan','venice'] or venue['id']=='hotel-cipriani':
+                low += 3118; middle += 3893; high += 4668
+                additions.append('+$3,118 / $3,893 / $4,668 low/middle/high attire-and-beauty allowance for two people: dress $1,500–2,500 + related extras $800–1,200 + tux rental $150–300 + hair/makeup $668. Mid uses each range midpoint. Transferred from Zola, the Southern California report’s vendor benchmark; not a chosen outfit budget, designer ceiling or destination salon quote. No wedding-party attire included. Reconcile beauty if already bundled.')
+                sources.extend(ATTIRE_SOURCES)
+                if report in ['manhattan','venice'] or venue['id']=='hotel-cipriani':
+                    gaps.append('Original scope does not separately itemize beauty/local incidentals. The attire/beauty top-up is provisional; reconcile any already-included overlap rather than paying twice.')
+            if report == 'long-island':
+                gaps.append('Full vendor/extras allowance is reported, but attire/beauty and host-transport inclusions are not itemized. Confirm rather than double-count an allowance.')
+            if venue['id']=='winvian-farm':
+                gaps.append('Mandatory multi-night room commitment: reconcile the host-funded amount; not assumed zero.')
+            if '+' in label:
+                gaps.append('Open-ended reported upper bound; the displayed upper is not a ceiling.')
+            if kind in ['partial']:
+                # Only Milan's site + catering subtotals qualify for this top-up.
+                if venue['destination']=='milan':
+                    vendors = {100:(27000,45000,70000),150:(27000,45000,70000),200:(30000,49000,76000),250:(34000,54000,83000)}[int(g)]
+                    low+=vendors[0]*RATE; middle+=vendors[1]*RATE; high+=vendors[2]*RATE
+                    additions.append(f'+€{vendors[0]:,}/€{vendors[1]:,}/€{vendors[2]:,} vendor, production, attire and local-transport allowance, borrowed from the Florence report; regional proxy, not a Milan quote.')
+                    sources.append(FLORENCE)
+                    gaps.append('VAT, bar/inventory differences, mandatory venue fees and any lodging commitments remain unverified. Site/F&B plus allowance is provisional, not a full proposal.')
+                else:
+                    gaps.append('Partial original figure: some venue, vendor, fee/tax or weather-production costs remain unpriced. See cost notes; not a full-day quote.')
+            if not additions:
+                additions.append('No numerical top-up: retain the original model; do not add already-included vendors/transport twice.')
+            out[g] = {'low':round(low),'middle':round(middle),'high':round(high),'original':label,
+                      'adjustments':additions,'gaps':gaps,'sources':list(dict.fromkeys(sources)),
+                      'complete':not gaps,'kind':kind,'rank_note':'modeled middle' if kind=='middle' else 'original range midpoint + stated middle allowances (not a quote)' if any(a.startswith('+') for a in additions) else 'range midpoint (not a quote)'}
+    return data
