@@ -115,7 +115,7 @@ research = [
  ('socal-research.md','/research/southern-california/','Southern California research','Research'),
  ('milan-venues.md','/venues/milan/','Milan venue shortlist','Venues'),
  ('audit-validation.md','/research/validation/','What the audit verifies','Research')]
-research += [(filename, url, title, 'Venue research') for filename, url, title, _ in venue_research]
+research += [(filename, url, title, 'Venue research' if filename == 'brindare-estate-update.md' else 'New York venues') for filename, url, title, _ in venue_research]
 research += [(item['filename'], item['url'], item['title'], 'Curated research') for item in json.loads((ROOT/'content/curated-reports.json').read_text())]
 file_links = {'wedding-cost-audit.html':'/compare/'}
 for filename, path, title, group in research:
