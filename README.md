@@ -23,6 +23,8 @@ The original single-page Wedding Cost Audit remains managed by its original sess
 
 `content/front-runners.json` maintains the current regional favorites. The overview, planning notes, and matching destination pages show these consistently with direct venue links; they are shortlist preferences, not bookings or final location decisions.
 
+The Foundry and Tavern on the Green have dedicated venue-research pages, linked from the sidebar, venue shortlists, and research index. Their supplied Exa research is copied unchanged into `content/`; verification checks every figure, table, and source link against these notes. No additional web research was needed to publish them.
+
 ## Verification and link research
 
 `verify.py` checks every internal page/anchor/asset reference, every retained original audit table’s exact cell values, comparison-to-destination links, venue-name links, and the original source URL set. Sorting and column resizing use the final audit’s original script unchanged. The deployed home and comparison layouts were visually inspected; a recorded end-to-end test was not requested.

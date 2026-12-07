@@ -101,11 +101,15 @@ for sibling in list(venue_heading.next_siblings):
 venue_heading.insert_after(BeautifulSoup('<div class="area-links">'+area_cards+'</div>','html.parser'))
 
 markdown = mistune.create_markdown(escape=False, plugins=['table','strikethrough','url'])
+venue_research = [
+ ('foundry-research.md','/venues/the-foundry/','The Foundry','Long Island City · Guest-count fit, seasonal limits, rentals, catering, and curfew.'),
+ ('tavern-on-the-green.md','/venues/tavern-on-the-green/','Tavern on the Green','Central Park · Room capacities, packages, fees, budget scenarios, and tour questions.')]
 research = [
  ('hamptons-research.md','/destinations/hamptons/','The Hamptons','New York'),
  ('socal-research.md','/research/southern-california/','Southern California research','Research'),
  ('milan-venues.md','/venues/milan/','Milan venue shortlist','Venues'),
  ('audit-validation.md','/research/validation/','What the audit verifies','Research')]
+research += [(filename, url, title, 'New York venues') for filename, url, title, _ in venue_research]
 file_links = {'wedding-cost-audit.html':'/compare/'}
 for filename, path, title, group in research:
     source = (ROOT / 'content' / filename).read_text()
@@ -162,12 +166,18 @@ comparison.find(id='comparison').append(note)
 def card(url, title, text, eyebrow=''):
     return f'<a class="card" href="{url}"><span class="card-kicker">{escape(eyebrow)}</span><h2>{escape(title)} <span aria-hidden="true">↗</span></h2><p>{escape(text)}</p></a>'
 
+venue_cards = '<div class="card-grid">' + ''.join(card(url, title, description) for _, url, title, description in venue_research) + '</div>'
+venue_page = pages['/venues/']
+venue_page['body'].find('h2').insert_after(BeautifulSoup('<section><h2>Venue deep dives</h2><p>Research by venue, including options for smaller guest counts. Check each page for seated dinner and dancing limits.</p>' + venue_cards + '</section>', 'html.parser'))
+add('/venues/', venue_page['title'], venue_page['group'], venue_page['body'], venue_page['description'])
+pages['/destinations/manhattan/']['body'].insert(0, BeautifulSoup('<aside class="quiet-note">A closer look at Central Park: <a href="/venues/tavern-on-the-green/">Tavern on the Green research →</a></aside>', 'html.parser'))
+
 home = '''<section class="intro"><p class="eyebrow">Will Hunter & Ally Gerard</p><h1>Your wedding,<br>one page at a time.</h1><p class="lead">All the possibilities. A little less overwhelm.<br>A home for the research as you find your way to a plan.</p></section>
 <section class="start-panel"><div><p class="eyebrow">A good place to start</p><h2>First, find your kind of place.</h2><p>Put the budgets side by side, then open the places that feel like you. Nothing is decided yet.</p><a class="primary" href="/compare/">Compare the destinations <span aria-hidden="true">→</span></a></div><div class="rings" aria-hidden="true"><span></span><span></span></div></section>
 <section class="home-section"><div class="section-heading"><h2>The planning notebook</h2><span>Find what you need, not everything at once.</span></div><div class="card-grid">'''
 home += card('/compare/', 'Compare budgets', 'One wedding day, across places and guest counts. Sort any column or drag its edge to resize.', '01 / The big picture')
 home += card('/destinations/', 'Explore destinations', 'Coast, city, wine country, or somewhere abroad. Each place has its own page.', '02 / The possibilities')
-home += card('/venues/', 'Find a room that fits', 'Venue notes for a larger celebration, plus a closer look at Milan.', '03 / The practical details')
+home += card('/venues/', 'Find a room that fits', 'Venue notes for a larger celebration, plus closer looks at NYC and Milan.', '03 / The practical details')
 home += card('/research/', 'Follow the research', 'The source library, corrections, and the assumptions behind every estimate.', '04 / The fine print')
 home += '''</div></section><section class="home-section"><div class="section-heading"><h2>Where things stand</h2><a href="/plan/">Planning notes →</a></div><div class="status-grid"><div><span>Guest count</span><strong>100–250</strong><small>Exploring, not decided</small></div><div><span>Location & date</span><strong>Still open</strong><small>Room for the right place</small></div><div><span>Budget</span><strong>Not set yet</strong><small>Comparing the possibilities</small></div></div></section><aside class="quiet-note">All costs are planning estimates, not live quotes. Research dates and source links stay with the notes. <a href="/method/">How to read the numbers →</a></aside>'''
 home += '<aside class="quiet-note front-runner-notice"><strong>Current front-runners:</strong> ' + '; '.join(f'<a href="{escape(item["url"])}">{escape(item["name"])}</a> in {escape(item["area"])}' for item in front_runners) + '. <a href="/plan/">Shortlist notes →</a></aside>'
@@ -187,6 +197,8 @@ add('/destinations/', 'Explore destinations', 'Destinations', location_body)
 research_body = '<p class="lead">The original notes, not another layer of estimates.</p><div class="card-grid">'
 for url, title, desc in [('/method/','How the estimates work','Scope, currencies, exclusions, and the dates behind the numbers.'),('/research/validation/','Audit checks & corrections','What was verified, what needs relabeling, and what still needs a quote.'),('/research/southern-california/','Southern California deep dive','Source-linked venue and budget research for five distinct areas.'),('/destinations/hamptons/','The Hamptons','South Fork scenarios and source-linked venue research.'),('/venues/milan/','Milan venue research','The published starting prices and the rooms behind the shortlist.'),('/sources/','Original audit sources','Every original citation, with its destination links preserved.')]:
     research_body += card(url,title,desc)
+for _, url, title, description in venue_research:
+    research_body += card(url,title,description)
 add('/research/','Research & sources','Research',research_body+'</div>')
 
 plan = '''<p class="lead">A clear record of what is open, what matters, and what comes next.</p><section><h2>Still open</h2><p>No location, date, season, budget, or guest count has been decided. The current exploration is roughly 100 to 250 attending guests.</p></section><section><h2>What matters so far</h2><ul><li>Family is in Ridgefield, Connecticut, so East Coast access matters.</li><li>In the LA area, start with the water or wine country: Malibu, Temecula, and the Orange County coast.</li><li>Hudson Valley is off the list because a close friend is marrying there. New York suburbs, Long Island, and New Jersey remain open.</li></ul></section><section><h2>Make the next comparison useful</h2><ol><li>Pick a guest-count scenario in <a href="/compare/">Compare budgets</a>.</li><li>Open a few <a href="/destinations/">destination pages</a> and compare guest travel, not just the wedding-day total.</li><li>For venues, confirm seated dinner <em>with dancing</em> and the same-sized rain backup.</li><li>Before requesting a quote, choose the same scope: date options, headcount, minimums, room fees, food and bar, rentals, tax, administration, and gratuity.</li></ol><p>No vendor will be contacted without an approved draft.</p></section><aside class="quiet-note">This notebook organizes the research. To add a decision or update a page, <a href="https://app.devin.ai/sessions/88ae85f283364c2183a7dd95b9522d80">request a change</a>.</aside>'''
@@ -195,6 +207,7 @@ add('/plan/','Planning notes','Planning',plan)
 add('/search/','Search the notebook','Search','<p class="lead">Find a place, a venue, or a detail in the research.</p><form class="search-form" action="/search/"><label for="query">Search all pages</label><div><input id="query" name="q" type="search" placeholder="Try Malibu, 200 guests, or rain backup" autocomplete="off"><button class="primary">Search</button></div></form><p id="search-status" role="status"></p><div id="search-results" class="search-results"></div>')
 
 nav = [('Start here',[('/', 'Overview'),('/compare/','Compare budgets'),('/destinations/','Destinations'),('/venues/','Venues for 200'),('/venues/milan/','Milan venues')]),('The details',[('/travel/','Guest travel'),('/budget-chart/','Budgets at a glance'),('/plan/','Planning notes')]),('The research',[('/research/','Research & sources'),('/method/','How to read the numbers'),('/research/validation/','Audit checks')])]
+nav.insert(1, ('Venue deep dives', [(url, title) for _, url, title, _ in venue_research]))
 base_style = audit.style.string
 (OUT/'assets/audit.css').write_text(base_style)
 (OUT/'assets/tables.js').write_text('\n'.join(s.get_text() for s in audit.find_all('script')))
@@ -252,7 +265,7 @@ for path, page in pages.items():
             link['rel'] = 'noopener noreferrer'
     # Avoid repeating the old section title below the new page title.
     first = doc.find(['h1','h2'])
-    if path not in ['/', '/destinations/', '/research/', '/plan/', '/search/'] and first:
+    if path not in ['/', '/destinations/', '/research/', '/plan/', '/search/'] + [item[1] for item in research] and first:
         first.name = 'h2'
         first['class'] = first.get('class', []) + ['source-heading']
     headings = [h for h in doc.select('h2,h3,h4') if 'source-heading' not in h.get('class',[])]
@@ -274,6 +287,8 @@ for path, page in pages.items():
         if path.endswith('/socal/'): related += '<a href="/research/southern-california/">Full Southern California research →</a>'
         if page['group'] == 'Southern California': related += '<a href="/destinations/socal/">All LA-area budgets & assumptions →</a>'
         related += '</aside>'
+    elif page['group'] == 'New York venues':
+        related = '<aside class="related"><a href="/venues/">← Venue shortlists</a><a href="/destinations/#new-york">New York destinations →</a><a href="/research/">All research →</a></aside>'
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(page['title'])} · Will & Ally</title><meta name="theme-color" content="#f7f6f2"><meta name="description" content="Will and Ally’s wedding planning notebook: destinations, costs, venues, and the research behind them."><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-192.png"><link rel="manifest" href="/assets/manifest.json" crossorigin="use-credentials"><link rel="stylesheet" href="/assets/audit.css"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/tables.js"></script><script defer src="/assets/site.js"></script></head><body><a class="skip-link" href="#main">Skip to content</a><aside class="sidebar" id="navigation"><a href="/" class="wordmark"><span class="monogram">W<span>&</span>A</span><span>Will & Ally<small>The wedding notebook</small></span></a><a class="search-link" href="/search/">⌕ <span>Search the notebook</span></a><nav aria-label="Main navigation">{sidebar}</nav><div class="sidebar-foot">A little closer to “I do.”<small>Planning together, one decision at a time.</small></div></aside><div class="workspace"><header class="topbar"><button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation">☰</button><div class="breadcrumb"><a href="/">Our wedding</a><span aria-hidden="true">/</span><span>{escape(page['title'])}</span></div><span class="top-note">A work in progress, together.</span></header><main id="main" class="page {'home' if path=='/' else ''}">{title}{toc}<div class="page-content">{str(doc)}</div>{related}<footer class="site-footer"><span>Will & Ally · Wedding notebook</span><a href="https://app.devin.ai/sessions/88ae85f283364c2183a7dd95b9522d80" target="_blank" rel="noopener">Request a change ↗</a></footer></main></div></body></html>'''
     dest = OUT / path.strip('/') / 'index.html'
     dest.parent.mkdir(parents=True, exist_ok=True)

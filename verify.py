@@ -5,6 +5,7 @@ from urllib.parse import urlsplit, unquote
 import re
 import json
 from bs4 import BeautifulSoup
+import mistune
 
 ROOT=Path(__file__).parent
 OUT=ROOT/'dist'
@@ -89,5 +90,22 @@ for favorite in json.loads((ROOT/'content/front-runners.json').read_text()):
 source_links={a['href'] for a in source.select('#sources a[href]')}
 library_links={a['href'] for a in docs['/sources/'].select('#sources a[href]')}
 if not source_links.issubset(library_links): errors.append('Original source citation removed or changed')
+
+# Newly supplied venue research must retain every figure, table, and source.
+markdown=mistune.create_markdown(escape=False, plugins=['table','strikethrough','url'])
+for filename, path in [('foundry-research.md','/venues/the-foundry/'),('tavern-on-the-green.md','/venues/tavern-on-the-green/')]:
+    raw=(ROOT/'content'/filename).read_text()
+    raw=re.sub(r'^---\n.*?\n---\n','',raw,flags=re.S)
+    raw=re.sub(r'^# .*\n','',raw,count=1)
+    original=BeautifulSoup(markdown(raw), 'html.parser')
+    content=docs[path].select_one('.page-content')
+    if re.sub(r'\s+',' ',original.get_text()).strip()!=re.sub(r'\s+',' ',content.get_text()).strip():
+        errors.append(f'Venue research text or figures changed: {path}')
+    if not {a['href'] for a in original.select('a[href]')}.issubset({a['href'] for a in content.select('a[href]')}):
+        errors.append(f'Venue research source missing: {path}')
+    if [texts(t) for t in original.select('table')]!=[texts(t) for t in content.select('table')]:
+        errors.append(f'Venue research table changed: {path}')
+    if content.select_one('h2.source-heading'):
+        errors.append(f'Venue research section heading hidden: {path}')
 assert not errors, '\n'.join(errors)
 print(f'PASS: {len(docs)} pages, {links} internal links/assets, {venue_mentions} linked venue mentions, {original_count} original tables, and {len(source_links)} audit source URLs.')
