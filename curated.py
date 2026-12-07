@@ -202,9 +202,20 @@ def install(add, pages, root, legacy_locations):
     for key, location in destinations.items():
         venues = [v for v in data['venues'] if v['destination'] == key]
         count = len(venues)
+        research_order = location.get('research_order', [])
         state = location.get('status', 'Reference notes available' if count else 'Curated research pending')
         destination_index += f'<a class="card" href="/shortlist/destinations/{key}/"><small>{escape(location["region"])}</small><h2>{escape(location["title"])}</h2><p>{count} venue' + ('' if count == 1 else 's') + f' · {escape(state)}</p></a>'
-        body = '<p class="lead">' + escape(location.get('summary', 'A venue-level comparison for your style brief. No regional average is being used as a venue price.')) + '</p><p class="eyebrow">' + escape(state) + '</p>' + table(venues, destinations, key)
+        body = '<p class="lead">' + escape(location.get('summary', 'A venue-level comparison for your style brief. No regional average is being used as a venue price.')) + '</p><p class="eyebrow">' + escape(state) + '</p>'
+        if research_order:
+            by_id = {v['id']: v for v in venues}
+            order = '<section class="regional-research-order"><h2>Temecula research order</h2><ol>'
+            for venue_id in research_order:
+                venue = by_id[venue_id]
+                conditional = ' — conditional, outdoor-only; no documented scenic indoor backup' if venue_id == 'villa-vienna' else ''
+                order += f'<li><a href="/shortlist/venues/{venue_id}/">{escape(venue["name"])}</a>{conditional}</li>'
+            order += '</ol><p>Research preference, not price order or a booking. The comparison below can still be sorted by cost, and your interactive ranking changes with your weights. <a href="' + href(location['research_order_source']) + '">Sourced head-to-head reasoning →</a></p></section>'
+            body += order
+        body += table(venues, destinations, key)
         report_url = location.get('report_url')
         if report_url:
             body += f'<p><a href="{href(report_url)}">Full curated location research & sources →</a></p>'

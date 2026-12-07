@@ -92,6 +92,10 @@ def extract(data, destinations, root):
         counts = {count: capacity(venue, count) for count in GUESTS}
         estimates = venue['comparison_costs']
         flags = (['Front-runner'] if venue['selection'] == 'front-runner' else []) + (['Planner pick'] if key in PICKS else [])
+        research_order = region.get('research_order', [])
+        if key in research_order:
+            suffix = ' (conditional, outdoor-only)' if key == 'villa-vienna' else ''
+            flags.append(f'Temecula research #{research_order.index(key) + 1}{suffix}')
         row = {
             'id': key, 'name': venue['name'], 'region': region['title'], 'country': country,
             'report': '..' + report, 'url': f'../shortlist/venues/{key}/', 'flags': flags,
