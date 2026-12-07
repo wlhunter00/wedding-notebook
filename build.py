@@ -236,6 +236,16 @@ for venue in shortlist['venues']:
     url=venue.get('official_url') or f'/shortlist/venues/{venue["id"]}/'
     for name in [venue['name']] + venue.get('aliases',[]):
         venue_links[name] = url
+# Both the comparison detail and the original single-venue research get the
+# same official-site action. Regional/collection pages are not venue pages.
+venue_pages = {f'/shortlist/venues/{venue["id"]}/': venue for venue in shortlist['venues']}
+venues_by_id = {venue['id']: venue for venue in shortlist['venues']}
+for path, venue_id in {
+    '/venues/the-foundry/': 'the-foundry',
+    '/venues/tavern-on-the-green/': 'tavern-on-the-green',
+    '/venues/brindare-estate/': 'tre-posti',
+}.items():
+    venue_pages[path] = venues_by_id[venue_id]
 for key in shortlist['excluded_destinations']:
     path = f'/destinations/{key}/'
     if path in pages:
@@ -356,7 +366,14 @@ for path, page in pages.items():
             selected = path == url or (url == '/destinations/' and path.startswith('/shortlist/destinations/'))
             sidebar += f'<a href="{url}"' + (' aria-current="page"' if selected else '') + f'><span class="nav-dot" aria-hidden="true"></span>{title}</a>'
         sidebar += '</div>'
-    title = '' if path in ('/', ranking.PATH) else f'<header class="page-header"><p class="eyebrow">{escape(page["group"])}</p><h1>{escape(page["title"])}</h1><p class="lead">{escape(page["description"])}</p></header>'
+    venue_action = ''
+    if path in venue_pages:
+        venue = venue_pages[path]
+        if venue.get('official_url'):
+            venue_action = f'<a class="primary venue-site-button" href="{escape(venue["official_url"], quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="Visit {escape(venue["name"], quote=True)} website (opens in a new tab)">Visit venue site <span aria-hidden="true">↗</span></a>'
+        else:
+            venue_action = '<p class="venue-site-pending">Official site pending — venue identity not yet confirmed.</p>'
+    title = '' if path in ('/', ranking.PATH) else f'<header class="page-header"><p class="eyebrow">{escape(page["group"])}</p><h1>{escape(page["title"])}</h1>{venue_action}<p class="lead">{escape(page["description"])}</p></header>'
     related = ''
     if path.startswith('/destinations/') and path != '/destinations/':
         related = '<aside class="related"><a href="/destinations/">← All destinations</a><a href="/compare/">Compare budgets →</a>'

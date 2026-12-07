@@ -23,6 +23,8 @@ body:has(.venue-comparison) .page-header .lead { display: none; }
 .venue-context > summary { min-height: 36px; padding: 6px 0; }
 .venue-context p { font-size: 13px; }
 .venue-actions { font-size: 12px !important; }
+.venue-site-button { min-height: 48px; max-width: 100%; margin: 4px 0 10px; padding: 12px 20px; gap: 12px; font-size: 15px; white-space: normal; text-align: center; }
+.venue-site-pending { margin: 8px 0 12px; font-size: 13px; color: var(--text-muted); }
 .curated-intro { padding: 0; max-width: 750px; }
 .curated-intro h1 { font-size: clamp(34px, 3.8vw, 48px); line-height: 1.12; margin: 10px 0 16px; }
 .curated-intro > p:not(.eyebrow):not(.lead):not(.curated-links) { font-size: 14px; max-width: 640px; color: var(--text-muted); }
@@ -122,6 +124,7 @@ body:has(.venue-comparison) .page-header .lead { display: none; }
   .venue-list-head, .venue-entry { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 125px 12px; gap: 10px; }
 }
 @media (max-width: 760px) {
+  .venue-site-button { width: 100%; }
   .page:has(.scenario-stack) .page-header h1 { font-size: 32px; }
   body:has(.venue-comparison) .page { padding-top: 24px; }
   body:has(.venue-comparison) .page-header .eyebrow { margin-bottom: 6px; }
