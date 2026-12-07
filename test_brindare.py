@@ -2,7 +2,8 @@
 from pathlib import Path
 import unittest
 
-from curated import load
+from bs4 import BeautifulSoup
+from curated import load, table
 from report_catalog import venue_id
 
 
@@ -31,6 +32,12 @@ class BrindareCorrection(unittest.TestCase):
         self.assertIn('$56k / $90k / $141k', costs['150']['original'])
         self.assertIn('$46k / $77k / $124k', costs['100']['original'])
         self.assertTrue(any('peak-Saturday' in x for x in costs['150']['adjustments']))
+
+    def test_current_and_historical_names_are_searchable(self):
+        doc = BeautifulSoup(table([self.venue], {'napa': {'title': 'Napa', 'region': 'California'}}), 'html.parser')
+        index = doc.select_one('tr[data-venue="tre-posti"]')['data-search']
+        for name in ('tre posti', 'brindare napa', 'brindare estate'):
+            self.assertIn(name, index)
 
     def test_missing_rain_plan_is_not_zero_filled(self):
         for guests in ('200', '250'):
