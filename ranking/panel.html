@@ -1,0 +1,58 @@
+<section class="ranking-panel" aria-labelledby="ranking-title">
+  <header class="ranking-header">
+    <p class="ranking-kicker">Wedding notebook / Venue shortlist</p>
+    <h1 id="ranking-title">Find your venue</h1>
+    <p>Rank the shortlist by what matters to you, then compare the price, feel and wet-weather plan.</p>
+  </header>
+  <div class="ranking-controls">
+    <label>Guest count<select id="ranking-guests"></select></label>
+    <label>Budget target (USD)<input id="ranking-budget" type="number" min="1" step="any" inputmode="numeric" aria-describedby="ranking-budget-note"></label>
+    <label>Ranking preset<select id="ranking-preset"></select></label>
+  </div>
+  <p id="ranking-budget-note" class="ranking-note">Wedding-day estimates, not quotes. Travel and overnight stays aren't in the budget target.</p>
+  <details class="ranking-disclosure">
+    <summary>Tune weights &amp; regions</summary>
+    <p>Higher weights count more. Set a slider to zero to leave that criterion out.</p>
+    <div class="ranking-sliders" id="ranking-sliders"></div>
+    <fieldset class="ranking-regions"><legend>Include regions</legend><div id="ranking-regions"></div></fieldset>
+    <label class="ranking-check"><input type="checkbox" id="ranking-filter"> Hide venues that don’t fit this guest count</label>
+  </details>
+  <details class="ranking-disclosure">
+    <summary>Calibrate with favorites</summary>
+    <p>Give at least one venue a thumbs up and another a thumbs down. We’ll suggest weight changes you can preview before applying.</p>
+    <div class="ranking-calibrate">
+      <label>Venue<select id="ranking-vote-venue"></select></label>
+      <button type="button" id="ranking-like" aria-pressed="false">Thumbs up</button>
+      <button type="button" id="ranking-dislike" aria-pressed="false">Thumbs down</button>
+    </div>
+    <p id="ranking-suggestion" role="status"></p>
+    <button type="button" id="ranking-apply" hidden>Apply suggested weights</button>
+  </details>
+  <div class="ranking-results-heading">
+    <div><h2>Ranked shortlist</h2><p id="ranking-count" role="status"></p></div>
+    <div><button type="button" id="ranking-share">Copy ranking link</button><p id="ranking-share-status" role="status"></p></div>
+  </div>
+  <ol class="ranking-list" id="ranking-list"></ol>
+  <template id="ranking-venue-template">
+    <li class="ranking-venue">
+      <a class="ranking-row">
+        <div class="ranking-identity">
+          <span class="ranking-position"></span>
+          <div><strong class="ranking-name"></strong><div class="ranking-meta"></div></div>
+        </div>
+        <div class="ranking-cost"><strong></strong><small></small></div>
+        <span class="ranking-fit"></span>
+        <span class="ranking-total"></span>
+      </a>
+      <details class="ranking-why">
+        <summary>Score breakdown</summary>
+        <p class="ranking-reason"></p>
+        <p class="ranking-caveats"></p>
+        <div class="ranking-bar" aria-hidden="true"></div>
+        <ul class="ranking-legend"></ul>
+        <p class="ranking-source"></p>
+      </details>
+    </li>
+  </template>
+  <noscript>The venue ranking requires JavaScript.</noscript>
+</section>

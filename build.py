@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 import mistune
 from curated import install as install_curated
 from notebook_ui import polish_page
+from ranking import export as ranking
 
 ROOT = Path(__file__).parent
 OUT = ROOT / 'dist'
@@ -219,6 +220,12 @@ legacy_locations = [(key,title,region,f'/destinations/{key}/') for key,title,reg
 legacy_locations += [('hamptons','The Hamptons','New York','/destinations/hamptons/')]
 legacy_locations += [(key.removeprefix('socal-'), pages['/destinations/'+key.removeprefix('socal-')+'/']['title'], 'California', '/destinations/'+key.removeprefix('socal-')+'/') for key in ['socal-downtown-los-angeles','socal-malibu-coast-and-canyons','socal-temecula-wine-country','socal-coastal-orange-county','socal-centralinland-orange-county']]
 shortlist = install_curated(add, pages, ROOT, legacy_locations)
+ranking_locations = {key: {'title': title, 'region': region} for key, title, region, _ in legacy_locations}
+ranking_locations['queens'] = {'title': 'Queens / Long Island City', 'region': 'New York'}
+for key, details in shortlist['destinations'].items():
+    ranking_locations[key] = ranking_locations.get(key, {}) | details
+add(ranking.PATH, 'Find your venue', 'Curated shortlist', ranking.body(shortlist, ranking_locations, ROOT),
+    'Rank the shortlist by what matters to you, then compare the price, feel and wet-weather plan.')
 for favorite in front_runners:
     if favorite['destination'].startswith('/shortlist/'):
         notice = f'<aside class="notice front-runner-notice"><p class="eyebrow">Your {escape(favorite["area"])} front-runner</p><p><strong><a href="{escape(favorite["url"])}">{escape(favorite["name"])}</a></strong></p><p>{escape(favorite["note"])}</p></aside>'
@@ -237,6 +244,7 @@ for key in shortlist['excluded_destinations']:
 nav = [('Start here',[('/', 'Overview'),('/compare/','Compare budgets'),('/destinations/','Destinations'),('/venues/','Venues for 200'),('/venues/milan/','Milan venues')]),('The details',[('/travel/','Guest travel'),('/budget-chart/','Budgets at a glance'),('/plan/','Planning notes')]),('The research',[('/research/','Research & sources'),('/method/','How to read the numbers'),('/research/validation/','Audit checks')])]
 nav.insert(1, ('Venue deep dives', [(url, title) for _, url, title, _ in venue_research]))
 nav = [('Your venue shortlist', [('/', 'Start with your venues'),('/shortlist/','Compare venues'),('/destinations/','Italy & U.S. locations'),('/shortlist/method/','The style & cost brief')]), ('Planning together', [('/plan/','Preferences & decisions'),('/travel/','Guest travel research')]), ('Original research', [('/compare/','Regional budget archive'),('/budget-chart/','Original budget chart'),('/venues/','Earlier venue shortlists'),('/research/','Research & sources'),('/research/destination-index/','Original destination index')])]
+nav[0][1].insert(2, (ranking.PATH, 'Tune your venue ranking'))
 base_style = audit.style.string
 (OUT/'assets/audit.css').write_text(base_style)
 (OUT/'assets/tables.js').write_text('\n'.join(s.get_text() for s in audit.find_all('script')))
@@ -332,12 +340,12 @@ for path, page in pages.items():
                 cell.append(link)
     # Avoid repeating the old section title below the new page title.
     first = doc.find(['h1','h2'])
-    if not path.startswith('/shortlist/') and path not in ['/', '/destinations/', '/research/', '/plan/', '/search/'] + [item[1] for item in research] and first:
+    if not path.startswith('/shortlist/') and path not in ['/', '/destinations/', '/research/', '/plan/', '/search/', ranking.PATH] + [item[1] for item in research] and first:
         first.name = 'h2'
         first['class'] = first.get('class', []) + ['source-heading']
     headings = [h for h in doc.select('h2,h3,h4') if 'source-heading' not in h.get('class',[])]
     toc = ''
-    if headings and path not in ['/', '/destinations/', '/research/']:
+    if headings and path not in ['/', '/destinations/', '/research/', ranking.PATH]:
         toc = '<details class="page-toc"><summary>On this page</summary><div>' + ''.join(f'<a href="#{h["id"]}">{escape(h.get_text(" ",strip=True))}</a>' for h in headings) + '</div></details>'
     sidebar = ''
     for label, items in nav:
@@ -346,7 +354,7 @@ for path, page in pages.items():
             selected = path == url or (url == '/destinations/' and path.startswith('/shortlist/destinations/'))
             sidebar += f'<a href="{url}"' + (' aria-current="page"' if selected else '') + f'><span class="nav-dot" aria-hidden="true"></span>{title}</a>'
         sidebar += '</div>'
-    title = '' if path == '/' else f'<header class="page-header"><p class="eyebrow">{escape(page["group"])}</p><h1>{escape(page["title"])}</h1><p class="lead">{escape(page["description"])}</p></header>'
+    title = '' if path in ('/', ranking.PATH) else f'<header class="page-header"><p class="eyebrow">{escape(page["group"])}</p><h1>{escape(page["title"])}</h1><p class="lead">{escape(page["description"])}</p></header>'
     related = ''
     if path.startswith('/destinations/') and path != '/destinations/':
         related = '<aside class="related"><a href="/destinations/">← All destinations</a><a href="/compare/">Compare budgets →</a>'
@@ -357,6 +365,8 @@ for path, page in pages.items():
     elif page['group'] == 'New York venues':
         related = '<aside class="related"><a href="/venues/">← Venue shortlists</a><a href="/destinations/#new-york">New York destinations →</a><a href="/research/">All research →</a></aside>'
     extra = '<link rel="stylesheet" href="/assets/shortlist.css"><link rel="stylesheet" href="/assets/notebook.css"><script defer src="/assets/shortlist.js"></script><script defer src="/assets/notebook.js"></script>'
+    if path == ranking.PATH:
+        extra += '<style>' + (ROOT / 'ranking/ranking.css').read_text() + '</style>'
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(page['title'])} · Will & Ally</title><meta name="theme-color" content="#f7f6f2"><meta name="description" content="Will and Ally’s wedding planning notebook: destinations, costs, venues, and the research behind them."><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-192.png"><link rel="manifest" href="/assets/manifest.json" crossorigin="use-credentials"><link rel="stylesheet" href="/assets/audit.css"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/tables.js"></script><script defer src="/assets/site.js"></script>{extra}</head><body><a class="skip-link" href="#main">Skip to content</a><aside class="sidebar" id="navigation"><a href="/" class="wordmark"><span class="monogram">W<span>&</span>A</span><span>Will & Ally<small>The wedding notebook</small></span></a><a class="search-link" href="/search/">⌕ <span>Search the notebook</span></a><nav aria-label="Main navigation">{sidebar}</nav><div class="sidebar-foot">A little closer to “I do.”<small>Planning together, one decision at a time.</small></div></aside><div class="workspace"><header class="topbar"><button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation">☰</button><div class="breadcrumb"><a href="/">Our wedding</a><span aria-hidden="true">/</span><span>{escape(page['title'])}</span></div><span class="top-note">A work in progress, together.</span></header><main id="main" class="page {'home' if path=='/' else ''}">{title}{toc}<div class="page-content">{str(doc)}</div>{related}<footer class="site-footer"><span>Will & Ally · Wedding notebook</span><a href="https://app.devin.ai/sessions/88ae85f283364c2183a7dd95b9522d80" target="_blank" rel="noopener">Request a change ↗</a></footer></main></div></body></html>'''
     dest = OUT / path.strip('/') / 'index.html'
     dest.parent.mkdir(parents=True, exist_ok=True)
