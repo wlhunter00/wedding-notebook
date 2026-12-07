@@ -26,6 +26,26 @@
           "sources": ["https://brindarenapa.com/", "https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf", "/venues/brindare-estate/", "/research/curated/napa/"]
         },
         "facts": {
+          "outdoor": {
+            "text": "The current packet describes Garden Grove, Vineyard, Vignetto, Courtyard and Harvest Room settings. The original Napa assessment favors the garden/vineyard outdoor dinner and a permanent indoor room, not an interchangeable tent. Outdoor activity ends at 10 p.m.; confirm the actual ceremony, meal and dancing layout for the chosen season.",
+            "sources": ["https://brindarenapa.com/venues", "https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf", "/research/curated/napa/"]
+          },
+          "architecture": {
+            "text": "The historical Napa design assessment gives architecture/character 2/2 and total design fit 12/12, based on the garden-dinner setting and Harvest Room. This is an attributed style assessment, not a verified floor plan or booking. The venue now trades as Brindare Estate.",
+            "sources": ["/research/curated/napa/", "https://brindarenapa.com/"]
+          },
+          "light": {
+            "text": "The original Napa report describes large windows and a skylight in the Harvest Room. Treat daylight/scenic quality as the report's design assessment, to verify with current photos and an in-person layout review. The official packet confirms a 150-person indoor seated-dinner-and-dancing limit, not the same layout at every count.",
+            "sources": ["/research/curated/napa/", "https://brindarenapa.com/venues", "https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf"]
+          },
+          "travel": {
+            "text": "St. Helena, Napa Valley. Use the original Napa report's airport and ground-transfer guidance; no flight schedule or exact wedding-day drive time is verified. The retained model includes $2k/$4k/$7k local host-paid transport allowances, not a promised simultaneous seat for every guest.",
+            "sources": ["https://brindarenapa.com/", "/research/curated/napa/"]
+          },
+          "lodging": {
+            "text": "No on-site guest-room inventory is established in the supplied packet. The original Napa report suggests Harvest Inn and Southbridge for a St. Helena block/shuttle loop; availability, room guarantees and any host-funded lodging are not quoted or included in the wedding-day model.",
+            "sources": ["https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf", "/research/curated/napa/"]
+          },
           "backup": {
             "text": "The official packet names the Harvest Room as the permanent indoor rain backup for seated dinner AND dancing at 150 guests or fewer. Above 150, it requires a tent or another venue at extra cost; neither is a verified scenic indoor backup. Room photography and scaled ceremony/cocktail/meal/dance plans still need review.",
             "sources": ["https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf", "https://brindarenapa.com/venues"]
