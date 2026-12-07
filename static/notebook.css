@@ -8,7 +8,19 @@
   --status-no-fg: #893f34;
 }
 body:has(.venue-comparison) .page { max-width: 1320px; }
+body:has(.venue-comparison) .page-header { margin-bottom: 16px; }
+body:has(.venue-comparison) .page-header h1 { font-size: clamp(30px, 3.4vw, 44px); }
+body:has(.venue-comparison) .page-header .lead { display: none; }
+.page-content .comparison-context { margin: 0 0 20px; font-size: 12px; color: var(--text-muted); }
+.comparison-context > summary { min-height: 36px; padding: 6px 0; }
+.comparison-context p { font-size: 13px; }
 .page:has(.venue-fact-grid) { max-width: 1160px; }
+.page:has(.scenario-stack) .page-header { margin-bottom: 16px; }
+.page:has(.scenario-stack) .page-header .lead { display: none; }
+.page-content .venue-context { margin: 8px 0 18px; font-size: 12px; color: var(--text-muted); }
+.venue-context > summary { min-height: 36px; padding: 6px 0; }
+.venue-context p { font-size: 13px; }
+.venue-actions { font-size: 12px !important; }
 .curated-intro { padding: 0; max-width: 750px; }
 .curated-intro h1 { font-size: clamp(34px, 3.8vw, 48px); line-height: 1.12; margin: 10px 0 16px; }
 .curated-intro > p:not(.eyebrow):not(.lead):not(.curated-links) { font-size: 14px; max-width: 640px; color: var(--text-muted); }
@@ -20,7 +32,7 @@ body:has(.venue-comparison) .page { max-width: 1320px; }
 .reference-strip h2 a { color: var(--text); text-decoration: none; }
 .reference-strip h2 a:hover { color: var(--accent); text-decoration: underline; }
 .reference-strip article > a { display: inline-block; margin-top: 10px; font-size: 12px; }
-.reference-note { margin: 5px 0; font-size: 12px; color: var(--text-muted); }
+.page-content .reference-note { margin: 5px 0; font-size: 12px; color: var(--text-muted); }
 .reference-note p { font-size: 13px; }
 .reference-note summary { cursor: pointer; }
 .quiet-note { padding: 14px 16px; border-left: 2px solid var(--border); background: var(--soft); font-size: 13px; }
@@ -30,11 +42,12 @@ body:has(.venue-comparison) .page { max-width: 1320px; }
 .browse-controls { display: grid; grid-template-columns: minmax(160px, 1.4fr) minmax(110px, .65fr) minmax(150px, 1fr); gap: 12px; align-items: end; }
 .shortlist-controls label { min-width: 0; font-weight: 500; color: var(--text-muted); font-size: 11px; gap: 5px; }
 .shortlist-controls input[type=search], .shortlist-controls select { width: 100%; max-width: none; min-width: 0; min-height: 44px; border-color: var(--border); border-radius: var(--radius, 5px); background: var(--surface); color: var(--text); font-size: 13px; padding: 10px 12px; }
-.filter-drawer { margin-top: 12px; font-size: 12px; }
+.page-content .filter-drawer { margin: 8px 0 0; font-size: 12px; }
 .filter-drawer > summary { width: fit-content; min-height: 38px; padding: 7px 0; cursor: pointer; color: var(--text-muted); }
 .filter-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; padding: 16px; margin: 3px 0 16px; background: var(--soft); border: 1px solid var(--border); border-radius: var(--radius, 5px); }
 .shortlist-controls .check-control { min-height: 38px; font-size: 12px; color: var(--text); }
 .shortlist-controls input[type=checkbox] { accent-color: var(--accent); }
+.shortlist-controls select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .reset-shortlist { width: fit-content; min-height: 40px; border-color: var(--border); background: var(--surface); color: var(--text); font-size: 12px; padding: 8px 14px; }
 .filter-count { color: var(--accent); }
 .shortlist-status { color: var(--text-muted); font-size: 11px; line-height: 1.6; margin: 10px 0 4px; }
@@ -61,7 +74,7 @@ body:has(.venue-comparison) .page { max-width: 1320px; }
 .shortlist-empty { border-color: var(--border); color: var(--text-muted); font-size: 13px; }
 
 /* Native disclosure: no JS needed to access the complete original table. */
-.expanded-comparison { margin: 0; padding-top: 2px; }
+.page-content .expanded-comparison { margin: 0; padding-top: 2px; }
 .expanded-comparison > summary { list-style: none; width: fit-content; margin-left: auto; padding: 8px 0 10px 14px; font-size: 11px; color: var(--accent); cursor: pointer; min-height: 38px; }
 .expanded-comparison > summary::-webkit-details-marker { display: none; }
 .expanded-mode-label, .expanded-comparison[open] .compact-mode-label { display: none; }
@@ -75,7 +88,7 @@ body:has(.venue-comparison) .page { max-width: 1320px; }
 
 /* Detail pages keep full evidence, but only expand the selected scenario. */
 .scenario-stack { border-top: 1px solid var(--border); margin: 24px 0; }
-.scenario-card { border-bottom: 1px solid var(--border); }
+.page-content .scenario-card { margin: 0; border-bottom: 1px solid var(--border); }
 .scenario-card > summary { display: grid; grid-template-columns: 110px 1fr auto 14px; align-items: center; gap: 16px; min-height: 62px; padding: 14px 4px; cursor: pointer; list-style: none; font-size: 12px; }
 .scenario-card > summary::-webkit-details-marker { display: none; }
 .scenario-card > summary::after { content: '+'; color: var(--text-muted); font-size: 18px; text-align: center; }
@@ -93,7 +106,7 @@ body:has(.venue-comparison) .page { max-width: 1320px; }
 .cost-gap { color: var(--status-caution-fg); border-color: var(--status-caution-fg); }
 .original-cost { color: var(--text-muted); }
 .venue-fact-grid { display: block; margin: 28px 0; border-bottom: 1px solid var(--border); }
-.topic-disclosure { padding: 0; border-color: var(--border); }
+.page-content .topic-disclosure { margin: 0; padding: 0; border-color: var(--border); }
 .topic-disclosure > summary { cursor: pointer; min-height: 56px; padding: 14px 4px; }
 .topic-disclosure > summary h2 { display: inline; font: 500 14px/1.5 var(--font); margin: 0 0 0 8px; }
 .topic-content { padding: 0 24px 20px; font-size: 14px; }
@@ -104,6 +117,12 @@ body:has(.venue-comparison) .page { max-width: 1320px; }
   .venue-list-head, .venue-entry { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 125px 12px; gap: 10px; }
 }
 @media (max-width: 760px) {
+  .page:has(.scenario-stack) .page-header h1 { font-size: 32px; }
+  body:has(.venue-comparison) .page { padding-top: 24px; }
+  body:has(.venue-comparison) .page-header .eyebrow { margin-bottom: 6px; }
+  body:has(.venue-comparison) .page-header h1 { margin-top: 6px; margin-bottom: 8px; }
+  .page-content .comparison-context { margin-bottom: 12px; }
+  .comparison-context > summary { min-height: 32px; padding: 4px 0; }
   .browse-controls { grid-template-columns: 1fr 1fr; gap: 10px; }
   .browse-controls > label:first-child { grid-column: 1 / -1; }
   .filter-options { grid-template-columns: 1fr; gap: 10px; }

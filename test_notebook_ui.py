@@ -6,7 +6,7 @@ from unittest.mock import patch
 from bs4 import BeautifulSoup
 
 import curated
-from notebook_ui import comparison, venue_details
+from notebook_ui import comparison, venue_details, polish_page
 
 
 def soup(html):
@@ -74,6 +74,15 @@ class NotebookPresentationTests(unittest.TestCase):
 
     def test_empty_location_preserves_original_notice(self):
         self.assertEqual(comparison('<aside>No research yet.</aside>'), '<aside>No research yet.</aside>')
+
+    def test_context_disclosure_preserves_text_and_links(self):
+        doc = soup('<p>Original research text.</p><aside><a href="/research/">Sources</a></aside><section class="venue-comparison"></section>')
+        polish_page(doc, '/shortlist/')
+        context = doc.select_one('.comparison-context')
+        self.assertFalse(context.has_attr('open'))
+        self.assertIn('Original research text.', context.get_text())
+        self.assertEqual(context.a['href'], '/research/')
+        self.assertEqual(doc.select_one('.venue-comparison').previous_sibling, context)
 
 
 if __name__ == '__main__':

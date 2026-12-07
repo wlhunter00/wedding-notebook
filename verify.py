@@ -4,12 +4,21 @@ from collections import Counter
 from urllib.parse import urlsplit, unquote
 import re
 import json
+import argparse
 from bs4 import BeautifulSoup
 import mistune
 
 ROOT=Path(__file__).parent
-OUT=ROOT/'dist'
-docs={('/'+str(p.parent.relative_to(OUT)).strip('.')+'/').replace('//','/'):BeautifulSoup(p.read_text(),'html.parser') for p in OUT.rglob('index.html')}
+parser=argparse.ArgumentParser()
+parser.add_argument('--pages',action='store_true',help='Verify the /wedding-notebook/ Pages copy')
+args=parser.parse_args()
+OUT=ROOT/('docs' if args.pages else 'dist')
+def read_page(path):
+    text=path.read_text()
+    if args.pages:
+        text=text.replace('"/wedding-notebook/','"/').replace("'/wedding-notebook/","'/")
+    return BeautifulSoup(text,'html.parser')
+docs={('/'+str(p.parent.relative_to(OUT)).strip('.')+'/').replace('//','/'):read_page(p) for p in OUT.rglob('index.html')}
 errors=[]
 links=0
 for path,doc in docs.items():

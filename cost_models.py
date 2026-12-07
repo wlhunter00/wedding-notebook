@@ -42,12 +42,16 @@ def normalize(data):
         if inputs:
             for g, pair in inputs['scenarios'].items():
                 low,high=[n*1000 for n in pair]
-                vendors=({100:(27000,70000),150:(27000,70000),200:(30000,76000),250:(34000,83000)}[int(g)] if inputs['report']=='rome' else (22000,45000) if venue['id']=='palazzo-nani-bernardo' else (19000,42000))
-                out[g]={'low':round((low+vendors[0])*RATE),'high':round((high+vendors[1])*RATE),'middle':round((low+high+sum(vendors))/2*RATE),
+                vendors=({100:(27000,45000,70000),150:(27000,45000,70000),200:(30000,49000,76000),250:(34000,54000,83000)}[int(g)] if inputs['report']=='rome' else (22000,33500,45000) if venue['id']=='palazzo-nani-bernardo' else (19000,30500,42000))
+                out[g]={'low':round((low+vendors[0])*RATE),'high':round((high+vendors[2])*RATE),'middle':round(((low+high)/2+vendors[1])*RATE),
                         'original':f'€{low:,.0f}–€{high:,.0f} · report’s partial input, not a complete wedding',
-                        'adjustments':[f'+€{vendors[0]:,}–€{vendors[1]:,} core vendors/production/local logistics allowance from the '+('Florence' if inputs['report']=='rome' else 'Venice')+' report. Cross-region proxy for Rome; not a venue offer. Converted at the reports’ $1.0939/€, not live FX.'],
+                        'adjustments':[f'+€{vendors[0]:,}/€{vendors[1]:,}/€{vendors[2]:,} low/middle/high core vendors/production/local logistics allowance from the '+('Florence (including attire/beauty)' if inputs['report']=='rome' else 'Venice')+' report. Cross-region proxy for Rome; not a venue offer. Rank uses the partial-input midpoint plus the stated middle allowance. Converted at the reports’ $1.0939/€, not live FX.'],
                         'gaps':[inputs['gap']], 'sources':['/research/curated/'+inputs['report']+'/',FLORENCE] if inputs['report']=='rome' else ['/research/curated/venice/'],
-                        'complete':False,'kind':'adjusted-partial','rank_note':'adjusted range midpoint · provisional'}
+                        'complete':False,'kind':'adjusted-partial','rank_note':'partial-input midpoint + middle allowances · provisional'}
+                if inputs['report']=='venice':
+                    out[g]['low']+=3118; out[g]['middle']+=3893; out[g]['high']+=4668
+                    out[g]['adjustments'].append('+$3,118/$3,893/$4,668 low/middle/high personal attire-and-beauty allowance; calculation and Zola sources in the linked scope-adjustments page. Reconcile any beauty already in incidentals.')
+                    out[g]['sources'].extend(ATTIRE_SOURCES)
         for g in ['100','150','200','250']:
             original = venue.get('reported_costs',{}).get(g)
             cost = venue['costs'].get(g)
@@ -81,8 +85,9 @@ def normalize(data):
                 low += 3118; middle += 3893; high += 4668
                 additions.append('+$3,118 / $3,893 / $4,668 low/middle/high attire-and-beauty allowance for two people: dress $1,500–2,500 + related extras $800–1,200 + tux rental $150–300 + hair/makeup $668. Mid uses each range midpoint. Transferred from Zola, the Southern California report’s vendor benchmark; not a chosen outfit budget, designer ceiling or destination salon quote. No wedding-party attire included. Reconcile beauty if already bundled.')
                 sources.extend(ATTIRE_SOURCES)
-                if report in ['manhattan','venice'] or venue['id']=='hotel-cipriani':
-                    gaps.append('Original scope does not separately itemize beauty/local incidentals. The attire/beauty top-up is provisional; reconcile any already-included overlap rather than paying twice.')
+                gaps.append('Original scope does not separately itemize beauty/local incidentals. The attire/beauty top-up is provisional; reconcile any already-included overlap rather than paying twice.')
+            if venue['id']=='hotel-cipriani':
+                gaps.append('Event-space-only model. Mandatory hotel buyout, guaranteed rooms × nights and attrition commitments are unverified and unpriced, not assumed zero; obtain an event-only vs. exclusive-hotel proposal.')
             if report == 'long-island':
                 gaps.append('Full vendor/extras allowance is reported, but attire/beauty and host-transport inclusions are not itemized. Confirm rather than double-count an allowance.')
             if venue['id']=='winvian-farm':

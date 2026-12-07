@@ -364,4 +364,7 @@ for path, page in pages.items():
 
 index = [dict(url=path,title=p['title'],group=p['group'],text=p['body'].get_text(' ',strip=True)) for path,p in pages.items() if path != '/search/']
 (OUT/'assets/search.json').write_text(json.dumps(index,ensure_ascii=False))
+expected={OUT / path.strip('/') / 'index.html' for path in pages}
+for stale in set(OUT.rglob('index.html'))-expected:
+    stale.unlink()  # Remove only obsolete generated pages, never source files.
 print(f'Built {len(pages)} pages; preserved source anchors and original table scripts.')

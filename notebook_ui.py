@@ -77,6 +77,21 @@ def venue_details(html):
     doc = fragment(html)
     scroll = doc.select_one('.scroll')
     if scroll and scroll.table:
+        # A venue opens on its estimates, not a screenful of repeated context.
+        # Keep the original official/location/research links immediately visible.
+        first_link = doc.find('a')
+        actions = first_link.find_parent('p') if first_link else None
+        prefix = list(scroll.previous_siblings)
+        context = doc.new_tag('details', attrs={'class': 'venue-context'})
+        summary = doc.new_tag('summary')
+        summary.string = 'Venue brief & comparison scope'
+        context.append(summary)
+        for node in reversed(prefix):
+            if node is not actions:
+                context.append(node.extract())
+        if actions:
+            actions['class'] = actions.get('class', []) + ['venue-actions']
+        scroll.insert_before(context)
         stack = doc.new_tag('div', attrs={'class': 'scenario-stack', 'aria-label': 'Estimates by guest count'})
         for row in scroll.select('tbody > tr'):
             guests, fit, cost = row.find_all('td', recursive=False)
@@ -109,6 +124,17 @@ def venue_details(html):
 
 def polish_page(doc, path):
     """Fold secondary homepage prose without replacing the app owner's copy."""
+    comparison_section = doc.select_one('.venue-comparison')
+    if comparison_section and path != '/':
+        prefix = list(comparison_section.previous_siblings)
+        if any(getattr(node, 'name', None) for node in prefix):
+            context = doc.new_tag('details', attrs={'class': 'comparison-context'})
+            summary = doc.new_tag('summary')
+            summary.string = 'Scope & research notes'
+            context.append(summary)
+            for node in reversed(prefix):
+                context.append(node.extract())
+            comparison_section.insert_before(context)
     if path != '/':
         return
     for article in doc.select('.reference-strip article'):

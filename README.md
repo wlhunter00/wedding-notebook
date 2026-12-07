@@ -1,6 +1,6 @@
 # Will & Ally’s wedding notebook
 
-A static, multi-page planning site built from the original source-linked wedding research. Source figures are not recalculated. The corrected audit is preserved verbatim in `content/audit.html`; build output splits its sections into focused pages and rewrites local references to the right page. The excluded Hudson Valley destination is omitted from active comparisons and navigation; historical research references are explicitly labeled.
+A static, multi-page planning site built from the original source-linked wedding research. The main experience compares actual venues across Italy and the U.S., with compact rows and expandable details. Original reported figures stay visible beside explicitly constructed common-scope planning models; missing costs never become zero. The corrected historical audit is preserved verbatim in `content/audit.html` and remains accessible separately. Excluded destinations stay archived, not active curated choices.
 
 ## Build and serve
 
@@ -10,16 +10,36 @@ Python 3.10 or newer:
 python -m pip install -r requirements.txt
 python build.py
 python verify.py
+python -m unittest -q test_notebook_ui.py
 python server.py --port 8080
 ```
 
-Build dependencies are Beautiful Soup and Mistune. The production server uses the Python standard library and serves only `dist/`. No third-party CDN, API keys, service worker, or client storage is required. The notebook is read-only and has no accounts beyond the Devin App’s access controls.
+Build dependencies are Beautiful Soup and Mistune. The production server uses the Python standard library and serves only `dist/`. No third-party CDN, API keys, service worker, or client storage is required. The notebook is read-only. GitHub Pages is public and needs no sign-in; the Devin App has Devin’s access controls.
+
+## Data and presentation
+
+`report_catalog.py` integrates the regional reports listed in `content/curated-reports.json`, merging duplicate venue identities. `curated.load()` applies `content/shortlist.json` overrides and `cost_models.py` to create authoritative venue records. `content/cost-inputs.json` holds labeled partial inputs. `content/cost-scope-adjustments.md` explains allowance sources, scope and FX. Cost details keep original figures, calculation, source URLs and unresolved gaps together.
+
+`curated.py` renders the venue-first pages. `notebook_ui.py` adds compact summary rows and native disclosures without changing the full comparison or its scenario payload. `shortlist.js` owns filtering, ordering, guest counts and pagination; `notebook.js` mirrors its output for compact rows. Original table sorting and drag-to-resize remain available in Full comparison.
+
+## GitHub Pages
+
+Public repository: https://github.com/wlhunter00/wedding-notebook
+
+```sh
+python build.py
+python verify.py
+python publish_pages.py
+python verify.py --pages
+```
+
+`publish_pages.py` copies the same production output into `docs/`, prefixing only root-relative paths with `/wedding-notebook/`, including search, scenario links, scripts and the install manifest. Commit source and generated `docs/` together, and publish Pages from `/docs` on the configured publication branch. Check `gh api repos/wlhunter00/wedding-notebook/pages` for that branch before updates. The Pages site and Devin App must be deployed from the same source commit. No vendor outreach or external writes happen at runtime.
 
 ## Update
 
 Replace a research file under `content/`, run the build and verification, commit, start the next production version on a different port, and redeploy the same App name `wedding-notebook`. Keep this managing session available: archiving or ending it takes its App offline.
 
-The original single-page Wedding Cost Audit remains managed by its original session and is not overwritten. No remote repository was supplied or created; version history lives in this local git repository, and a portable source archive accompanies the handoff.
+The original single-page Wedding Cost Audit remains managed by its original session and is not overwritten. Keep this source repository and both published notebook copies in sync.
 
 `content/front-runners.json` maintains the current regional favorites. The overview, planning notes, and matching destination pages show these consistently with direct venue links; they are shortlist preferences, not bookings or final location decisions.
 
