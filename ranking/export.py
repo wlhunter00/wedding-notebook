@@ -60,8 +60,13 @@ def socal_scores(root):
                   if r['id'] == 'socal')
     doc = BeautifulSoup(markdown((root / 'content' / report['filename']).read_text()), 'html.parser')
     table = next(t for t in doc.select('table') if 'Closest Reference DNA' in t.get_text())
-    return {venue_id(row.select('td')[2].get_text(' ', strip=True)): trait_scores(row_text(table, row))
-            for row in table.select('tbody tr')}
+    scores = {}
+    for row in table.select('tbody tr'):
+        cell = row.select('td')[2]
+        link = cell.find('a', href=re.compile(r'^#.+'))
+        name = link['href'][1:] if link else cell.get_text(' ', strip=True)
+        scores[venue_id(name)] = trait_scores(row_text(table, row))
+    return scores
 
 
 def extract(data, destinations, root):
@@ -83,10 +88,7 @@ def extract(data, destinations, root):
             if sum(v is not None for v in candidate.values()) > sum(v is not None for v in scores.values()):
                 scores = candidate
         if report == '/research/curated/socal/':
-            for name in [venue['name'], *venue.get('aliases', [])]:
-                if venue_id(name) in socal:
-                    scores = socal[venue_id(name)]
-                    break
+            scores = socal.get(key, scores)
         counts = {count: capacity(venue, count) for count in GUESTS}
         estimates = venue['comparison_costs']
         flags = (['Front-runner'] if venue['selection'] == 'front-runner' else []) + (['Planner pick'] if key in PICKS else [])

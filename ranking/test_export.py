@@ -38,3 +38,8 @@ class RankingExportTests(unittest.TestCase):
                     self.assertEqual(row['fit'][guests], FIT[capacity(venue, guests)['status']])
                     unknown_prices += cost is None
         self.assertGreater(unknown_prices, 0)
+
+    def test_socal_profile_anchors_match_catalog_ids_for_shortened_table_names(self):
+        for key in ('calamigos-ranch', 'europa-village-wineries-resort'):
+            with self.subTest(venue=key):
+                self.assertEqual(list(self.rows[key]['dna'].values()), [1] * 6)
