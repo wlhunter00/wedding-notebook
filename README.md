@@ -1,0 +1,22 @@
+# Will & Ally’s wedding notebook
+
+A static, multi-page planning site built from the original source-linked wedding research. Source figures are not recalculated. The corrected audit is preserved verbatim in `content/audit.html`; build output splits its sections into focused pages and rewrites local references to the right page. The excluded Hudson Valley destination is omitted from active comparisons and navigation; historical research references are explicitly labeled.
+
+## Build and serve
+
+Python 3.10 or newer:
+
+```sh
+python -m pip install -r requirements.txt
+python build.py
+python verify.py
+python server.py --port 8080
+```
+
+Build dependencies are Beautiful Soup and Mistune. The production server uses the Python standard library and serves only `dist/`. No third-party CDN, API keys, service worker, or client storage is required. The notebook is read-only and has no accounts beyond the Devin App’s access controls.
+
+## Update
+
+Replace a research file under `content/`, run the build and verification, commit, start the next production version on a different port, and redeploy the same App name `wedding-notebook`. Keep this managing session available: archiving or ending it takes its App offline.
+
+The original single-page Wedding Cost Audit remains managed by its original session and is not overwritten. No remote repository was supplied or created; version history lives in this local git repository, and a portable source archive accompanies the handoff.
