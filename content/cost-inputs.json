@@ -4,16 +4,35 @@
     "tre-posti": {
       "report": "brindare",
       "scenario": "May–October Saturday / holiday Sunday",
-      "guests": [100, 150],
+      "guests": [
+        100,
+        150
+      ],
       "site_usd": 13500,
       "food_minimum_usd": 22500,
       "service_rate": 0.22,
       "tax_rate": 0.0825,
       "bartender_usd_per_50": 300,
-      "food_per_guest_usd": [145, 200, 260],
-      "rental_top_up_usd": [0, 4000, 12000],
-      "vendors_usd": [20000, 32000, 55000],
-      "transport_usd": [2000, 4000, 7000],
+      "food_per_guest_usd": [
+        145,
+        200,
+        260
+      ],
+      "rental_top_up_usd": [
+        0,
+        4000,
+        12000
+      ],
+      "vendors_usd": [
+        20000,
+        32000,
+        55000
+      ],
+      "transport_usd": [
+        2000,
+        4000,
+        7000
+      ],
       "sources": [
         "https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf",
         "/venues/brindare-estate/",
@@ -405,6 +424,27 @@
       "gap": "Hire is an open-ended starting floor, not a ceiling. Actual menu/bar/VAT, minimum guests and any exclusive nights need a quote. Regional full-reception and vendor allowances replace—not add to—the published menu starting range. 150 is conditional at the indoor limit.",
       "sources": [
         "https://www.matrimonio.com/castelli-matrimoni/castello-vicchiomaggio--e19681"
+      ]
+    },
+    "villa-vienna": {
+      "report": "villa-vienna",
+      "guests": [
+        100,
+        150,
+        200
+      ],
+      "site_usd": 11500,
+      "food_bar_per_guest_usd": 145,
+      "service_rate": 0.22,
+      "tax_rate": 0.0775,
+      "rental_top_up_usd": 4500,
+      "vendors_usd": 22000,
+      "transport_usd": 3000,
+      "sources": [
+        "/venues/villa-vienna/",
+        "https://villavienna.com/investment",
+        "https://theorchidlist.com/wedding-vendors/villa-vienna",
+        "/research/curated/socal/"
       ]
     }
   }

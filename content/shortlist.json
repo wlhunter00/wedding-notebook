@@ -37,6 +37,19 @@
       "title": "Milan metro & Franciacorta",
       "region": "Italy",
       "legacy_url": "/venues/milan/"
+    },
+    "temecula-wine-country": {
+      "title": "Temecula wine country & Pala",
+      "region": "United States · California",
+      "legacy_url": "/destinations/temecula-wine-country/",
+      "summary": "Ponte stays first. Villa Vienna is Ally’s garden-estate find in nearby Pala: a conditional fourth research pick, not an all-weather equivalent.",
+      "research_order": [
+        "ponte",
+        "europa-village-wineries-resort",
+        "south-coast-winery-resort-spa",
+        "villa-vienna"
+      ],
+      "research_order_source": "/venues/villa-vienna/#head-to-head-and-ranking"
     }
   },
   "venues": [
@@ -475,6 +488,172 @@
           ]
         }
       }
+    },
+    {
+      "id": "villa-vienna",
+      "name": "Villa Vienna",
+      "destination": "temecula-wine-country",
+      "selection": "shortlisted",
+      "preference": "Ally’s find · Temecula research #4 (conditional); Ponte stays #1. Worth considering at 100–150 only if an outdoor-only plan is acceptable. Pass if a scenic indoor rain backup is a must.",
+      "official_url": "https://villavienna.com/",
+      "research_url": "/venues/villa-vienna/",
+      "design": {
+        "status": "conditional",
+        "text": "5/6 design DNA on the fair-weather look: wooded European-inspired garden estate, not a winery or hotel ballroom. Fails the all-weather gate: no documented scenic indoor rain backup or approved tent layout.",
+        "sources": [
+          "/venues/villa-vienna/",
+          "https://villavienna.com/",
+          "https://villavienna.com/investment",
+          "https://sherrweddings.com/villa-vienna-european-inspired-wedding-venue-pala-san-diego-california/"
+        ]
+      },
+      "fit": {
+        "100": {
+          "status": "conditional",
+          "text": "Likely the easiest outdoor layout; verify dinner plus dancing, stage, protected vendor setup and a step-free route. No verified indoor or tent rain layout.",
+          "sources": [
+            "/venues/villa-vienna/",
+            "https://villavienna.com/investment",
+            "https://www.wedyapp.com/venues/villa-vienna"
+          ]
+        },
+        "150": {
+          "status": "conditional",
+          "text": "Plausible outdoors, not a confirmed plan. Obtain a scaled dinner-and-dancing layout including bars, aisles, band/DJ and cocktail hold during a flip. No verified indoor or tent rain layout.",
+          "sources": [
+            "/venues/villa-vienna/",
+            "https://villavienna.com/investment",
+            "https://www.wedyapp.com/venues/villa-vienna"
+          ]
+        },
+        "200": {
+          "status": "unknown",
+          "text": "Advertised outdoor ceiling only, not a verified seated dinner-and-dancing layout. Service aisles, sound and simultaneous cocktails are unproven. No verified indoor or tent rain layout; do not book from this headline.",
+          "sources": [
+            "/venues/villa-vienna/",
+            "https://villavienna.com/investment",
+            "https://www.wedyapp.com/venues/villa-vienna"
+          ]
+        },
+        "250": {
+          "status": "no",
+          "text": "Above the published 200-guest maximum. No 250-guest model is extrapolated.",
+          "sources": [
+            "/venues/villa-vienna/",
+            "https://villavienna.com/investment"
+          ]
+        }
+      },
+      "costs": {},
+      "cost_notes": {
+        "text": "Venue-only rental from $8,000, exact price by quote. Third-party 2027 quotes: $9,000–$13,000 for 100–155 guests, median $11,500, unconfirmed. Modeled wedding-day middles ~$60k / ~$70k / ~$79k at 100 / 150 / 200 before tenting, not quotes. $11,500 site + (($145 × guests × 1.22) + $4,500 supplemental rentals) × 1.0775 + $22,000 other vendors + $3,000 local transport. No invented 250-guest figure. Tenting unapproved/unpriced; regional $8k–$18k+ is not a Villa Vienna estimate. Attire/beauty inclusion in the vendor allowance is not itemized; reconcile scope.",
+        "sources": [
+          "/venues/villa-vienna/",
+          "https://villavienna.com/investment",
+          "https://theorchidlist.com/wedding-vendors/villa-vienna"
+        ]
+      },
+      "facts": {
+        "outdoor": {
+          "text": "10-acre wooded, European-inspired private garden estate. Tree-lined Oval Stage Event Space, string lights and built-in stage; separate bistro/cocktail area. Two outdoor spaces described, separate capacities and dimensioned plans unpublished.",
+          "sources": [
+            "/venues/villa-vienna/",
+            "https://villavienna.com/investment",
+            "https://www.wedyapp.com/venues/villa-vienna",
+            "https://sherrweddings.com/villa-vienna-european-inspired-wedding-venue-pala-san-diego-california/"
+          ]
+        },
+        "backup": {
+          "text": "Outdoor-only on documented evidence: no enclosed guest event room, scenic indoor rain backup, approved tent site or written weather plan. Cvent’s generic “2 meeting rooms” is not evidence. Prep rooms are not a reception fallback; a tent is not an equally scenic indoor room.",
+          "sources": [
+            "/venues/villa-vienna/",
+            "https://villavienna.com/investment",
+            "https://www.cvent.com/venues/pala/special-event-venue/villa-vienna/venue-51d7c996-9fcb-4af2-b581-a360ecef5ecb",
+            "https://sherrweddings.com/villa-vienna-european-inspired-wedding-venue-pala-san-diego-california/"
+          ]
+        },
+        "architecture": {
+          "text": "European-inspired architectural details, dramatic staircase, oval stage, vintage décor and bespoke furniture. New private estate, not a historic villa.",
+          "sources": [
+            "/venues/villa-vienna/",
+            "https://villavienna.com/about",
+            "https://villavienna.com/gallery",
+            "https://sherrweddings.com/villa-vienna-european-inspired-wedding-venue-pala-san-diego-california/"
+          ]
+        },
+        "light": {
+          "text": "Airy, shaded outdoor reception and cocktails. No indoor guest event space on which to assess daylight.",
+          "sources": [
+            "/venues/villa-vienna/",
+            "https://villavienna.com/gallery",
+            "https://sherrweddings.com/villa-vienna-european-inspired-wedding-venue-pala-san-diego-california/"
+          ]
+        },
+        "season": {
+          "text": "Late April–May or October are planning starting points, not weather guarantees. Dry summers can still bring extreme heat, wind or smoke; December–March is wetter. Directory-reported 10 p.m. event end is unconfirmed. Confirm written music/end times and an actual weather plan.",
+          "sources": [
+            "/venues/villa-vienna/",
+            "https://ped.palatribe.com/wp-content/uploads/2020/11/Pala-Environmental-Department-Climate-Change-Vulnerability-Assessment-2019-Updated.pdf",
+            "https://en.wikivoyage.org/wiki/Temecula#Climate",
+            "https://theorchidlist.com/wedding-vendors/villa-vienna"
+          ]
+        },
+        "travel": {
+          "text": "38921 Pala Temecula Rd, Pala, CA 92059; about 15 minutes from Temecula wine country is a directory estimate. SAN or ONT: roughly an hour or more as a regional proxy, not a venue transfer quote. Plan hotel shuttles, accessible routes, turning/drop-off and emergency alternatives; do not rely on late-night rideshare.",
+          "sources": [
+            "/venues/villa-vienna/",
+            "https://www.wedyapp.com/venues/villa-vienna",
+            "https://localtemecula.com/airport/"
+          ]
+        },
+        "lodging": {
+          "text": "No on-site overnight guest inventory documented. Two getting-ready suites/prep house are not guest lodging. Consider Temecula Creek Inn/Old Town hotel blocks or casino resorts; map actual shuttle routes.",
+          "sources": [
+            "/venues/villa-vienna/",
+            "https://www.wedyapp.com/venues/villa-vienna",
+            "https://sherrweddings.com/villa-vienna-european-inspired-wedding-venue-pala-san-diego-california/",
+            "https://www.temeculacreekinn.com/",
+            "https://www.aaa.com/tripcanvas/pala-ca"
+          ]
+        },
+        "dealbreakers": {
+          "text": "No scenic indoor rain plan or approved tent layout; 200 dinner plus dancing unverified. Luxury restroom trailers are current; permanent restrooms are future plans. Confirm step-free access, permits/occupancy, power, parking, weather terms, full-size wedding references and written curfew. Missing approval evidence does not mean unpermitted.",
+          "sources": [
+            "/venues/villa-vienna/",
+            "https://villavienna.com/investment",
+            "https://sherrweddings.com/villa-vienna-european-inspired-wedding-venue-pala-san-diego-california/",
+            "https://theorchidlist.com/wedding-vendors/villa-vienna"
+          ]
+        }
+      },
+      "supporting_sources": [
+        "https://villavienna.com/",
+        "https://villavienna.com/about",
+        "https://villavienna.com/investment",
+        "https://villavienna.com/gallery",
+        "https://www.wedyapp.com/venues/villa-vienna",
+        "https://www.cvent.com/venues/pala/special-event-venue/villa-vienna/venue-51d7c996-9fcb-4af2-b581-a360ecef5ecb",
+        "https://sherrweddings.com/villa-vienna-european-inspired-wedding-venue-pala-san-diego-california/",
+        "https://greenweddingshoes.com/villa-vienna-is-the-new-southern-california-wedding-venue-currently-stealing-our-hearts/",
+        "https://www.teardropweddingevents.com/visionandveil/designed-not-decorated-a-sculptural-wedding-editorial-at-villa-vienna-in-pala-california",
+        "https://exa.ai/library/place/bq4zhrd3d1n",
+        "https://theorchidlist.com/wedding-vendors/villa-vienna",
+        "https://www.allpurposeflowerco.com/regions/san-diego",
+        "https://www.bekkerscatering.com/packages/wedding-banquet-packages",
+        "https://maps.cdtfa.ca.gov/",
+        "https://www.sandiegocounty.gov/content/sdc/pds/ce5/home/noise-regulations.html",
+        "https://www.aaa.com/tripcanvas/pala-ca",
+        "https://www.temeculacreekinn.com/",
+        "https://localtemecula.com/airport/",
+        "https://ped.palatribe.com/wp-content/uploads/2020/11/Pala-Environmental-Department-Climate-Change-Vulnerability-Assessment-2019-Updated.pdf",
+        "https://en.wikivoyage.org/wiki/Temecula#Climate"
+      ],
+      "report_excerpts": [
+        {
+          "report": "/venues/villa-vienna/",
+          "text": "Gardens / landscape: ✅ · Character: ✅ · Natural light: ✅ · Outdoor experience: ✅ · Scenic indoor backup: ❌ · Non-ballroom feel: ✅ · Five of six fair-weather traits; natural light assessed outdoors only. No documented scenic indoor event room."
+        }
+      ]
     }
   ],
   "active_destinations": [

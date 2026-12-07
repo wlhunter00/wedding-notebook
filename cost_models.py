@@ -63,10 +63,41 @@ def brindare_models(inputs, venue):
     return out
 
 
+def villa_vienna_models(inputs):
+    """Preserve the report's rounded point estimates, not fabricated ranges."""
+    out = {}
+    for guests in inputs['guests']:
+        total = inputs['site_usd'] + (
+            guests * inputs['food_bar_per_guest_usd'] * (1 + inputs['service_rate'])
+            + inputs['rental_top_up_usd']
+        ) * (1 + inputs['tax_rate']) + inputs['vendors_usd'] + inputs['transport_usd']
+        middle = round(total / 1000) * 1000
+        out[str(guests)] = {
+            'low': middle, 'middle': middle, 'high': middle,
+            'original': f'~${middle:,} reported wedding-day middle before tenting; venue rental from $8,000, third-party $9,000–$13,000 for 100–155 guests (unconfirmed).',
+            'adjustments': [
+                f'$11,500 site + (($145 × {guests} × 1.22) + $4,500 supplemental rentals) × 1.0775 + $22,000 other vendors + $3,000 local transport = ${total:,.2f}, rounded to the report’s nearest $1,000. All inputs are planning placeholders, not a venue quote.',
+                'No extra numerical top-up: preserve the supplied model. Supplemental rentals must not duplicate included tables/chairs; no separate site service fee or minimum is assumed. The $11,500 site proxy is based on 100–155 guest quotes and is particularly uncertain at 200.'
+            ],
+            'gaps': [
+                'Tenting is excluded, unpriced and not approved. The regional $8k–$18k+ allowance is not a Villa Vienna quote or proof that a tent fits. This does not buy weather protection equivalent to Ponte.',
+                'Food/bar, service/tax and their bases, rental additions, attire/beauty within the $22,000 vendor line, and any mandatory site fees are not confirmed. Reconcile scope, rather than assuming missing costs are zero.',
+                'No documented scenic indoor backup. Dry-weather dinner and dancing require a scaled plan; 200 is only the advertised ceiling. Guest lodging/airfare and extra hosted days are excluded.'
+            ],
+            'sources': list(inputs['sources']), 'complete': False,
+            'kind': 'outdoor-only-point-model',
+            'rank_note': 'reported rounded middle before tenting; provisional, not an all-weather equivalent'
+        }
+    return out
+
+
 def normalize(data):
     for venue in data['venues']:
         out = venue['comparison_costs'] = {}
         inputs = data.get('cost_inputs',{}).get(venue['id'])
+        if inputs and inputs['report']=='villa-vienna':
+            out.update(villa_vienna_models(inputs))
+            continue
         if inputs and inputs['report']=='brindare':
             out.update(brindare_models(inputs, venue))
             # No extrapolation above the permanent indoor rain-plan limit.

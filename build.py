@@ -107,6 +107,7 @@ venue_heading.insert_after(BeautifulSoup('<div class="area-links">'+area_cards+'
 
 markdown = mistune.create_markdown(escape=False, plugins=['table','strikethrough','url'])
 venue_research = [
+ ('villa-vienna.md','/venues/villa-vienna/','Villa Vienna','Pala / Temecula · Ally’s garden-estate find, conditional outdoor layouts and modeled costs.'),
  ('foundry-research.md','/venues/the-foundry/','The Foundry','Long Island City · Guest-count fit, seasonal limits, rentals, catering, and curfew.'),
  ('tavern-on-the-green.md','/venues/tavern-on-the-green/','Tavern on the Green','Central Park · Room capacities, packages, fees, budget scenarios, and tour questions.'),
  ('brindare-estate-update.md','/venues/brindare-estate/','Brindare Estate: current name & official packet','St. Helena · Seasonal published fees, indoor rain limit, and the preserved Tre Posti evidence.')]
@@ -115,7 +116,7 @@ research = [
  ('socal-research.md','/research/southern-california/','Southern California research','Research'),
  ('milan-venues.md','/venues/milan/','Milan venue shortlist','Venues'),
  ('audit-validation.md','/research/validation/','What the audit verifies','Research')]
-research += [(filename, url, title, 'Venue research' if filename == 'brindare-estate-update.md' else 'New York venues') for filename, url, title, _ in venue_research]
+research += [(filename, url, title, 'Venue research' if filename in ('brindare-estate-update.md', 'villa-vienna.md') else 'New York venues') for filename, url, title, _ in venue_research]
 research += [(item['filename'], item['url'], item['title'], 'Curated research') for item in json.loads((ROOT/'content/curated-reports.json').read_text())]
 file_links = {'wedding-cost-audit.html':'/compare/'}
 for filename, path, title, group in research:
@@ -241,6 +242,7 @@ for venue in shortlist['venues']:
 venue_pages = {f'/shortlist/venues/{venue["id"]}/': venue for venue in shortlist['venues']}
 venues_by_id = {venue['id']: venue for venue in shortlist['venues']}
 for path, venue_id in {
+    '/venues/villa-vienna/': 'villa-vienna',
     '/venues/the-foundry/': 'the-foundry',
     '/venues/tavern-on-the-green/': 'tavern-on-the-green',
     '/venues/brindare-estate/': 'tre-posti',
