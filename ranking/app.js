@@ -86,8 +86,8 @@
   }
 
   function notebookLink(path) {
-    const [page, anchor] = path.slice(1).split("#", 2);
-    return "../" + page + (location.protocol === "file:" ? "index.html" : "") + (anchor ? "#" + anchor : "");
+    const [page, anchor] = path.split("#", 2);
+    return page + (location.protocol === "file:" ? "index.html" : "") + (anchor ? "#" + anchor : "");
   }
 
   function renderRow({ venue, total, breakdown }, index, open) {

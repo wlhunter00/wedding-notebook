@@ -28,6 +28,8 @@ class RankingExportTests(unittest.TestCase):
         unknown_prices = 0
         for key, row in self.rows.items():
             venue = self.catalog[key]
+            self.assertEqual(row['report'], '..' + venue['research_url'])
+            self.assertEqual(row['url'], f'../shortlist/venues/{key}/')
             for guests in GUESTS:
                 with self.subTest(venue=key, guests=guests):
                     cost = row['costs'][guests]

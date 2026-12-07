@@ -85,7 +85,7 @@ def extract(data, destinations, root):
         flags = (['Front-runner'] if venue['selection'] == 'front-runner' else []) + (['Planner pick'] if key in PICKS else [])
         row = {
             'id': key, 'name': venue['name'], 'region': region['title'], 'country': country,
-            'report': report, 'url': f'/shortlist/venues/{key}/', 'flags': flags,
+            'report': '..' + report, 'url': f'../shortlist/venues/{key}/', 'flags': flags,
             'dna': {trait: scores.get(trait) for trait in TRAITS},
             'travel': {'category': 'international' if country == 'Italy' else
                        'domestic flight' if region['region'] in ('California', 'United States · California') else 'drive'},
