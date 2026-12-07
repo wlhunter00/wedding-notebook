@@ -33,7 +33,7 @@ python publish_pages.py
 python verify.py --pages
 ```
 
-`publish_pages.py` copies the same production output into `docs/`, prefixing only root-relative paths with `/wedding-notebook/`, including search, scenario links, scripts and the install manifest. Commit source and generated `docs/` together, and publish Pages from `/docs` on the configured publication branch. Check `gh api repos/wlhunter00/wedding-notebook/pages` for that branch before updates. The Pages site and Devin App must be deployed from the same source commit. No vendor outreach or external writes happen at runtime.
+`publish_pages.py` copies the same production output into `docs/`, prefixing only root-relative paths with `/wedding-notebook/`, including search, scenario links, scripts and the install manifest. Commit source and generated `docs/` together, and publish Pages from `main` and `/docs`. Check `gh api repos/wlhunter00/wedding-notebook/pages` for that configuration before updates. The Pages site and Devin App must be deployed from the same source commit. No vendor outreach or external writes happen at runtime.
 
 ## Update
 
@@ -47,7 +47,9 @@ The Foundry and Tavern on the Green have dedicated venue-research pages, linked 
 
 ## Verification and link research
 
-`verify.py` checks every internal page/anchor/asset reference, every retained original audit table’s exact cell values, comparison-to-destination links, venue-name links, and the original source URL set. Sorting and column resizing use the final audit’s original script unchanged. The deployed home and comparison layouts were visually inspected; a recorded end-to-end test was not requested.
+`verify.py` checks every internal page/anchor/asset reference, every retained original audit table’s exact cell values, comparison-to-destination links, venue-name links, and the original source URL set. Sorting and column resizing use the final audit’s original script unchanged. Data-preservation checks do not replace phone and desktop browser checks of filtering, history navigation, sorting and resizing.
+
+Run the full Python suite with `python -m unittest -q test_notebook_ui.py test_brindare.py ranking.test_export`, and the ranking scorer checks with `node --test ranking/score.test.js`. The `/ranking/` page exports current names and common-scope costs from the same curated catalog. Brindare Estate retains the stable `tre-posti` ID and searchable historical aliases; its official packet update does not rewrite the original Napa report.
 
 Official-venue-link discovery used four searches on the Exa MCP integration: a combined NYC/Long Island venue search; Gotham Hall; Crescent Beach Club and Wölffer; and Glasshouse Chelsea specifically (not the larger Hell’s Kitchen venue). No built-in web search was used, and no cost estimates were changed. The Glasshouse search exposed a conflicting current capacity, now explicitly noted on the 200-guest shortlist.
 
