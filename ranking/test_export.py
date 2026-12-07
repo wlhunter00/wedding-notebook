@@ -21,6 +21,7 @@ class RankingExportTests(unittest.TestCase):
             self.assertIn('Front-runner', self.rows[key]['flags'])
             self.assertTrue(all(x is not None for x in self.rows[key]['dna'].values()))
         self.assertEqual(self.rows['hotel-cipriani']['dna']['nonBallroom'], .5)
+        self.assertEqual(trait_scores('L/A/D/O/R/N: 11 · 2/1/2/2/2/2')['architecture'], .5)
         self.assertEqual(trait_scores('Rank: 3 · DNA match: 5.5/6 (at 100)'), {})
         self.assertEqual(trait_scores('Rank: 3 · DNA match: 6/6')['outdoors'], 1)
 

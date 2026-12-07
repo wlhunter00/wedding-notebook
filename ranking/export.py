@@ -29,8 +29,15 @@ FIT = {'supported': 'fits', 'conditional': 'conditional', 'no': 'no-fit', 'unkno
 
 
 def trait_scores(text):
-    columns = {key.lower(): value for item in text.split(' · ') if ': ' in item
-               for key, value in [item.split(': ', 1)]}
+    columns = {}
+    label = None
+    for item in text.split(' · '):
+        if ': ' in item:
+            key, value = item.split(': ', 1)
+            label = key.lower()
+            columns[label] = value
+        elif label:
+            columns[label] += ' ' + item
     for label in ('trait score', 'six scores / total', 'l/c/d/o/r/n', 'l/a/d/o/r/n', 'g/a/l/o/r/n'):
         packed = re.search(r'(?<![\d/])([012](?:/[012]){5})(?![\d/])', columns.get(label, ''))
         if packed:
