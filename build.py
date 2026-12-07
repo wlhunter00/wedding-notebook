@@ -9,6 +9,7 @@ import unicodedata
 from bs4 import BeautifulSoup
 import mistune
 from curated import install as install_curated
+from notebook_ui import polish_page
 
 ROOT = Path(__file__).parent
 OUT = ROOT / 'dist'
@@ -24,6 +25,7 @@ def slug(text):
 
 def add(path, title, group, body, description=''):
     doc = BeautifulSoup(str(body), 'html.parser')
+    polish_page(doc, path)
     used = {el['id'] for el in doc.select('[id]')}
     for h in doc.select('h2,h3,h4'):
         if not h.get('id'):
@@ -354,7 +356,7 @@ for path, page in pages.items():
         related += '</aside>'
     elif page['group'] == 'New York venues':
         related = '<aside class="related"><a href="/venues/">← Venue shortlists</a><a href="/destinations/#new-york">New York destinations →</a><a href="/research/">All research →</a></aside>'
-    extra = '<link rel="stylesheet" href="/assets/shortlist.css"><script defer src="/assets/shortlist.js"></script>'
+    extra = '<link rel="stylesheet" href="/assets/shortlist.css"><link rel="stylesheet" href="/assets/notebook.css"><script defer src="/assets/shortlist.js"></script><script defer src="/assets/notebook.js"></script>'
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(page['title'])} · Will & Ally</title><meta name="theme-color" content="#f7f6f2"><meta name="description" content="Will and Ally’s wedding planning notebook: destinations, costs, venues, and the research behind them."><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-192.png"><link rel="manifest" href="/assets/manifest.json" crossorigin="use-credentials"><link rel="stylesheet" href="/assets/audit.css"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/tables.js"></script><script defer src="/assets/site.js"></script>{extra}</head><body><a class="skip-link" href="#main">Skip to content</a><aside class="sidebar" id="navigation"><a href="/" class="wordmark"><span class="monogram">W<span>&</span>A</span><span>Will & Ally<small>The wedding notebook</small></span></a><a class="search-link" href="/search/">⌕ <span>Search the notebook</span></a><nav aria-label="Main navigation">{sidebar}</nav><div class="sidebar-foot">A little closer to “I do.”<small>Planning together, one decision at a time.</small></div></aside><div class="workspace"><header class="topbar"><button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation">☰</button><div class="breadcrumb"><a href="/">Our wedding</a><span aria-hidden="true">/</span><span>{escape(page['title'])}</span></div><span class="top-note">A work in progress, together.</span></header><main id="main" class="page {'home' if path=='/' else ''}">{title}{toc}<div class="page-content">{str(doc)}</div>{related}<footer class="site-footer"><span>Will & Ally · Wedding notebook</span><a href="https://app.devin.ai/sessions/88ae85f283364c2183a7dd95b9522d80" target="_blank" rel="noopener">Request a change ↗</a></footer></main></div></body></html>'''
     dest = OUT / path.strip('/') / 'index.html'
     dest.parent.mkdir(parents=True, exist_ok=True)

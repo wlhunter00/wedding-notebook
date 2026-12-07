@@ -5,6 +5,7 @@ from report_catalog import load_reports
 from cost_models import normalize, money
 from pathlib import Path
 from urllib.parse import urlsplit
+from notebook_ui import comparison as compact_comparison, venue_details as compact_details
 
 GUESTS = (100, 150, 200, 250)
 FIELDS = {'outdoor': 'Outdoor setting', 'backup': 'Scenic indoor backup',
@@ -131,7 +132,7 @@ def table(venues, destinations, selected=''):
         html += '<td><strong>Travel</strong>' + fact(venue['facts']['travel']) + '<strong>Lodging</strong>' + fact(venue['facts']['lodging']) + '</td><td>' + fact(venue['facts']['dealbreakers']) + '</td></tr>'
     payload = json.dumps(scenarios, ensure_ascii=False).replace('<', '\\u003c')
     html += '</tbody></table></div><p class="shortlist-empty" hidden>No venues match these filters. Try including unpriced venues or unknown guest-count fits.</p><button type="button" class="show-more" hidden>Show more venues</button><script type="application/json" class="shortlist-scenarios">' + payload + '</script><noscript><p>Showing 150 guests. Enable JavaScript to switch headcounts and filter; every venue’s page lists all four scenarios.</p></noscript></section>'
-    return html
+    return compact_comparison(html)
 
 
 def details(venue, destinations):
@@ -158,7 +159,7 @@ def details(venue, destinations):
             html += '<details><summary>Research excerpt</summary>' + fact({'text':item['text'],'sources':[item['report']]}) + '</details>'
     urls += venue.get('supporting_sources', []) + venue.get('additional_reports', [])
     html += '<h2 id="sources">Sources & evidence</h2><ul class="venue-sources">' + ''.join(f'<li><a href="{href(url)}">{escape(url)}</a></li>' for url in dict.fromkeys(urls)) + '</ul><p><a href="/shortlist/">← Compare all shortlisted venues</a></p>'
-    return html
+    return compact_details(html)
 
 
 def install(add, pages, root, legacy_locations):
