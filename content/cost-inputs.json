@@ -1,6 +1,28 @@
 {
-  "note": "Original report partial figures in EUR thousands. Add only the named omitted categories; unpriced commitments remain explicit gaps.",
+  "note": "Traceable venue inputs: the report key identifies each model and its explicit currency/units. Retain original figures, label replaced inputs and added categories, and keep unpriced commitments as gaps.",
   "venues": {
+    "tre-posti": {
+      "report": "brindare",
+      "scenario": "May–October Saturday / holiday Sunday",
+      "guests": [100, 150],
+      "site_usd": 13500,
+      "food_minimum_usd": 22500,
+      "service_rate": 0.22,
+      "tax_rate": 0.0825,
+      "bartender_usd_per_50": 300,
+      "food_per_guest_usd": [145, 200, 260],
+      "rental_top_up_usd": [0, 4000, 12000],
+      "vendors_usd": [20000, 32000, 55000],
+      "transport_usd": [2000, 4000, 7000],
+      "sources": [
+        "https://static.showit.com/file/lNqAcP5Gmby4vo-7i3qMPw/285856/brindare_estate_wedding_information.pdf",
+        "/venues/brindare-estate/",
+        "/research/curated/napa/",
+        "https://www.veramonet.com/journal/napa-wedding-cost-2026",
+        "https://distinctlocations.com/blog/napa-sonoma-wedding-cost",
+        "https://umbrellacharter.com/wedding-bus/ca/napa-sonoma/"
+      ]
+    },
     "villa-aurelia": {
       "report": "rome",
       "scenarios": {
