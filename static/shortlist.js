@@ -73,8 +73,8 @@
     // A real Reset click can flush microtasks before the browser restores the
     // controls. Refresh in the next task, after the reset's default action.
     form.addEventListener('reset',()=>setTimeout(change,0));
-    // Back/forward restores native form values after the initial render.
-    addEventListener('pageshow',()=>setTimeout(update,0));
+    // Fresh history loads restore controls after render; cached DOM is current.
+    addEventListener('pageshow',event=>{if(!event.persisted)setTimeout(update,0);});
     update();
   }
 })();
