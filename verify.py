@@ -103,7 +103,7 @@ if not source_links.issubset(library_links): errors.append('Original source cita
 
 # Newly supplied venue research must retain every figure, table, and source.
 markdown=mistune.create_markdown(escape=False, plugins=['table','strikethrough','url'])
-for filename, path in [('foundry-research.md','/venues/the-foundry/'),('tavern-on-the-green.md','/venues/tavern-on-the-green/'),('gather-greene.md','/venues/gather-greene/')]:
+for filename, path in [('foundry-research.md','/venues/the-foundry/'),('tavern-on-the-green.md','/venues/tavern-on-the-green/'),('gather-greene.md','/venues/gather-greene/'),('catskills-venues.md','/research/curated/catskills/')]:
     if not docs[path].select_one('.related a[href="/research/"]'):
         errors.append(f'Original venue related-navigation missing: {path}')
     raw=(ROOT/'content'/filename).read_text()
@@ -119,7 +119,11 @@ for filename, path in [('foundry-research.md','/venues/the-foundry/'),('tavern-o
     content=content_copy
     if re.sub(r'\s+',' ',original.get_text()).strip()!=re.sub(r'\s+',' ',content.get_text()).strip():
         errors.append(f'Venue research text or figures changed: {path}')
-    if not {a['href'] for a in original.select('a[href]')}.issubset({a['href'] for a in content.select('a[href]')}):
+    source_urls = {a['href'] for a in original.select('a[href]')}
+    if filename == 'catskills-venues.md':
+        routes = {'gather-greene.md': '/venues/gather-greene/', 'nj-ct-suburbs-venues.md': '/research/curated/nj-ct-suburbs/'}
+        source_urls = {routes.get(url, url) for url in source_urls}
+    if not source_urls.issubset({a['href'] for a in content.select('a[href]')}):
         errors.append(f'Venue research source missing: {path}')
     if [texts(t) for t in original.select('table')]!=[texts(t) for t in content.select('table')]:
         errors.append(f'Venue research table changed: {path}')

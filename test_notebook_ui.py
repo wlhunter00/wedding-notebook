@@ -66,7 +66,7 @@ class NotebookPresentationTests(unittest.TestCase):
             original = soup(curated.table(self.venues, self.destinations))
         result = soup(comparison(str(original)))
         for row in original.select('tbody tr'):
-            if row.select_one('.cost-range, .cost-weekend'):
+            if row.select_one('.cost-range, .cost-weekend, .cost-reported, .cost-unavailable'):
                 continue
             entry = result.select_one(f'[data-summary-venue="{row["data-venue"]}"]')
             self.assertEqual(entry.select_one('.entry-price').text, 'Price not yet quantified')

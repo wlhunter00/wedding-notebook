@@ -13,11 +13,11 @@ def fragment(html):
 
 
 def compact_values(row):
-    cost = row.select_one('.cost-range, .cost-weekend')
+    cost = row.select_one('.cost-range, .cost-weekend, .cost-reported, .cost-unavailable')
     fit = row.select_one('.guest-fit .fit-state')
     return {
         'cost': cost.get_text(' ', strip=True) if cost else 'Price not yet quantified',
-        'scope': 'Weekend-only · not day-comparable' if row.select_one('.cost-weekend') else ('Provisional · scope gaps' if row.select_one('.cost-gap') else 'Common-scope model') if cost else 'Known inputs in details',
+        'scope': 'Beyond supported capacity' if row.select_one('.cost-unavailable') else 'Peak Saturday · separate scope' if row.select_one('.cost-reported') else 'Weekend-only · not day-comparable' if row.select_one('.cost-weekend') else ('Provisional · scope gaps' if row.select_one('.cost-gap') else 'Common-scope model') if cost else 'Known inputs in details',
         'fit': fit.get_text(' ', strip=True),
         'fit_class': ' '.join(fit.get('class', [])),
     }
@@ -52,7 +52,7 @@ def comparison(html):
         expanded.append(caption.extract())
     expanded.append(scroll.extract())
 
-    browser = fragment('<div class="venue-browser"><div class="venue-list-head" aria-hidden="true"><span>Venue & location</span><span>Wedding-day estimate</span><span>Dinner & dancing</span><span></span></div><div class="venue-entries"></div><p class="browse-hint">Open a venue for the full estimate, weather plan and sources.</p></div>').div
+    browser = fragment('<div class="venue-browser"><div class="venue-list-head" aria-hidden="true"><span>Venue & location</span><span>Estimate · check scope</span><span>Dinner & dancing</span><span></span></div><div class="venue-entries"></div><p class="browse-hint">Open a venue for the full estimate, weather plan and sources.</p></div>').div
     for row in scroll.select('tbody > tr'):
         venue_id = row['data-venue']
         value = compact_values(row)
@@ -96,12 +96,14 @@ def venue_details(html):
         for row in scroll.select('tbody > tr'):
             guests, fit, cost = row.find_all('td', recursive=False)
             count = guests.get_text(strip=True)
-            cost_range = cost.select_one('.cost-range, .cost-weekend')
+            cost_range = cost.select_one('.cost-range, .cost-weekend, .cost-reported, .cost-unavailable')
             summary_cost = cost_range.get_text(' ', strip=True) if cost_range else 'Price gap'
             fit_state = fit.select_one('.fit-state')
             card = fragment(f'<details class="scenario-card" name="guest-scenarios"><summary><span class="scenario-count">{count} guests</span><span class="scenario-fit">{escape(fit_state.get_text(" ", strip=True))}</span><span class="scenario-price">{escape(summary_cost)}</span></summary><div class="scenario-evidence"><section><h3>Dinner & dancing</h3></section><section><h3>Wedding-day estimate</h3></section></div></details>').details
             if cost.select_one('.cost-weekend'):
                 card.select('.scenario-evidence h3')[1].string = 'Wedding-weekend estimate · separate scope'
+            if cost.select_one('.cost-reported, .cost-unavailable'):
+                card.select('.scenario-evidence h3')[1].string = 'Peak-Saturday estimate · separate scope'
             if count == '150':
                 card['open'] = ''
             for target, cell in zip(card.select('.scenario-evidence > section'), [fit, cost]):
@@ -135,7 +137,9 @@ def polish_page(doc, path):
                 'aria-label': 'Table, scroll horizontally',
             }))
     comparison_section = doc.select_one('.venue-comparison')
-    if comparison_section and path != '/':
+    # The Catskills research order and source grid are the region's primary
+    # content, not secondary notes to hide behind the interactive comparison.
+    if comparison_section and path not in ('/', '/shortlist/destinations/catskills/'):
         prefix = list(comparison_section.previous_siblings)
         if any(getattr(node, 'name', None) for node in prefix):
             context = doc.new_tag('details', attrs={'class': 'comparison-context'})

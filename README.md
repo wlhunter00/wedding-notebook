@@ -24,6 +24,8 @@ Build dependencies are Beautiful Soup and Mistune. The production server uses th
 
 ## GitHub Pages
 
+The Catskills import in `catskills.py` reads the seven venues, all four cost scenarios, weather verdicts, conditional-capacity marks and six-trait scores directly from the supplied `content/catskills-venues.md`. The regional page retains the full source grid and fixed research order (Full Moon first), alongside the interactive venue comparison. Original peak-Saturday estimates retain their own access/lodging assumptions: they sort numerically within Catskills, but are not silently normalized into cross-region day-cost rankings. Every venue has its own official-site button and source-linked detail page. The complete report, including exclusions and search-method notes, remains available separately.
+
 Public repository: https://github.com/wlhunter00/wedding-notebook
 
 ```sh

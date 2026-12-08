@@ -89,15 +89,19 @@ def extract(data, destinations, root):
                 scores = candidate
         if report == '/research/curated/socal/':
             scores = socal.get(key, scores)
+        scores = venue.get('dna_scores', scores)
         counts = {count: capacity(venue, count) for count in GUESTS}
         estimates = venue['comparison_costs']
         flags = (['Front-runner'] if venue['selection'] == 'front-runner' else []) + (['Planner pick'] if key in PICKS else [])
         if venue.get('cost_scope') == 'wedding-weekend':
             flags.append('Weekend-only budget · not day-comparable')
+        if venue.get('cost_scope') == 'peak-saturday':
+            flags.append('Peak-Saturday model · separate access/lodging scope')
         research_order = region.get('research_order', [])
         if key in research_order:
             suffix = ' (conditional, outdoor-only)' if key == 'villa-vienna' else ''
-            flags.append(f'Temecula research #{research_order.index(key) + 1}{suffix}')
+            label = region.get('research_order_label', 'Temecula')
+            flags.append(f'{label} research #{research_order.index(key) + 1}{suffix}')
         row = {
             'id': key, 'name': venue['name'], 'region': region['title'], 'country': country,
             'report': '..' + report, 'url': f'../shortlist/venues/{key}/', 'flags': flags,

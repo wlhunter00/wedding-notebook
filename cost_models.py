@@ -94,7 +94,8 @@ def villa_vienna_models(inputs):
 def normalize(data):
     for venue in data['venues']:
         out = venue['comparison_costs'] = {}
-        # Keep weekend buyouts visible, never silently normalize them to one day.
+        # Keep supplied weekend/seasonal access models visible without silently
+        # normalizing their lodging and buyout assumptions into a common day.
         if venue.get('cost_scope', 'wedding-day') != 'wedding-day':
             continue
         inputs = data.get('cost_inputs',{}).get(venue['id'])
