@@ -94,6 +94,9 @@ def villa_vienna_models(inputs):
 def normalize(data):
     for venue in data['venues']:
         out = venue['comparison_costs'] = {}
+        # Keep weekend buyouts visible, never silently normalize them to one day.
+        if venue.get('cost_scope', 'wedding-day') != 'wedding-day':
+            continue
         inputs = data.get('cost_inputs',{}).get(venue['id'])
         if inputs and inputs['report']=='villa-vienna':
             out.update(villa_vienna_models(inputs))
