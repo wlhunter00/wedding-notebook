@@ -55,6 +55,14 @@ def fit_html(venue, guests):
 
 
 def cost_html(venue, guests):
+    if venue.get('cost_scope') == 'wedding-weekend':
+        raw = venue['costs'].get(str(guests))
+        if raw:
+            return ('<strong class="cost-weekend">' + money(raw['low'], raw['high']) + '</strong>'
+                    + '<small>USD · wedding-weekend model, not day-comparable</small>'
+                    + '<p>Middle: ' + money(raw['middle'], raw['middle']) + ' · planning estimate, not a quote.</p>'
+                    + fact({'text': raw['note'], 'sources': raw['sources']})
+                    + f'<a href="/shortlist/venues/{venue["id"]}/#cost-notes">Weekend inputs, cabin liability & gaps →</a>')
     value = venue.get('comparison_costs',{}).get(str(guests))
     if not value:
         return '<strong class="cost-unknown">Price gap · still in comparison</strong><p>No venue-specific estimate at this headcount. Unpriced rows stay after numerical estimates, not at $0.</p>' + f'<a href="/shortlist/venues/{venue["id"]}/#cost-notes">Known inputs & missing items →</a>'
@@ -144,7 +152,8 @@ def details(venue, destinations):
     for g in GUESTS:
         value = venue['costs'].get(str(g))
         if value and not comparable(value):
-            html += f'<h3>{g} guests · incomplete comparison scope</h3><p>${value["low"]:,}–${value["high"]:,} USD · partial / conditional planning figure, not a comparable full-day price.</p>' + fact({'text': value['note'], 'sources': value['sources']})
+            scope = 'wedding-weekend model' if value.get('scope') == 'wedding-weekend' else 'incomplete comparison scope'
+            html += f'<h3>{g} guests · {scope}</h3><p>${value["low"]:,}–${value["high"]:,} USD · partial / conditional planning figure, not a comparable full-day price.</p>' + fact({'text': value['note'], 'sources': value['sources']})
     html += '</section><div class="venue-fact-grid">'
     for key, title in FIELDS.items():
         html += f'<section class="venue-fact"><h2>{title}</h2>{fact(venue["facts"].get(key))}</section>'

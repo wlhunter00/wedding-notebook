@@ -92,6 +92,8 @@ def extract(data, destinations, root):
         counts = {count: capacity(venue, count) for count in GUESTS}
         estimates = venue['comparison_costs']
         flags = (['Front-runner'] if venue['selection'] == 'front-runner' else []) + (['Planner pick'] if key in PICKS else [])
+        if venue.get('cost_scope') == 'wedding-weekend':
+            flags.append('Weekend-only budget · not day-comparable')
         research_order = region.get('research_order', [])
         if key in research_order:
             suffix = ' (conditional, outdoor-only)' if key == 'villa-vienna' else ''

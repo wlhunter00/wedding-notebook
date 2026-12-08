@@ -13,11 +13,11 @@ def fragment(html):
 
 
 def compact_values(row):
-    cost = row.select_one('.cost-range')
+    cost = row.select_one('.cost-range, .cost-weekend')
     fit = row.select_one('.guest-fit .fit-state')
     return {
         'cost': cost.get_text(' ', strip=True) if cost else 'Price not yet quantified',
-        'scope': ('Provisional · scope gaps' if row.select_one('.cost-gap') else 'Common-scope model') if cost else 'Known inputs in details',
+        'scope': 'Weekend-only · not day-comparable' if row.select_one('.cost-weekend') else ('Provisional · scope gaps' if row.select_one('.cost-gap') else 'Common-scope model') if cost else 'Known inputs in details',
         'fit': fit.get_text(' ', strip=True),
         'fit_class': ' '.join(fit.get('class', [])),
     }
@@ -96,10 +96,12 @@ def venue_details(html):
         for row in scroll.select('tbody > tr'):
             guests, fit, cost = row.find_all('td', recursive=False)
             count = guests.get_text(strip=True)
-            cost_range = cost.select_one('.cost-range')
+            cost_range = cost.select_one('.cost-range, .cost-weekend')
             summary_cost = cost_range.get_text(' ', strip=True) if cost_range else 'Price gap'
             fit_state = fit.select_one('.fit-state')
             card = fragment(f'<details class="scenario-card" name="guest-scenarios"><summary><span class="scenario-count">{count} guests</span><span class="scenario-fit">{escape(fit_state.get_text(" ", strip=True))}</span><span class="scenario-price">{escape(summary_cost)}</span></summary><div class="scenario-evidence"><section><h3>Dinner & dancing</h3></section><section><h3>Wedding-day estimate</h3></section></div></details>').details
+            if cost.select_one('.cost-weekend'):
+                card.select('.scenario-evidence h3')[1].string = 'Wedding-weekend estimate · separate scope'
             if count == '150':
                 card['open'] = ''
             for target, cell in zip(card.select('.scenario-evidence > section'), [fit, cost]):

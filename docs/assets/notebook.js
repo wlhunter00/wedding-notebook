@@ -12,10 +12,10 @@
       for (const row of table.tBodies[0].rows) {
         const card = cards.get(row.dataset.venue);
         if (!card) continue;
-        const price = row.querySelector('.cost-range');
+        const price = row.querySelector('.cost-range, .cost-weekend');
         card.hidden = row.hidden;
         card.querySelector('.entry-price').textContent = price?.textContent || 'Price not yet quantified';
-        card.querySelector('.entry-scope').textContent = !price ? 'Known inputs in details' : row.querySelector('.cost-gap') ? 'Provisional · scope gaps' : 'Common-scope model';
+        card.querySelector('.entry-scope').textContent = !price ? 'Known inputs in details' : row.querySelector('.cost-weekend') ? 'Weekend-only · not day-comparable' : row.querySelector('.cost-gap') ? 'Provisional · scope gaps' : 'Common-scope model';
         card.querySelector('.entry-rank').textContent = row.querySelector('.price-rank').textContent;
         const fit = row.querySelector('.guest-fit .fit-state');
         card.querySelector('.entry-fit').replaceChildren(fit.cloneNode(true));

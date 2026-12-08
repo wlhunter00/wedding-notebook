@@ -57,9 +57,9 @@ for table in source.select('table'):
         errors.append(f'Original table changed: {original[:2]}')
     original_count+=1
 
-if 'Hudson Valley' in docs['/compare/'].select_one('#comparison').get_text(): errors.append('Excluded destination in comparison')
-if 'Hudson' in docs['/budget-chart/'].select_one('#chart').get_text(): errors.append('Excluded destination in chart')
-if '/destinations/hudson/' in docs: errors.append('Excluded destination has active page')
+if 'Hudson Valley' in docs['/compare/'].select_one('#comparison').get_text(): errors.append('Unconfirmed broad Hudson region in comparison')
+if 'Hudson' in docs['/budget-chart/'].select_one('#chart').get_text(): errors.append('Unconfirmed broad Hudson region in chart')
+if '/destinations/hudson/' in docs: errors.append('Unconfirmed broad Hudson region has active page')
 for row in docs['/compare/'].select('tbody tr'):
     link=row.find('td').find('a')
     if not link or not link['href'].startswith('/destinations/'):
@@ -103,14 +103,20 @@ if not source_links.issubset(library_links): errors.append('Original source cita
 
 # Newly supplied venue research must retain every figure, table, and source.
 markdown=mistune.create_markdown(escape=False, plugins=['table','strikethrough','url'])
-for filename, path in [('foundry-research.md','/venues/the-foundry/'),('tavern-on-the-green.md','/venues/tavern-on-the-green/')]:
+for filename, path in [('foundry-research.md','/venues/the-foundry/'),('tavern-on-the-green.md','/venues/tavern-on-the-green/'),('gather-greene.md','/venues/gather-greene/')]:
     if not docs[path].select_one('.related a[href="/research/"]'):
         errors.append(f'Original venue related-navigation missing: {path}')
     raw=(ROOT/'content'/filename).read_text()
     raw=re.sub(r'^---\n.*?\n---\n','',raw,flags=re.S)
     raw=re.sub(r'^# .*\n','',raw,count=1)
     original=BeautifulSoup(markdown(raw), 'html.parser')
-    content=docs[path].select_one('.page-content')
+    if filename == 'gather-greene.md':
+        # This scope update is outside the preserved research text.
+        content_copy = BeautifulSoup(str(docs[path].select_one('.page-content')), 'html.parser')
+        content_copy.select_one('aside.notice').decompose()
+    else:
+        content_copy = docs[path].select_one('.page-content')
+    content=content_copy
     if re.sub(r'\s+',' ',original.get_text()).strip()!=re.sub(r'\s+',' ',content.get_text()).strip():
         errors.append(f'Venue research text or figures changed: {path}')
     if not {a['href'] for a in original.select('a[href]')}.issubset({a['href'] for a in content.select('a[href]')}):

@@ -45,7 +45,7 @@ def add(path, title, group, body, description=''):
 def section(id):
     return str(audit.find(id=id))
 
-# The excluded destination stays in the unmodified source, never in the live shortlist.
+# Broader Hudson Valley scope is unconfirmed; Catskills have their own active page.
 for row in audit.select('tr'):
     if row.select_one('a[href="#hudson"]') or (row.find('td') and re.search(r'Hudson Valley', row.find('td').get_text())):
         row.decompose()
@@ -107,6 +107,7 @@ venue_heading.insert_after(BeautifulSoup('<div class="area-links">'+area_cards+'
 
 markdown = mistune.create_markdown(escape=False, plugins=['table','strikethrough','url'])
 venue_research = [
+ ('gather-greene.md','/venues/gather-greene/','Gather Greene','Coxsackie / Catskills · Weekend-only costs, cabin liability, Pavilion fit and open-air rain limitations.'),
  ('villa-vienna.md','/venues/villa-vienna/','Villa Vienna','Pala / Temecula · Ally’s garden-estate find, conditional outdoor layouts and modeled costs.'),
  ('foundry-research.md','/venues/the-foundry/','The Foundry','Long Island City · Guest-count fit, seasonal limits, rentals, catering, and curfew.'),
  ('tavern-on-the-green.md','/venues/tavern-on-the-green/','Tavern on the Green','Central Park · Room capacities, packages, fees, budget scenarios, and tour questions.'),
@@ -124,14 +125,14 @@ for filename, path, title, group in research:
     source = re.sub(r'^---\n.*?\n---\n', '', source, flags=re.S)
     source = re.sub(r'^# .*\n', '', source, count=1)
     doc = BeautifulSoup(markdown(source.replace('\\$', '$')), 'html.parser')
-    # Historical research may mention the excluded choice; label that history, not a recommendation.
+    # Preserve historical wording without repeating an outdated geographic exclusion.
     if 'Hudson Valley' in doc.get_text():
-        notice = BeautifulSoup('<aside class="notice">Historical comparison: Hudson Valley is no longer on your list. References below are retained only to preserve the original research.</aside>', 'html.parser')
+        notice = BeautifulSoup('<aside class="notice">Scope update: Catskills are back in scope; Tarrytown is out. Broader Hudson Valley scope has not been reconfirmed. Older regional exclusions below describe the original research brief, not a current Catskills exclusion. <a href="/shortlist/destinations/catskills/">See Gather Greene and the Catskills notes →</a></aside>', 'html.parser')
         doc.insert(0, notice)
     for table in doc.select('table'):
         wrapper = doc.new_tag('div', attrs={'class':'scroll'})
         table.wrap(wrapper)
-    add(path, title, group, doc, 'Source-linked research · December 6, 2026')
+    add(path, title, group, doc, 'Source-linked research · ' + ('December 7, 2026' if filename == 'gather-greene.md' else 'December 6, 2026'))
     file_links[filename] = path
 
 # Link venue names to source-backed URLs, never guessed addresses.
@@ -199,7 +200,7 @@ for region in ['California','New York','Europe','Japan']:
         desc = {'socal':'Downtown LA, Malibu, Temecula, and coastal or inland Orange County.', 'long-island':'Bundled halls and North Fork vineyards are different budgets.', 'como':'Separate city and lake budgets, with a Milan venue shortlist.', 'hamptons':'South Fork budgets, venue fit, seasonality, and source notes.'}.get(id, 'Budgets, guest counts, venue fit, and planning notes.')
         location_body += card(f'/destinations/{id}/', title, desc)
     location_body += '</div></section>'
-location_body += '<aside class="quiet-note">Hudson Valley is off the list because a close friend is marrying there. New York suburbs, Long Island, and New Jersey remain open; there is no separate New Jersey estimate in this research yet.</aside>'
+location_body += '<aside class="quiet-note">Catskills are back in scope, including <a href="/shortlist/venues/gather-greene/">Gather Greene</a>; Tarrytown is out. Broader Hudson Valley scope has not been reconfirmed. New York suburbs, Long Island, and New Jersey remain open.</aside>'
 add('/destinations/', 'Explore destinations', 'Destinations', location_body)
 
 add('/research/cost-scope/','Common-scope cost allowances','Research', markdown((ROOT/'content/cost-scope-adjustments.md').read_text()),'Original costs, sourced top-ups and explicit gaps.')
@@ -215,6 +216,7 @@ add('/research/','Research & sources','Research',research_body+'</div>')
 
 plan = '''<p class="lead">A clear record of what is open, what matters, and what comes next.</p><section><h2>Still open</h2><p>No location, date, season, budget, or guest count has been decided. The current exploration is roughly 100 to 250 attending guests.</p></section><section><h2>What matters so far</h2><ul><li>Family is in Ridgefield, Connecticut, so East Coast access matters.</li><li>In the LA area, start with the water or wine country: Malibu, Temecula, and the Orange County coast.</li><li>Hudson Valley is off the list because a close friend is marrying there. New York suburbs, Long Island, and New Jersey remain open.</li></ul></section><section><h2>Make the next comparison useful</h2><ol><li>Pick a guest-count scenario in <a href="/compare/">Compare budgets</a>.</li><li>Open a few <a href="/destinations/">destination pages</a> and compare guest travel, not just the wedding-day total.</li><li>For venues, confirm seated dinner <em>with dancing</em> and the same-sized rain backup.</li><li>Before requesting a quote, choose the same scope: date options, headcount, minimums, room fees, food and bar, rentals, tax, administration, and gratuity.</li></ol><p>No vendor will be contacted without an approved draft.</p></section><aside class="quiet-note">This notebook organizes the research. To add a decision or update a page, <a href="https://app.devin.ai/sessions/88ae85f283364c2183a7dd95b9522d80">request a change</a>.</aside>'''
 plan = '<aside class="notice front-runner-notice"><p class="eyebrow">Current front-runners</p><ul>' + ''.join(f'<li><strong><a href="{escape(item["url"])}">{escape(item["name"])}</a></strong> — {escape(item["note"])} <a href="{escape(item["destination"])}">{escape(item["area"])} notes →</a></li>' for item in front_runners) + '</ul></aside>' + plan
+plan = plan.replace('Hudson Valley is off the list because a close friend is marrying there.', 'Catskills are back in scope, including <a href="/shortlist/venues/gather-greene/">Gather Greene</a>. Tarrytown is out; broader Hudson Valley scope has not been reconfirmed.')
 add('/plan/','Planning notes','Planning',plan)
 add('/search/','Search the notebook','Search','<p class="lead">Find a place, a venue, or a detail in the research.</p><form class="search-form" action="/search/"><label for="query">Search all pages</label><div><input id="query" name="q" type="search" placeholder="Try Malibu, 200 guests, or rain backup" autocomplete="off"><button class="primary">Search</button></div></form><p id="search-status" role="status"></p><div id="search-results" class="search-results"></div>')
 
@@ -242,6 +244,7 @@ for venue in shortlist['venues']:
 venue_pages = {f'/shortlist/venues/{venue["id"]}/': venue for venue in shortlist['venues']}
 venues_by_id = {venue['id']: venue for venue in shortlist['venues']}
 for path, venue_id in {
+    '/venues/gather-greene/': 'gather-greene',
     '/venues/villa-vienna/': 'villa-vienna',
     '/venues/the-foundry/': 'the-foundry',
     '/venues/tavern-on-the-green/': 'tavern-on-the-green',

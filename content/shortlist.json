@@ -2,13 +2,22 @@
   "schema_version": 1,
   "reviewed_on": "2026-12-06",
   "excluded_destinations": [
-    "hudson",
     "portugal",
     "san-sebastian",
     "tokyo",
     "kyoto"
   ],
+  "pending_destinations": ["hudson"],
+  "excluded_places": ["Tarrytown"],
   "destinations": {
+    "catskills": {
+      "title": "Catskills / Greene County",
+      "region": "United States · New York",
+      "legacy_url": "/venues/gather-greene/",
+      "report_url": "/venues/gather-greene/",
+      "summary": "Catskills are back in scope; Tarrytown is out. Gather Greene is Ally’s landscape-and-modern-architecture find in Coxsackie, Greene County. Its weekend-only budget is separate from one-day venue comparisons.",
+      "status": "Gather Greene researched · wider Hudson Valley not reconfirmed"
+    },
     "napa": {
       "title": "Napa & Sonoma",
       "region": "United States · California"
@@ -53,6 +62,53 @@
     }
   },
   "venues": [
+    {
+      "id": "gather-greene",
+      "name": "Gather Greene",
+      "destination": "catskills",
+      "selection": "research-lead",
+      "preference": "Ally’s Catskills find: about $128k at 150 guests ($89k–$178k), wedding-weekend scope, not a one-day comparison. Strong landscape and modern architecture; open-air Pavilion, not a scenic enclosed rain backup.",
+      "design": {
+        "status": "conditional",
+        "text": "Supplied report gives a rough ~5/6 DNA match: mountain landscape, modern concrete-and-glass architecture, daylight and no ballroom feel. Rain protection is the weak point: the Pavilion is open-air with drop-down translucent shades, not a fully enclosed room. The approximate total is not six individually scored traits.",
+        "sources": ["/venues/gather-greene/", "https://www.gathergreene.com/weddings"]
+      },
+      "official_url": "https://www.gathergreene.com/weddings",
+      "research_url": "/venues/gather-greene/",
+      "cost_scope": "wedding-weekend",
+      "fit": {
+        "default": {
+          "status": "conditional",
+          "text": "Receptions advertised up to 250; Pavilion reportedly seats 250. A headcount-specific dinner-and-dancing layout and a same-sized wet-weather plan are not verified. Open-air does not mean fully enclosed.",
+          "sources": ["https://www.gathergreene.com/weddings", "https://theorchidlist.com/wedding-vendors/gather-greene", "/venues/gather-greene/"]
+        },
+        "250": {
+          "status": "unknown",
+          "text": "250 is the advertised reception/Pavilion ceiling, not verified seated dinner plus a dance floor. No equivalent enclosed rain backup is documented. Do not treat the modeled 250-person budget as capacity approval.",
+          "sources": ["https://www.gathergreene.com/weddings", "https://theorchidlist.com/wedding-vendors/gather-greene"]
+        }
+      },
+      "costs": {
+        "100": {"low": 78000, "middle": 111000, "high": 155000, "currency": "USD", "scope": "wedding-weekend", "comparable": false, "note": "Supplied wedding-weekend model: $78k low / $111k middle / $155k high. Not a quote or a one-day comparison; cabin tax, exact fees and weather production remain unresolved.", "sources": ["/venues/gather-greene/"]},
+        "150": {"low": 89000, "middle": 128000, "high": 178000, "currency": "USD", "scope": "wedding-weekend", "comparable": false, "note": "Supplied wedding-weekend model: $89k low / $128k middle / $178k high. Venue + food alone about $55k–$72k at 140; one reported August 2025 Saturday quote was $61.4k. These are different scopes, not competing all-in prices.", "sources": ["/venues/gather-greene/"]},
+        "200": {"low": 100000, "middle": 144000, "high": 200000, "currency": "USD", "scope": "wedding-weekend", "comparable": false, "note": "Supplied wedding-weekend model: $100k low / $144k middle / $200k high. Not a quote or layout approval; exact fees and weather production remain unresolved.", "sources": ["/venues/gather-greene/"]},
+        "250": {"low": 111000, "middle": 161000, "high": 223000, "currency": "USD", "scope": "wedding-weekend", "comparable": false, "note": "Supplied wedding-weekend model: $111k low / $161k middle / $223k high. Budget scenario only: dinner with dancing at 250 is unverified, and no enclosed rain backup is documented.", "sources": ["/venues/gather-greene/"]}
+      },
+      "cost_notes": {
+        "text": "Planning estimates, not quotes; venue not contacted. Full-weekend site $28.5k/$32.9k/$32.9k + guests × (food/bar/staff $150/$225/$300 × 1.25 modeled tax/service/tips + rentals $30/$50/$75) + other vendors $25k/$40k/$60k + shuttles $3k/$5k/$8k + host-paid cabins $0/$0/~$9.4k. Middle = $77.9k + about $331/guest. The required two-night, 17-cabin commitment is not free: low/middle assume guests pay; hosts bear unfilled cabins, about $9,350 before tax. 2027 site rate, actual tax/service bases, cabin tax and weather production remain unconfirmed. Extra hosted meals are not itemized: wedding-weekend access is not an all-inclusive weekend entertainment package. No numerical one-day estimate is invented or ranked against one-day models.",
+        "sources": ["/venues/gather-greene/", "https://tulletogether.com/2026/02/11/hudson-valley-wedding-venues-with-onsite-accommodations-and-how-much-they-cost/", "https://vowcost.com/venue/gather-greene", "https://ericacamilleproductions.com/best-catskills-wedding-venues/"]
+      },
+      "facts": {
+        "outdoor": {"text": "100 acres, mountain views, 1,800 sq ft sunset deck, quarry pond and multiple ceremony sites. Coxsackie, Greene County, in the Catskills; not Tarrytown.", "sources": ["/venues/gather-greene/", "https://www.gathergreene.com/weddings"]},
+        "backup": {"text": "Open-air Pavilion with drop-down translucent shades, not fully enclosed. No scenic enclosed indoor backup documented. A September 2024 couple rented rain tents; that does not establish an approved same-capacity hard-weather plan.", "sources": ["/venues/gather-greene/", "https://www.caitlinn.com/blog/gather-greene-wedding"]},
+        "architecture": {"text": "Modern 4,000 sq ft concrete-and-glass Pavilion with a rigging grid for installations; no generic ballroom feel.", "sources": ["/venues/gather-greene/"]},
+        "light": {"text": "Abundant daylight and mountain views through the open-air Pavilion; daylight does not make it an enclosed weather backup.", "sources": ["/venues/gather-greene/"]},
+        "season": {"text": "Cold-month comfort unverified. Rain-tent precedent and a Nor’easter review are not proof of equivalent weather protection. Curfew/music end time not found.", "sources": ["/venues/gather-greene/", "https://www.weddingwire.com/biz/gather-greene-coxsackie/d77ee27915b633ed.html"]},
+        "travel": {"text": "Coxsackie, Greene County, New York. Only 34 guests sleep on site, so the report allows $3k/$5k/$8k for shuttles. No specific travel time or hotel block was verified.", "sources": ["/venues/gather-greene/"]},
+        "lodging": {"text": "17 cabins sleep 34. Required two-night buyout of all cabins at about $275/night/cabin: about $9,350 before tax. Usually guests book/pay; hosts carry unfilled cabins. High model includes about $9.4k, low/middle assume guest payment.", "sources": ["/venues/gather-greene/", "https://ericacamilleproductions.com/best-catskills-wedding-venues/"]},
+        "dealbreakers": {"text": "Weekend only; no one-day rentals. Thursday/Monday extension has no extra site fee if cabins are booked. Confirm 250 with dancing, wet-weather layout, cold-month comfort, music cutoff, current site/fee terms and cabin liability. Outside preferred-list catering plus Topnotch bar; at least weekend-coordination planning is required per Verve.", "sources": ["https://www.gathergreene.com/weddings", "https://verveeventco.com/gather-greene/", "/venues/gather-greene/"]}
+      }
+    },
     {
       "id": "ponte",
       "name": "Ponte Winery & Vineyard Inn",
@@ -657,6 +713,7 @@
     }
   ],
   "active_destinations": [
+    "catskills",
     "napa",
     "long-island",
     "santa-barbara",
