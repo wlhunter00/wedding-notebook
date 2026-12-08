@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { keys, presets, score, rank, suggestWeights } = require("./score");
+const { keys, presets, score, rank, suggestWeights, restoreExcludedRegions } = require("./score");
 
 const one = (key, value = 10) => Object.fromEntries(keys.map(k => [k, k === key ? value : 0]));
 const settings = { guests: 150, budget: 100000, hardFilter: true, weights: presets.Balanced };
@@ -35,6 +35,19 @@ test("capacity and region filters act before ranking", () => {
   assert.deepEqual(ids(rank([distant, local], settings)), ["local", "distant"]);
   assert.deepEqual(ids(rank([distant, local], { ...settings, guests: 250 })), ["distant"]);
   assert.deepEqual(ids(rank([distant, local], { ...settings, guests: 250, hardFilter: false, excludedRegions: ["Italy"] })), ["local"]);
+});
+
+test("saved Catskills exclusions survive the region rename without restoring removed regions", () => {
+  const regions = ["Catskills", "Italy", "Northeast"];
+  for (const saved of [["Catskills / Greene County", "Italy", "Removed"], ["Catskills", "Italy"]]) {
+    const excludedRegions = restoreExcludedRegions(saved, regions);
+    assert.deepEqual(excludedRegions, ["Catskills", "Italy"]);
+    const catskills = { ...local, id: "gather-greene", region: "Catskills" };
+    assert.deepEqual(rank([catskills, local, distant], { ...settings, excludedRegions }).map(({venue}) => venue.id), ["local"]);
+  }
+  assert.deepEqual(restoreExcludedRegions(null, regions), []);
+  assert.deepEqual(restoreExcludedRegions("Catskills", regions), []);
+  assert.deepEqual(restoreExcludedRegions(["Italy"], regions), ["Italy"]);
 });
 
 test("breakdown adds to the normalized score and all-zero weights produce zero", () => {

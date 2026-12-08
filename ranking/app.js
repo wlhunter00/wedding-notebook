@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const { criteria, keys, guests, presets, rank, suggestWeights } = globalThis.VenueRanking;
+  const { criteria, keys, guests, presets, rank, suggestWeights, restoreExcludedRegions } = globalThis.VenueRanking;
   const get = name => document.getElementById("ranking-" + name);
   const venues = JSON.parse(get("data").textContent);
   const regions = [...new Set(venues.map(venue => venue.region))].sort();
@@ -40,7 +40,7 @@
         return [key, Number.isInteger(value) && value >= 0 && value <= 10 ? value : presets.Balanced[key]];
       })),
       hardFilter: data.hardFilter !== false,
-      excludedRegions: Array.isArray(data.excludedRegions) ? regions.filter(region => data.excludedRegions.includes(region)) : [],
+      excludedRegions: restoreExcludedRegions(data.excludedRegions, regions),
     };
   }
 
