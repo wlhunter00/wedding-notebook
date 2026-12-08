@@ -30,6 +30,13 @@
   const fitScores = { fits: 1, conditional: 0.55, "no-fit": 0 };
   const travelScores = { drive: 1, "domestic flight": 0.5, international: 0.2 };
 
+  function restoreExcludedRegions(value, regions) {
+    if (!Array.isArray(value)) return [];
+    // Ranking v1 saves display names in both local storage and shared hashes.
+    const excluded = value.map(region => region === "Catskills / Greene County" ? "Catskills" : region);
+    return regions.filter(region => excluded.includes(region));
+  }
+
   function costEstimate(cost) {
     if (!cost || cost.comparable === false) return null;
     if (Number.isFinite(cost.middle)) return cost.middle;
@@ -86,7 +93,7 @@
     return { weights: Object.fromEntries(shifts.map(({key, after}) => [key, after])), shifts };
   }
 
-  const api = { criteria, keys, guests, presets, score, rank, suggestWeights };
+  const api = { criteria, keys, guests, presets, score, rank, suggestWeights, restoreExcludedRegions };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.VenueRanking = api;
 })(globalThis);

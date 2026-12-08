@@ -2,6 +2,7 @@
 from html import escape
 import json
 from report_catalog import load_reports
+from catskills import install as install_catskills
 from cost_models import normalize, money
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -55,6 +56,15 @@ def fit_html(venue, guests):
 
 
 def cost_html(venue, guests):
+    if venue.get('cost_scope') == 'peak-saturday':
+        raw = venue['costs'].get(str(guests))
+        if not raw:
+            return '<strong class="cost-unavailable">—</strong><p>Beyond supported planning capacity, not free or a missing price.</p>'
+        return ('<strong class="cost-reported">' + money(raw['low'], raw['high']) + '</strong>'
+                + '<small>USD · peak-Saturday model · separate access/lodging terms</small>'
+                + '<p>Middle: ' + money(raw['middle'], raw['middle']) + ' · planning estimate, not a quote.</p>'
+                + fact({'text': raw['note'], 'sources': raw['sources']})
+                + f'<a href="/shortlist/venues/{venue["id"]}/#cost-notes">Peak-Saturday inputs & lodging liabilities →</a>')
     if venue.get('cost_scope') == 'wedding-weekend':
         raw = venue['costs'].get(str(guests))
         if raw:
@@ -75,6 +85,7 @@ def cost_html(venue, guests):
 
 def load(root):
     data = load_reports(root, json.loads((Path(root) / 'content/shortlist.json').read_text()))
+    install_catskills(Path(root), data)
     data['cost_inputs'] = json.loads((Path(root)/'content/cost-inputs.json').read_text())['venues']
     for venue in data['venues']:
         for key, value in data.get('venue_overrides', {}).get(venue['id'], {}).items():
@@ -123,14 +134,21 @@ def table(venues, destinations, selected=''):
     html = '<section class="venue-comparison" aria-label="Curated venue comparison"><form class="shortlist-controls"><label>Attending guests<select name="guests">' + ''.join(f'<option value="{g}"' + (' selected' if g == 150 else '') + f'>{g} guests</option>' for g in GUESTS) + '</select></label>'
     html += '<label>Location<select name="destination">' + options + '</select></label><label>Find a venue<input name="query" type="search" placeholder="Name, setting, or place"></label><label>Order by<select name="order"><option value="price">Lowest modeled middle</option><option value="references">Front-runners first</option><option value="name">Venue name</option></select></label><label class="check-control"><input type="checkbox" name="fitOnly">Hide known non-fits</label><label class="check-control"><input type="checkbox" name="pricedOnly">Only models with no scope gaps</label><button type="reset" class="reset-shortlist">Reset</button></form><p class="shortlist-status" role="status"></p><p class="caption">Prices sort by modeled middle, or range midpoint when no middle is supplied—not by a low starting fee. Gaps stay visible and provisionally ranked. Unpriced entries follow numerical estimates. Click headers to sort; drag column edges to resize.</p><div class="scroll shortlist-scroll" tabindex="0" aria-label="Venue comparison, scroll horizontally"><table class="shortlist-table"><thead><tr>'
     html = html.replace('<label>Location', '<label>Style match<select name="style"><option value="target">Your references + matches</option><option value="all">All researched leads</option><option value="references">Your references only</option></select></label><label>Location', 1)
-    for label in ['Venue / location', 'Guest-count fit', 'Wedding-day cost', 'Outdoor setting', 'Scenic indoor backup', 'Season / weather', 'Travel / lodging', 'Dealbreakers']:
-        html += f'<th' + (' class="num"' if label == 'Wedding-day cost' else '') + f'>{label}</th>'
+    if selected == 'catskills':
+        regional_note = '<p class="caption">Catskills price sorting uses the supplied peak-Saturday middles, including the Gather Greene benchmark, without changing their access/lodging terms. These models are not included in cross-region day-price sorting. The sourced grid above keeps research order and conditional-capacity marks.</p>'
+        html = html.replace('<div class="scroll shortlist-scroll"', regional_note + '<div class="scroll shortlist-scroll"', 1)
+    cost_heading = 'Peak-Saturday estimate' if selected == 'catskills' else 'Wedding-day cost / separate-scope estimates'
+    for label in ['Venue / location', 'Guest-count fit', cost_heading, 'Outdoor setting', 'Scenic indoor backup', 'Season / weather', 'Travel / lodging', 'Dealbreakers']:
+        html += f'<th' + (' class="num"' if label == cost_heading else '') + f'>{label}</th>'
     html += '</tr></thead><tbody>'
     scenarios = {}
     for venue in venues:
         location = destinations[venue['destination']]
         scenario = {str(g): {'fit': fit_html(venue, g), 'cost': cost_html(venue, g), 'fitStatus': capacity(venue, g)['status'], 'priced': venue.get('comparison_costs',{}).get(str(g),{}).get('complete',False), 'costSort':venue.get('comparison_costs',{}).get(str(g),{}).get('middle'), 'fitSort':FIT[capacity(venue,g)['status']]} for g in GUESTS}
         scenarios[venue['id']] = scenario
+        if selected == 'catskills':
+            for g in GUESTS:
+                scenario[str(g)]['costSort'] = venue['costs'].get(str(g), {}).get('middle')
         search = ' '.join([venue['name'], location['title'], location['region']] + venue.get('aliases', []) + [value['text'] for value in venue['facts'].values()]).lower()
         hidden = ' hidden' if venue['design']['status'] in ['unreviewed', 'not-aligned','on-hold'] else ''
         html += f'<tr data-venue="{venue["id"]}" data-name="{escape(venue["name"],quote=True)}" data-favorite="{str(venue["selection"]=="front-runner").lower()}" data-design="{venue["design"]["status"]}" data-destination="{escape(venue["destination"])}" data-search="{escape(search, quote=True)}"{hidden}><td><small class="price-rank"></small><strong>{venue_name(venue)}</strong><span class="selection-label">{SELECTION[venue["selection"]]}</span><span class="design-label">{DESIGN[venue["design"]["status"]]}</span><a class="venue-location" href="/shortlist/destinations/{venue["destination"]}/">{escape(location["title"])}</a><a class="venue-details" href="/shortlist/venues/{venue["id"]}/">Full comparison & sources →</a></td>'
@@ -152,7 +170,7 @@ def details(venue, destinations):
     for g in GUESTS:
         value = venue['costs'].get(str(g))
         if value and not comparable(value):
-            scope = 'wedding-weekend model' if value.get('scope') == 'wedding-weekend' else 'incomplete comparison scope'
+            scope = {'wedding-weekend': 'wedding-weekend model', 'peak-saturday': 'peak-Saturday model'}.get(value.get('scope'), 'incomplete comparison scope')
             html += f'<h3>{g} guests · {scope}</h3><p>${value["low"]:,}–${value["high"]:,} USD · partial / conditional planning figure, not a comparable full-day price.</p>' + fact({'text': value['note'], 'sources': value['sources']})
     html += '</section><div class="venue-fact-grid">'
     for key, title in FIELDS.items():
@@ -203,7 +221,7 @@ def install(add, pages, root, legacy_locations):
         if venue['selection'] == 'front-runner':
             references += f'<article><small>Your core reference</small><h2>{venue_name(venue)}</h2><p>{escape(venue["preference"])}</p><a href="/shortlist/venues/{venue["id"]}/">Fit, cost gaps & weather backup →</a></article>'
     references += '</div>'
-    note = '<aside class="quiet-note"><strong>13 regional reports, one venue-first notebook.</strong> Compare the actual venues at your guest count. Original costs, explicit adjustments, remaining gaps and wet-weather limits stay together. <a href="/research/">The earlier research is still here →</a></aside>'
+    note = '<aside class="quiet-note"><strong>Regional research, one venue-first notebook.</strong> Compare the actual venues at your guest count. Original costs, explicit adjustments, remaining gaps and wet-weather limits stay together. Catskills peak-Saturday models retain separate access/lodging terms; use their regional grid, not the cross-region day-price ranking. <a href="/research/">The earlier research is still here →</a></aside>'
     add('/', 'Your venue shortlist', 'Curated shortlist', intro + references + note + '<h2>Compare the actual venues</h2>' + table(data['venues'], destinations), 'A venue-first wedding notebook built around your style and real constraints.')
     add('/shortlist/', 'Compare shortlisted venues', 'Curated shortlist', '<p class="lead">The same guest count, the same wedding-day scope, and the compromises beside the view.</p><p><a href="/shortlist/method/">Comparison scope & evidence rules →</a></p>' + note + table(data['venues'], destinations), 'No generic market averages. No missing costs disguised as bargains.')
 
@@ -217,13 +235,14 @@ def install(add, pages, root, legacy_locations):
         body = '<p class="lead">' + escape(location.get('summary', 'A venue-level comparison for your style brief. No regional average is being used as a venue price.')) + '</p><p class="eyebrow">' + escape(state) + '</p>'
         if research_order:
             by_id = {v['id']: v for v in venues}
-            order = '<section class="regional-research-order"><h2>Temecula research order</h2><ol>'
+            order = '<section class="regional-research-order"><h2>' + escape(location.get('research_order_label', 'Temecula')) + ' research order</h2><ol>'
             for venue_id in research_order:
                 venue = by_id[venue_id]
                 conditional = ' — conditional, outdoor-only; no documented scenic indoor backup' if venue_id == 'villa-vienna' else ''
                 order += f'<li><a href="/shortlist/venues/{venue_id}/">{escape(venue["name"])}</a>{conditional}</li>'
             order += '</ol><p>Research preference, not price order or a booking. The comparison below can still be sorted by cost, and your interactive ranking changes with your weights. <a href="' + href(location['research_order_source']) + '">Sourced head-to-head reasoning →</a></p></section>'
             body += order
+        body += location.get('comparison_html', '')
         body += table(venues, destinations, key)
         report_url = location.get('report_url')
         if report_url:

@@ -26,7 +26,12 @@
         if (allowed) matches.push(row);
       }
       const ranks = new Map([...matches].sort(priceOrder).filter(r => price(r) != null).map((r,i) => [r,i+1]));
-      for (const row of rows) row.querySelector('.price-rank').textContent = ranks.has(row) ? 'Price rank '+ranks.get(row) : 'Price not yet quantified';
+      for (const row of rows) {
+        row.querySelector('.price-rank').textContent = ranks.has(row) ? 'Price rank '+ranks.get(row)
+          : row.querySelector('.cost-unavailable') ? 'Beyond supported capacity'
+          : row.querySelector('.cost-reported, .cost-weekend') ? 'Separate-scope estimate'
+          : 'Price not yet quantified';
+      }
       matches.sort((a,b) => {
         if (column === 2) {
           if (price(a) == null) return price(b) == null ? 0 : 1;

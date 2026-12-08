@@ -85,7 +85,7 @@ class GatherGreeneTests(unittest.TestCase):
         for venue in self.data['venues']:
             destinations.setdefault(venue['destination'], {'title': venue['destination'], 'region': 'United States'})
         row = next(v for v in extract(self.data, destinations, ROOT) if v['id'] == 'gather-greene')
-        self.assertEqual(row['region'], 'Catskills / Greene County')
+        self.assertEqual(row['region'], 'Catskills')
         self.assertTrue(all(cost is None for cost in row['costs'].values()))
         self.assertTrue(all(score is None for score in row['dna'].values()))
         self.assertIn('Weekend-only budget · not day-comparable', row['flags'])

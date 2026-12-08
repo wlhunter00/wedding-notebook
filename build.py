@@ -119,6 +119,7 @@ research = [
  ('audit-validation.md','/research/validation/','What the audit verifies','Research')]
 research += [(filename, url, title, 'Venue research' if filename in ('brindare-estate-update.md', 'villa-vienna.md') else 'New York venues') for filename, url, title, _ in venue_research]
 research += [(item['filename'], item['url'], item['title'], 'Curated research') for item in json.loads((ROOT/'content/curated-reports.json').read_text())]
+research += [('catskills-venues.md', '/research/curated/catskills/', 'Catskills: peak-Saturday alternatives to Gather Greene', 'Curated research')]
 file_links = {'wedding-cost-audit.html':'/compare/'}
 for filename, path, title, group in research:
     source = (ROOT / 'content' / filename).read_text()
@@ -132,7 +133,8 @@ for filename, path, title, group in research:
     for table in doc.select('table'):
         wrapper = doc.new_tag('div', attrs={'class':'scroll'})
         table.wrap(wrapper)
-    add(path, title, group, doc, 'Source-linked research · ' + ('December 7, 2026' if filename == 'gather-greene.md' else 'December 6, 2026'))
+    research_date = {'gather-greene.md': 'December 7, 2026', 'catskills-venues.md': 'December 8, 2026'}.get(filename, 'December 6, 2026')
+    add(path, title, group, doc, 'Source-linked research · ' + research_date)
     file_links[filename] = path
 
 # Link venue names to source-backed URLs, never guessed addresses.
@@ -212,6 +214,7 @@ for _, url, title, description in venue_research:
     research_body += card(url,title,description)
 for report in json.loads((ROOT/'content/curated-reports.json').read_text()):
     research_body += card(report['url'],report['title'],'Complete supplied report, original tables, price inputs, source links and search methodology.')
+research_body += card('/research/curated/catskills/', 'Catskills: alternatives to Gather Greene', 'Seven peak-Saturday picks, Full Moon first; 100–250 guests, weather verdicts, capacity footnotes and source links.')
 add('/research/','Research & sources','Research',research_body+'</div>')
 
 plan = '''<p class="lead">A clear record of what is open, what matters, and what comes next.</p><section><h2>Still open</h2><p>No location, date, season, budget, or guest count has been decided. The current exploration is roughly 100 to 250 attending guests.</p></section><section><h2>What matters so far</h2><ul><li>Family is in Ridgefield, Connecticut, so East Coast access matters.</li><li>In the LA area, start with the water or wine country: Malibu, Temecula, and the Orange County coast.</li><li>Hudson Valley is off the list because a close friend is marrying there. New York suburbs, Long Island, and New Jersey remain open.</li></ul></section><section><h2>Make the next comparison useful</h2><ol><li>Pick a guest-count scenario in <a href="/compare/">Compare budgets</a>.</li><li>Open a few <a href="/destinations/">destination pages</a> and compare guest travel, not just the wedding-day total.</li><li>For venues, confirm seated dinner <em>with dancing</em> and the same-sized rain backup.</li><li>Before requesting a quote, choose the same scope: date options, headcount, minimums, room fees, food and bar, rentals, tax, administration, and gratuity.</li></ol><p>No vendor will be contacted without an approved draft.</p></section><aside class="quiet-note">This notebook organizes the research. To add a decision or update a page, <a href="https://app.devin.ai/sessions/88ae85f283364c2183a7dd95b9522d80">request a change</a>.</aside>'''
@@ -388,6 +391,8 @@ for path, page in pages.items():
         related += '</aside>'
     elif page['group'] == 'New York venues':
         related = '<aside class="related"><a href="/venues/">← Venue shortlists</a><a href="/destinations/#new-york">New York destinations →</a><a href="/research/">All research →</a></aside>'
+    elif path == '/research/curated/catskills/':
+        related = '<aside class="related"><a href="/shortlist/destinations/catskills/">← Catskills venue comparison</a><a href="/venues/gather-greene/">Gather Greene benchmark →</a><a href="/research/">All research →</a></aside>'
     extra = '<link rel="stylesheet" href="/assets/shortlist.css"><link rel="stylesheet" href="/assets/notebook.css"><script defer src="/assets/shortlist.js"></script><script defer src="/assets/notebook.js"></script>'
     if path == ranking.PATH:
         extra += '<style>' + (ROOT / 'ranking/ranking.css').read_text() + '</style>'
