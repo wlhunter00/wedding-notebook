@@ -22,7 +22,7 @@ def read_page(path):
 docs={('/'+str(p.parent.relative_to(OUT)).strip('.')+'/').replace('//','/'):read_page(p) for p in OUT.rglob('index.html')}
 errors=[]
 links=0
-guest_list.validate_public_config(json.loads((OUT / 'assets/guest-config.json').read_text()))
+guest_list.parse_public_config((OUT / 'assets/guest-config.json').read_text())
 guest_doc = docs.get(guest_list.PATH)
 if not guest_doc:
     errors.append('Missing private guest-list shell')

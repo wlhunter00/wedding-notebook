@@ -14,6 +14,14 @@ ROOT = Path(__file__).parent
 
 
 class GuestListTest(unittest.TestCase):
+    def test_duplicate_config_keys_cannot_hide_a_credential_in_the_raw_file(self):
+        # The old last-key-wins parser accepted this and copied every raw byte.
+        raw = '{"url":"","key":"sb_secret_example","key":"","login":""}'
+        guest_list.validate_public_config(json.loads(raw))
+        with self.assertRaisesRegex(ValueError, 'Repeated guest configuration keys'):
+            guest_list.parse_public_config(raw)
+        self.assertEqual(guest_list.parse_public_config('{"url":"","key":"","login":""}'), dict(url='', key='', login=''))
+
     def test_public_configuration_rejects_privileged_keys_and_extra_fields(self):
         guest_list.validate_public_config(dict(url='', key='', login=''))
         config = dict(url='https://example-project.supabase.co', key='sb_publishable_example', login='planner@example.test')

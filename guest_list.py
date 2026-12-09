@@ -4,6 +4,20 @@ import json
 import re
 
 
+def parse_public_config(raw):
+    def unique_keys(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError('Repeated guest configuration keys are not allowed.')
+            result[key] = value
+        return result
+
+    config = json.loads(raw, object_pairs_hook=unique_keys)
+    validate_public_config(config)
+    return config
+
+
 def validate_public_config(config):
     """Fail before publishing if an operator supplies a privileged key or data."""
     if set(config) != {'url', 'key', 'login'} or not all(isinstance(value, str) for value in config.values()):

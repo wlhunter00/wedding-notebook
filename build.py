@@ -15,7 +15,7 @@ import guest_list
 
 ROOT = Path(__file__).parent
 OUT = ROOT / 'dist'
-guest_list.validate_public_config(json.loads((ROOT / 'static/guest-config.json').read_text()))
+guest_list.parse_public_config((ROOT / 'static/guest-config.json').read_text())
 OUT.mkdir(exist_ok=True)
 shutil.copytree(ROOT / 'static', OUT / 'assets', dirs_exist_ok=True)
 audit = BeautifulSoup((ROOT / 'content/audit.html').read_text(), 'html.parser')
