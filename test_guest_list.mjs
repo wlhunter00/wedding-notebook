@@ -1,0 +1,102 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { headcounts, filteredGuests, validateGuest } from './static/guest-model.mjs';
+import { GuestStore } from './static/guest-api.mjs';
+
+const config = { url: 'https://example-project.supabase.co', key: 'public-test-key', login: 'planner@example.test' };
+const guest = (values = {}) => ({ id: 'sample-id', version: 1, section: 'ally', name: 'Example Person', people: 1, tier: '', relationship: '', branch: '', notes: '', ...values });
+
+test('headcounts count people and plus-ones, preserve unassigned, and add the couple once', () => {
+  const rows = [guest({ tier: 'A', people: 2 }), guest({ tier: 'B' }), guest({ tier: 'C' }), guest({ people: 3 }), guest({ tier: 'A', archived: true, people: 10 })];
+  const result = headcounts(rows, 50, 2, 5);
+  assert.equal(result.names, 4);
+  assert.equal(result.total, 7);
+  assert.equal(result.counts[''].people, 3);
+  assert.deepEqual(result.scenarios.map(row => [row.invited, row.expected, row.remaining]), [[4, 3, 1], [5, 4, 0], [6, 4, -1], [9, 6, -4]]);
+  assert.equal(headcounts(rows, 100, 0, 5).scenarios[3].expected, 7);
+});
+
+test('filters do not merge duplicate first names or count archived entries', () => {
+  const rows = [guest({ id: 'first', name: 'Sample', branch: 'West', tier: 'A' }), guest({ id: 'second', name: 'Sample', branch: 'East' }), guest({ id: 'third', name: 'Sample', archived: true })];
+  assert.equal(filteredGuests(rows, {}).length, 2);
+  assert.deepEqual(filteredGuests(rows, { tier: 'unassigned' }).map(row => row.id), ['second']);
+  assert.deepEqual(filteredGuests(rows, { query: ' west ', section: 'ally', tier: 'A' }).map(row => row.id), ['first']);
+  assert.equal(filteredGuests(rows, { section: 'friends' }).length, 0);
+  assert.equal(rows.length, 3);
+});
+
+test('invalid or empty guest records cannot be saved', () => {
+  assert.equal(validateGuest(guest({ name: '  Example Person  ', people: '2' })).people, 2);
+  for (const values of [{ name: '' }, { people: 0 }, { people: 1.5 }, { people: 21 }, { tier: 'D' }, { section: 'unknown' }, { notes: 'x'.repeat(2001) }]) assert.throws(() => validateGuest(guest(values)));
+  assert.throws(() => headcounts([], 101));
+});
+
+test('unconfigured or non-HTTPS backends fail closed', () => {
+  assert.throws(() => new GuestStore({}));
+  assert.throws(() => new GuestStore({ ...config, url: 'http://example-project.supabase.co' }));
+});
+
+test('the default transport preserves the browser fetch receiver', async (t) => {
+  const request = t.mock.method(globalThis, 'fetch', function (url) {
+    assert.equal(this, globalThis, 'Browser fetch requires its global receiver');
+    return Promise.resolve(Response.json(url.includes('/token?')
+      ? { access_token: 'short-lived', refresh_token: 'refresh-test' } : []));
+  });
+  const store = new GuestStore(config);
+  await store.unlock('sample-password');
+  assert.deepEqual(await store.load(), []);
+  await store.lock();
+  assert.equal(request.mock.callCount(), 3);
+});
+
+test('the auth password is sent only to auth, never guest reads, and guest fetches are not cached', async () => {
+  const calls = [];
+  const store = new GuestStore(config, async (url, options) => {
+    calls.push({ url, options });
+    return Response.json(url.includes('/token?') ? { access_token: 'short-lived', refresh_token: 'refresh-test' } : []);
+  });
+  await assert.rejects(store.load(), /unlock/);
+  await store.unlock('sample-password');
+  await store.load();
+  assert.equal(calls[0].options.headers.Authorization, undefined);
+  assert.equal(JSON.parse(calls[0].options.body).password, 'sample-password');
+  assert.equal(calls[1].options.headers.Authorization, 'Bearer short-lived');
+  assert.equal(calls[1].options.body, undefined);
+  assert.equal(calls[1].options.cache, 'no-store');
+  assert.equal(calls[1].options.referrerPolicy, 'no-referrer');
+});
+
+test('stale row revisions never report a successful save', async () => {
+  let savedURL;
+  const store = new GuestStore(config, async (url) => { savedURL = url; return Response.json([]); });
+  store.session = { access_token: 'short-lived' };
+  await assert.rejects(store.save(guest({ version: 3 }), { tier: 'A' }), error => error.conflict === true);
+  assert.match(savedURL, /id=eq.sample-id&version=eq.3$/);
+});
+
+test('network failures and wrong passwords are explicit, not successful local-only saves', async () => {
+  const store = new GuestStore(config, async () => { throw new Error('offline'); });
+  store.session = { access_token: 'short-lived' };
+  await assert.rejects(store.save(guest(), { tier: 'A' }), /not been saved/);
+  const badLogin = new GuestStore(config, async () => Response.json({ error: 'invalid_grant' }, { status: 400 }));
+  await assert.rejects(badLogin.unlock('wrong'), /password didn't unlock/);
+  assert.equal(badLogin.session, null);
+});
+
+test('expired sessions refresh once; Lock clears this session before contacting the server', async () => {
+  const calls = [];
+  const store = new GuestStore(config, async (url, options) => {
+    calls.push({ url, options });
+    if (url.includes('/token?')) return Response.json({ access_token: 'renewed', refresh_token: 'next-refresh' });
+    if (options.headers.Authorization === 'Bearer expired') return Response.json({}, { status: 401 });
+    return Response.json([]);
+  });
+  store.session = { access_token: 'expired', refresh_token: 'old-refresh' };
+  await store.load();
+  assert.equal(calls.length, 3);
+  assert.equal(calls[2].options.headers.Authorization, 'Bearer renewed');
+  const locking = store.lock();
+  assert.equal(store.session, null);
+  await locking;
+  assert.match(calls.at(-1).url, /logout\?scope=local$/);
+});
