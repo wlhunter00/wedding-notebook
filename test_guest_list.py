@@ -33,6 +33,9 @@ class GuestListTest(unittest.TestCase):
         self.assertIsNotNone(doc.select_one('script[type="module"][src="/assets/guests.js"]'))
         self.assertEqual(doc.select_one('meta[name="robots"]')['content'], 'noindex,nofollow')
         self.assertIn('connect-src', doc.select_one('meta[http-equiv="Content-Security-Policy"]')['content'])
+        self.assertIn("form-action 'none'", doc.select_one('meta[http-equiv="Content-Security-Policy"]')['content'])
+        for form in doc.select('#guest-app form'):
+            self.assertEqual(form.get('method'), 'post')
         self.assertIsNotNone(doc.select_one('nav a[href="/guests/"][aria-current]'))
 
     def test_workbook_is_never_a_public_build_input(self):

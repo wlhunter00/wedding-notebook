@@ -32,7 +32,7 @@ BODY = '''
     <p class="eyebrow">Just for the two of you</p>
     <h2 id="guest-lock-title">Who's coming along?</h2>
     <p>A little space to build your guest list, choose priorities together, and see what fits.</p>
-    <form id="guest-unlock">
+    <form id="guest-unlock" method="post">
       <label for="guest-password">Your guest-list password</label>
       <input id="guest-password" name="password" type="password" autocomplete="current-password" required>
       <button class="primary" type="submit" id="guest-unlock-button">Open our guest list</button>
@@ -75,7 +75,7 @@ BODY = '''
   </div>
   <noscript><p>Please enable JavaScript to unlock and edit the private guest list.</p></noscript>
   <dialog id="guest-editor" aria-labelledby="guest-editor-title">
-    <form id="guest-edit-form">
+    <form id="guest-edit-form" method="post">
       <div class="guest-editor-heading"><h2 id="guest-editor-title">Add a guest</h2><button type="button" id="guest-close" aria-label="Close guest editor">×</button></div>
       <label>Name<input name="name" required maxlength="160" autocomplete="off"></label>
       <div class="guest-edit-pair"><label>List<select name="section"><option value="ally">Ally's family</option><option value="will">Will's family</option><option value="friends">Friends</option></select></label><label>People<input name="people" type="number" min="1" max="20" step="1" value="1" required></label></div>
