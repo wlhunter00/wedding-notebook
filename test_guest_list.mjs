@@ -36,6 +36,19 @@ test('unconfigured or non-HTTPS backends fail closed', () => {
   assert.throws(() => new GuestStore({ ...config, url: 'http://example-project.supabase.co' }));
 });
 
+test('the default transport preserves the browser fetch receiver', async (t) => {
+  const request = t.mock.method(globalThis, 'fetch', function (url) {
+    assert.equal(this, globalThis, 'Browser fetch requires its global receiver');
+    return Promise.resolve(Response.json(url.includes('/token?')
+      ? { access_token: 'short-lived', refresh_token: 'refresh-test' } : []));
+  });
+  const store = new GuestStore(config);
+  await store.unlock('sample-password');
+  assert.deepEqual(await store.load(), []);
+  await store.lock();
+  assert.equal(request.mock.callCount(), 3);
+});
+
 test('the auth password is sent only to auth, never guest reads, and guest fetches are not cached', async () => {
   const calls = [];
   const store = new GuestStore(config, async (url, options) => {

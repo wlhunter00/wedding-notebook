@@ -1,7 +1,7 @@
 // The publishable key identifies this backend; it grants no guest-data access.
 // Supabase Auth issues short-lived sessions; Postgres RLS authorizes every row.
 export class GuestStore {
-  constructor(config, request = fetch) {
+  constructor(config, request = globalThis.fetch.bind(globalThis)) {
     if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.url || "") || !config.key || !config.login) throw new Error("The private list is still being connected. Please try again shortly.");
     this.config = config;
     this.fetch = request;
