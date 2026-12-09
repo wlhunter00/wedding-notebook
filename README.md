@@ -14,7 +14,15 @@ python -m unittest -q test_notebook_ui.py
 python server.py --port 8080
 ```
 
-Build dependencies are Beautiful Soup and Mistune. The production server uses the Python standard library and serves only `dist/`. No third-party CDN, API keys, service worker, or client storage is required. The notebook is read-only. GitHub Pages is public and needs no sign-in; the Devin App has Devin’s access controls.
+Build dependencies are Beautiful Soup and Mistune. The production server uses the Python standard library and serves only `dist/`. No third-party CDN or service worker is required. The research notebook is read-only; the guest-list page uses a separate private backend. GitHub Pages is public and needs no sign-in; the Devin App has Devin’s access controls.
+
+## Private guest list
+
+`/guests/` is a public shell inside the existing notebook, not a public list of names. `guest_list.py` and `static/guests.*` provide the password form, shared A/B/C priorities, guest editing, filters, and headcount scenarios. The look reuses `static/site.css` and `static/notebook.css`. No workbook, seed, password, service-role key, or guest records belong in this public repository, generated pages, or search index. Private records and short-lived auth sessions are held in browser memory only, cleared on Lock and page exit. A page reload requires the password again.
+
+The backend is a dedicated Supabase project. Apply `supabase/guest-list.sql`, create a confirmed shared planner account through the admin API (never expose the admin key), and set the project URL, **publishable** key, and planner login identifier in `static/guest-config.json`. Enable only the password sign-in needed here and disable public sign-ups. Postgres row-level security restricts every read/write to the signed-in owner's rows; anonymous users have no guest-table privileges. Version-checked updates detect concurrent edits rather than silently replacing the other person's work. Refresh retrieves the shared list. Removed entries are archived, not deleted.
+
+The original Excel file is an import source only. Run `python import_guests.py /private/path/input.xlsx /private/path/seed.json` with an output **outside this checkout**; seed only private backend rows, assigning their owner ID. Source keys allow an idempotent import without replacing edits. Blank tiers remain unassigned, and repeated first names remain separate records. Never add real names to migrations or tests. Unconfigured builds fail closed with an unavailable message; they cannot unlock or display data. Before publication, verify wrong-password and anonymous access fail, both independent sessions see saves, and stale updates are rejected. Unit checks: `node --test test_guest_list.mjs` and `python -m unittest -q test_guest_list.py`.
 
 ## Data and presentation
 

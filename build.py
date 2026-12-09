@@ -11,6 +11,7 @@ import mistune
 from curated import install as install_curated
 from notebook_ui import polish_page
 from ranking import export as ranking
+import guest_list
 
 ROOT = Path(__file__).parent
 OUT = ROOT / 'dist'
@@ -57,6 +58,7 @@ add('/compare/', 'Compare budgets', 'Planning', section('comparison'), 'The same
 add('/budget-chart/', 'Budgets at a glance', 'Planning', section('chart'), 'The original 150-guest planning comparison.')
 add('/method/', 'How to read the numbers', 'Research', section('how-to-read'), 'What is included, what is not, and how the estimates were built.')
 add('/travel/', 'Guest travel', 'Planning', section('travel'), 'Flights, access, and the practical side of a destination wedding.')
+add(guest_list.PATH, 'Our guest list', 'Planning together', guest_list.BODY, 'A private space for your people, priorities, and headcount.')
 add('/venues/', 'Venues for 200 guests', 'Venues', section('venues-200'), 'Seated dinner and dancing matter more than the advertised maximum.')
 pages['/venues/']['body'].find(id='venues-200').insert(1, BeautifulSoup('<aside class="notice"><strong>A new capacity check:</strong> Glasshouse Chelsea’s <a href="https://www.ghchelsea.com/weddings">official wedding page</a> now says up to 175 guests across two floors; its <a href="https://www.ghchelsea.com/">room specs</a> list 150 and 120 for seated dinners. Do not count it as a 200-guest option without a written dinner-and-dancing layout. The original audit row is retained below for context.</aside>','html.parser'))
 add('/italy/', 'Choosing an Italian region', 'Destinations', section('italy-regions'), 'The original region-by-region comparison.')
@@ -265,6 +267,7 @@ nav = [('Start here',[('/', 'Overview'),('/compare/','Compare budgets'),('/desti
 nav.insert(1, ('Venue deep dives', [(url, title) for _, url, title, _ in venue_research]))
 nav = [('Your venue shortlist', [('/', 'Start with your venues'),('/shortlist/','Compare venues'),('/destinations/','Italy & U.S. locations'),('/shortlist/method/','The style & cost brief')]), ('Planning together', [('/plan/','Preferences & decisions'),('/travel/','Guest travel research')]), ('Original research', [('/compare/','Regional budget archive'),('/budget-chart/','Original budget chart'),('/venues/','Earlier venue shortlists'),('/research/','Research & sources'),('/research/destination-index/','Original destination index')])]
 nav[0][1].insert(2, (ranking.PATH, 'Tune your venue ranking'))
+nav[1][1].insert(0, (guest_list.PATH, 'Our guest list · private'))
 base_style = audit.style.string
 (OUT/'assets/audit.css').write_text(base_style)
 (OUT/'assets/tables.js').write_text('\n'.join(s.get_text() for s in audit.find_all('script')))
@@ -360,12 +363,12 @@ for path, page in pages.items():
                 cell.append(link)
     # Avoid repeating the old section title below the new page title.
     first = doc.find(['h1','h2'])
-    if not path.startswith('/shortlist/') and path not in ['/', '/destinations/', '/research/', '/plan/', '/search/', ranking.PATH] + [item[1] for item in research] and first:
+    if not path.startswith('/shortlist/') and path not in ['/', '/destinations/', '/research/', '/plan/', '/search/', ranking.PATH, guest_list.PATH] + [item[1] for item in research] and first:
         first.name = 'h2'
         first['class'] = first.get('class', []) + ['source-heading']
     headings = [h for h in doc.select('h2,h3,h4') if 'source-heading' not in h.get('class',[])]
     toc = ''
-    if headings and path not in ['/', '/destinations/', '/research/', ranking.PATH]:
+    if headings and path not in ['/', '/destinations/', '/research/', ranking.PATH, guest_list.PATH]:
         toc = '<details class="page-toc"><summary>On this page</summary><div>' + ''.join(f'<a href="#{h["id"]}">{escape(h.get_text(" ",strip=True))}</a>' for h in headings) + '</div></details>'
     sidebar = ''
     for label, items in nav:
@@ -396,6 +399,8 @@ for path, page in pages.items():
     extra = '<link rel="stylesheet" href="/assets/shortlist.css"><link rel="stylesheet" href="/assets/notebook.css"><script defer src="/assets/shortlist.js"></script><script defer src="/assets/notebook.js"></script>'
     if path == ranking.PATH:
         extra += '<style>' + (ROOT / 'ranking/ranking.css').read_text() + '</style>'
+    if path == guest_list.PATH:
+        extra += '<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\'; connect-src \'self\' https://*.supabase.co; img-src \'self\' data:; object-src \'none\'; base-uri \'self\'; form-action \'self\'"><link rel="stylesheet" href="/assets/guests.css"><script type="module" src="/assets/guests.js"></script>'
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(page['title'])} · Will & Ally</title><meta name="theme-color" content="#f7f6f2"><meta name="description" content="Will and Ally’s wedding planning notebook: destinations, costs, venues, and the research behind them."><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-192.png"><link rel="manifest" href="/assets/manifest.json" crossorigin="use-credentials"><link rel="stylesheet" href="/assets/audit.css"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/tables.js"></script><script defer src="/assets/site.js"></script>{extra}</head><body><a class="skip-link" href="#main">Skip to content</a><aside class="sidebar" id="navigation"><a href="/" class="wordmark"><span class="monogram">W<span>&</span>A</span><span>Will & Ally<small>The wedding notebook</small></span></a><a class="search-link" href="/search/">⌕ <span>Search the notebook</span></a><nav aria-label="Main navigation">{sidebar}</nav><div class="sidebar-foot">A little closer to “I do.”<small>Planning together, one decision at a time.</small></div></aside><div class="workspace"><header class="topbar"><button class="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation">☰</button><div class="breadcrumb"><a href="/">Our wedding</a><span aria-hidden="true">/</span><span>{escape(page['title'])}</span></div><span class="top-note">A work in progress, together.</span></header><main id="main" class="page {'home' if path=='/' else ''}">{title}{toc}<div class="page-content">{str(doc)}</div>{related}<footer class="site-footer"><span>Will & Ally · Wedding notebook</span><a href="https://app.devin.ai/sessions/88ae85f283364c2183a7dd95b9522d80" target="_blank" rel="noopener">Request a change ↗</a></footer></main></div></body></html>'''
     dest = OUT / path.strip('/') / 'index.html'
     dest.parent.mkdir(parents=True, exist_ok=True)

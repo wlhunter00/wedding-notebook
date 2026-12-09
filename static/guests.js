@@ -1,0 +1,284 @@
+import { sections, tiers, validateGuest, filteredGuests, headcounts } from './guest-model.mjs';
+import { GuestStore } from './guest-api.mjs';
+
+const get = id => document.getElementById(`guest-${id}`);
+let store = null;
+let rows = [];
+let editing = null;
+let busy = false;
+let epoch = 0;
+const form = get('edit-form');
+
+function node(tag, text, className) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+
+function setBusy(value) {
+  busy = value;
+  for (const el of document.querySelectorAll('#guest-workspace button, #guest-workspace .guest-row select, #guest-editor button')) el.disabled = value;
+}
+
+function status(message, error = false) {
+  get('save-status').textContent = message;
+  get('save-status').classList.toggle('guest-over', error);
+}
+
+function renderScenarios() {
+  const output = get('scenarios');
+  try {
+    const summary = headcounts(rows, Number(get('rate').value), Number(get('couple').value), Number(get('capacity').value));
+    const cards = summary.scenarios.map(item => {
+      const card = node('article');
+      card.append(node('h3', item.label));
+      const invited = node('p');
+      invited.append(node('strong', item.invited), document.createTextNode(' people invited, including you'));
+      card.append(invited, node('p', `About ${item.expected} attending at this assumption`));
+      card.append(node('p', item.remaining >= 0 ? `${item.remaining} places left if everyone comes` : `${-item.remaining} over capacity if everyone comes`, item.remaining >= 0 ? 'guest-fit' : 'guest-over'));
+      return card;
+    });
+    output.replaceChildren(...cards);
+  } catch (error) { output.replaceChildren(node('p', error.message, 'guest-over')); }
+}
+
+function renderTotals() {
+  const summary = headcounts(rows);
+  const cards = [
+    ['People on the list', summary.total, `${summary.names} entries · couple added below`],
+    ['A · Must have', summary.counts.A.people, 'people'],
+    ['B · Really want', summary.counts.B.people, 'people'],
+    ["C · If there's room", summary.counts.C.people, 'people'],
+    ['Unassigned', summary.counts[''].people, 'people · no priority chosen'],
+  ].map(([title, count, caption]) => {
+    const card = node('article');
+    card.append(node('span', title), node('strong', count), node('small', caption));
+    return card;
+  });
+  get('totals').replaceChildren(...cards);
+  renderScenarios();
+}
+
+function renderBranches() {
+  const select = get('branch');
+  const previous = select.value;
+  select.replaceChildren(new Option('All branches / groups', ''));
+  const branches = [...new Set(rows.map(row => row.branch).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  branches.forEach(branch => select.add(new Option(branch, branch)));
+  if (branches.includes(previous)) select.value = previous;
+}
+
+function renderRows() {
+  const visible = filteredGuests(rows, { query: get('search').value, section: get('section').value, tier: get('tier').value, branch: get('branch').value });
+  get('result-count').textContent = `${visible.length} of ${rows.length} entries · ${visible.reduce((sum, row) => sum + row.people, 0)} people shown`;
+  const cards = visible.map(row => {
+    const card = node('article', undefined, 'guest-row');
+    const person = node('div', undefined, 'guest-person');
+    person.append(node('strong', row.name), node('small', [sections[row.section], row.relationship, row.branch].filter(Boolean).join(' · ')));
+    if (row.notes) person.append(node('p', row.notes, 'guest-note'));
+    const label = node('label', 'Priority');
+    const select = node('select');
+    select.setAttribute('aria-label', `Priority for ${row.name}`);
+    Object.entries(tiers).forEach(([value, text]) => select.add(new Option(text, value)));
+    select.value = row.tier;
+    select.disabled = busy;
+    select.addEventListener('change', () => saveTier(row, select.value));
+    label.append(select);
+    const people = node('div', undefined, 'guest-people');
+    people.append(node('strong', row.people), node('span', row.people === 1 ? 'person' : 'people'));
+    const edit = node('button', 'Edit');
+    edit.type = 'button';
+    edit.setAttribute('aria-label', `Edit ${row.name}`);
+    edit.addEventListener('click', () => openEditor(row));
+    card.append(person, label, people, edit);
+    return card;
+  });
+  get('rows').replaceChildren(...(cards.length ? cards : [node('p', rows.length ? 'No one matches these filters. Try another search or priority.' : 'A fresh page. Add the first person whenever you’re ready.')]));
+}
+
+function render() { renderBranches(); renderRows(); renderTotals(); }
+
+async function refresh() {
+  if (busy || !store?.session) return;
+  setBusy(true);
+  status('Checking the shared list…');
+  const run = epoch;
+  try {
+    const loaded = await store.load();
+    if (run !== epoch) return;
+    rows = loaded;
+    render();
+    status('Up to date · changes save for both of you');
+  } catch (error) { if (run === epoch) status(error.message, true); }
+  finally { setBusy(false); }
+}
+
+async function saveTier(row, tier) {
+  if (busy) return;
+  setBusy(true);
+  status('Saving priority…');
+  const run = epoch;
+  try {
+    const saved = await store.save(row, { tier });
+    if (run !== epoch) return;
+    rows = rows.map(item => item.id === saved.id ? saved : item);
+    render();
+    status('Saved to your shared list');
+  } catch (error) {
+    if (run !== epoch) return;
+    if (error.conflict) {
+      try { rows = await store.load(); } catch { /* Keep the last known records until refresh works. */ }
+    }
+    if (run !== epoch) return;
+    render();
+    status(error.message, true);
+  } finally { setBusy(false); }
+}
+
+function openEditor(row = null) {
+  if (busy) return;
+  editing = row;
+  form.reset();
+  for (const key of ['name', 'section', 'people', 'tier', 'relationship', 'branch', 'notes']) {
+    if (row) form.elements.namedItem(key).value = row[key];
+  }
+  if (!row && get('section').value) form.elements.namedItem('section').value = get('section').value;
+  get('editor-title').textContent = row ? 'A little more about this guest' : 'Add a guest';
+  get('editor-message').textContent = '';
+  get('remove').hidden = !row;
+  get('editor').showModal();
+  form.elements.namedItem('name').focus();
+}
+
+async function saveEditor(event) {
+  event.preventDefault();
+  if (busy) return;
+  let changes;
+  try { changes = validateGuest(Object.fromEntries(new FormData(form))); }
+  catch (error) { get('editor-message').textContent = error.message; return; }
+  setBusy(true);
+  get('editor-message').textContent = 'Saving…';
+  const run = epoch;
+  try {
+    const saved = await store.save(editing, changes);
+    if (run !== epoch) return;
+    rows = editing ? rows.map(row => row.id === saved.id ? saved : row) : [...rows, saved];
+    get('editor').close();
+    editing = null;
+    render();
+    status('Saved to your shared list');
+  } catch (error) { if (run === epoch) get('editor-message').textContent = error.message; }
+  finally { setBusy(false); }
+}
+
+get('unlock').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (busy) return;
+  busy = true;
+  get('unlock-button').disabled = true;
+  get('login-message').textContent = 'Opening your private list…';
+  const run = epoch;
+  try {
+    if (!store) {
+      const response = await fetch('/assets/guest-config.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error('The private list is still being connected. Please try again shortly.');
+      store = new GuestStore(await response.json());
+    }
+    if (run !== epoch) return;
+    const activeStore = store;
+    await activeStore.unlock(get('password').value);
+    const loaded = await activeStore.load();
+    if (run !== epoch) { await activeStore.lock(); return; }
+    rows = loaded;
+    get('password').value = '';
+    get('lock').hidden = true;
+    get('workspace').hidden = false;
+    get('login-message').textContent = '';
+    render();
+    status('Up to date · changes save for both of you');
+    get('add').focus();
+  } catch (error) {
+    if (run !== epoch) return;
+    rows = [];
+    get('login-message').textContent = error.message;
+    if (store?.session) await store.lock();
+  } finally {
+    busy = false;
+    get('unlock-button').disabled = false;
+  }
+});
+
+async function lockList() {
+  if (busy) return;
+  epoch += 1;
+  get('workspace').hidden = true;
+  get('editor').close();
+  form.reset();
+  editing = null;
+  rows = [];
+  get('rows').replaceChildren();
+  get('totals').replaceChildren();
+  get('scenarios').replaceChildren();
+  get('branch').replaceChildren(new Option('All branches / groups', ''));
+  get('search').value = '';
+  get('result-count').textContent = '';
+  get('save-status').textContent = '';
+  get('lock').hidden = false;
+  get('login-message').textContent = 'List locked. Your saved changes are safe.';
+  get('password').focus();
+  if (store) await store.lock();
+}
+
+get('logout').addEventListener('click', lockList);
+get('refresh').addEventListener('click', refresh);
+get('add').addEventListener('click', () => openEditor());
+get('close').addEventListener('click', () => { if (!busy) get('editor').close(); });
+get('editor').addEventListener('cancel', event => { if (busy) event.preventDefault(); });
+form.addEventListener('submit', saveEditor);
+get('remove').addEventListener('click', async () => {
+  if (busy || !editing || !confirm('Remove this entry from the active guest list? It will no longer count toward your headcount.')) return;
+  setBusy(true);
+  get('editor-message').textContent = 'Removing…';
+  const run = epoch;
+  try {
+    const saved = await store.save(editing, { archived: true });
+    if (run !== epoch) return;
+    rows = rows.filter(row => row.id !== saved.id);
+    editing = null;
+    get('editor').close();
+    render();
+    status('Removed from your shared list');
+  } catch (error) { if (run === epoch) get('editor-message').textContent = error.message; }
+  finally { setBusy(false); }
+});
+get('search').addEventListener('input', renderRows);
+for (const id of ['section', 'tier', 'branch']) get(id).addEventListener('change', renderRows);
+for (const id of ['rate', 'couple', 'capacity']) get(id).addEventListener('input', renderScenarios);
+
+// Never persist private names, notes, passwords, or access tokens in web storage.
+// Lock on page exit so a browser Back/BFcache restoration cannot expose the list.
+window.addEventListener('pagehide', () => {
+  epoch += 1;
+  get('workspace').hidden = true;
+  get('editor').close();
+  form.reset();
+  rows = [];
+  editing = null;
+  store = null;
+  get('rows').replaceChildren();
+  get('totals').replaceChildren();
+  get('scenarios').replaceChildren();
+  get('branch').replaceChildren(new Option('All branches / groups', ''));
+  get('search').value = '';
+  get('result-count').textContent = '';
+  get('password').value = '';
+  get('lock').hidden = false;
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    setBusy(false);
+    get('unlock-button').disabled = false;
+    get('login-message').textContent = 'Please unlock your private list again.';
+  }
+});
