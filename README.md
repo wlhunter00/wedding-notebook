@@ -24,6 +24,8 @@ The backend is a dedicated Supabase project. Apply `supabase/guest-list.sql`, cr
 
 The original Excel file is an import source only. Run `python import_guests.py /private/path/input.xlsx /private/path/seed.json` with an output **outside this checkout**; seed only private backend rows, assigning their owner ID. Source keys allow an idempotent import without replacing edits. Blank tiers remain unassigned, and repeated first names remain separate records. Never add real names to migrations or tests. Unconfigured builds fail closed with an unavailable message; they cannot unlock or display data. Before publication, verify wrong-password and anonymous access fail, both independent sessions see saves, and stale updates are rejected. Unit checks: `node --test test_guest_list.mjs` and `python -m unittest -q test_guest_list.py`.
 
+After configuring the backend and importing privately, run `node verify_guest_backend.mjs` with `GUEST_LIST_PASSWORD` supplied through a secret-backed environment. It checks access controls and two real sessions, uses only one synthetic write-test entry, archives that entry afterward, and never prints guest records or credentials. Browser checks still need to verify the phone layout and editing flow.
+
 ## Data and presentation
 
 `report_catalog.py` integrates the regional reports listed in `content/curated-reports.json`, merging duplicate venue identities. `curated.load()` applies `content/shortlist.json` overrides and `cost_models.py` to create authoritative venue records. `content/cost-inputs.json` holds labeled partial inputs. `content/cost-scope-adjustments.md` explains allowance sources, scope and FX. Cost details keep original figures, calculation, source URLs and unresolved gaps together.
