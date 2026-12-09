@@ -16,7 +16,8 @@ try {
   const settingsResponse = await fetch(config.url + '/auth/v1/settings', { headers: { apikey: config.key } });
   assert.ok(settingsResponse.ok, 'Auth settings must be available');
   const settings = await settingsResponse.json();
-  assert.equal(settings.disable_signup, true, 'Public signup must be disabled');
+  assert.ok(settings.disable_signup === true || process.argv.includes('--allow-public-signup'),
+    'Public signup must be disabled, or explicitly allowed after verifying unrelated-account RLS isolation');
   await assert.rejects(new GuestStore(config).unlock(password + '-incorrect'), /password didn't unlock/);
   await first.unlock(password);
   await second.unlock(password);
@@ -25,7 +26,8 @@ try {
   assert.ok(initial.every(row => row.id && Number.isInteger(row.version)), 'Every imported row needs an identity and revision');
   const anotherView = await second.load();
   assert.ok(initial.length === anotherView.length && initial.every(row => anotherView.some(other => other.id === row.id)), 'Independent sessions must see the same list');
-  console.log('PASS: anonymous and wrong-password access fail; signup is disabled; two sessions can read the private import.');
+  console.log('PASS: anonymous and wrong-password access fail; two sessions can read the private import.');
+  console.log(settings.disable_signup ? 'Auth signup: disabled.' : 'Auth signup: enabled with explicit approval; unrelated-account RLS isolation must be checked separately.');
 
   created = await first.save(null, { section: 'friends', name: 'Notebook verification entry', people: 2, tier: '', notes: 'Temporary synthetic verification row; archived after checks.' });
   const stale = (await second.load()).find(row => row.id === created.id);
