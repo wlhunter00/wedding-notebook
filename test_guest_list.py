@@ -1,6 +1,8 @@
 """Privacy boundaries and import preservation, using synthetic names only."""
 import tempfile
 import unittest
+import base64
+import json
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -12,6 +14,16 @@ ROOT = Path(__file__).parent
 
 
 class GuestListTest(unittest.TestCase):
+    def test_public_configuration_rejects_privileged_keys_and_extra_fields(self):
+        guest_list.validate_public_config(dict(url='', key='', login=''))
+        config = dict(url='https://example-project.supabase.co', key='sb_publishable_example', login='planner@example.test')
+        guest_list.validate_public_config(config)
+        jwt = lambda role: 'header.' + base64.urlsafe_b64encode(json.dumps({'role': role}).encode()).decode().rstrip('=') + '.signature'
+        guest_list.validate_public_config(config | {'key': jwt('anon')})
+        for invalid in [config | {'key': 'sb_secret_example'}, config | {'key': jwt('service_role')}, config | {'password': 'sample'}, config | {'url': 'http://example-project.supabase.co'}]:
+            with self.assertRaises(ValueError):
+                guest_list.validate_public_config(invalid)
+
     def test_public_page_is_only_a_locked_shell(self):
         doc = BeautifulSoup((ROOT / 'dist/guests/index.html').read_text(), 'html.parser')
         self.assertIsNotNone(doc.select_one('#guest-workspace[hidden]'))

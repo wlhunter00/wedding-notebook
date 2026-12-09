@@ -7,6 +7,7 @@ import json
 import argparse
 from bs4 import BeautifulSoup
 import mistune
+import guest_list
 
 ROOT=Path(__file__).parent
 parser=argparse.ArgumentParser()
@@ -21,6 +22,17 @@ def read_page(path):
 docs={('/'+str(p.parent.relative_to(OUT)).strip('.')+'/').replace('//','/'):read_page(p) for p in OUT.rglob('index.html')}
 errors=[]
 links=0
+guest_list.validate_public_config(json.loads((OUT / 'assets/guest-config.json').read_text()))
+guest_doc = docs.get(guest_list.PATH)
+if not guest_doc:
+    errors.append('Missing private guest-list shell')
+else:
+    for selector in ['#guest-workspace[hidden]', '#guest-rows:empty', '#guest-password[type="password"]', 'meta[name="robots"][content="noindex,nofollow"]', 'script[type="module"][src="/assets/guests.js"]']:
+        if not guest_doc.select_one(selector):
+            errors.append(f'Guest-list privacy shell missing: {selector}')
+for pattern in ['*.xlsx', '*seed*.json', '.env*']:
+    if list(OUT.rglob(pattern)):
+        errors.append(f'Private import/configuration file in public output: {pattern}')
 for path,doc in docs.items():
     ids=[el['id'] for el in doc.select('[id]')]
     if len(ids)!=len(set(ids)): errors.append(f'Duplicate ids: {path}')

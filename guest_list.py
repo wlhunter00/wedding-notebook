@@ -1,4 +1,28 @@
 """Public guest-list shell. Private records are fetched only after authentication."""
+import base64
+import json
+import re
+
+
+def validate_public_config(config):
+    """Fail before publishing if an operator supplies a privileged key or data."""
+    if set(config) != {'url', 'key', 'login'} or not all(isinstance(value, str) for value in config.values()):
+        raise ValueError('Guest config accepts only the public URL, key and login identifier.')
+    if not any(config.values()):
+        return  # An unconfigured shell cannot fetch records.
+    if not re.fullmatch(r'https://[a-z0-9-]+\.supabase\.co', config['url']) or not config['login']:
+        raise ValueError('Complete the public guest-list configuration.')
+    key = config['key']
+    if key.startswith('sb_publishable_'):
+        return
+    try:
+        payload = key.split('.')[1]
+        claims = json.loads(base64.urlsafe_b64decode(payload + '=' * (-len(payload) % 4)))
+        if claims.get('role') == 'anon':
+            return
+    except (IndexError, ValueError, TypeError, AttributeError):
+        pass
+    raise ValueError('Only a Supabase publishable/anon key may enter the public build.')
 
 PATH = '/guests/'
 
