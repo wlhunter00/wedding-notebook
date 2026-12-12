@@ -16,6 +16,10 @@ python server.py --port 8080
 
 Build dependencies are Beautiful Soup and Mistune. The production server uses the Python standard library and serves only `dist/`. No third-party CDN or service worker is required. The research notebook is read-only; the guest-list page uses a separate private backend. GitHub Pages is public and needs no sign-in; the Devin App has Devin’s access controls.
 
+## Wedding planners
+
+`/planners/` publishes the Rome villa planner shortlist from `content/rome-planners.md`, with official sites, cited starting fees, American-couple experience and scope caveats. It is linked from the main navigation, home page and Rome venue page, and included in search. Only the public research belongs here; inquiry drafts stay outside the repository and publication pipeline.
+
 ## Private guest list
 
 `/guests/` is a public shell inside the existing notebook, not a public list of names. `guest_list.py` and `static/guests.*` provide the password form, shared A/B/C priorities, guest editing, filters, and headcount scenarios. The look reuses `static/site.css` and `static/notebook.css`. No workbook, seed, password, service-role key, or guest records belong in this public repository, generated pages, or search index. Private records and short-lived auth sessions are held in browser memory only, cleared on Lock and page exit. A page reload requires the password again.

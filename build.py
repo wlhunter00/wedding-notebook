@@ -109,6 +109,7 @@ for sibling in list(venue_heading.next_siblings):
 venue_heading.insert_after(BeautifulSoup('<div class="area-links">'+area_cards+'</div>','html.parser'))
 
 markdown = mistune.create_markdown(escape=False, plugins=['table','strikethrough','url'])
+add('/planners/', 'Wedding planners', 'Planning together', markdown((ROOT / 'content/rome-planners.md').read_text()), 'The Rome shortlist: villa experience, American couples, published fees and the questions still open.')
 venue_research = [
  ('gather-greene.md','/venues/gather-greene/','Gather Greene','Coxsackie / Catskills · Weekend-only costs, cabin liability, Pavilion fit and open-air rain limitations.'),
  ('villa-vienna.md','/venues/villa-vienna/','Villa Vienna','Pala / Temecula · Ally’s garden-estate find, conditional outdoor layouts and modeled costs.'),
@@ -230,6 +231,8 @@ legacy_locations = [(key,title,region,f'/destinations/{key}/') for key,title,reg
 legacy_locations += [('hamptons','The Hamptons','New York','/destinations/hamptons/')]
 legacy_locations += [(key.removeprefix('socal-'), pages['/destinations/'+key.removeprefix('socal-')+'/']['title'], 'California', '/destinations/'+key.removeprefix('socal-')+'/') for key in ['socal-downtown-los-angeles','socal-malibu-coast-and-canyons','socal-temecula-wine-country','socal-coastal-orange-county','socal-centralinland-orange-county']]
 shortlist = install_curated(add, pages, ROOT, legacy_locations)
+pages['/']['body'].append(BeautifulSoup('<section class="home-section"><h2>Find your planning team</h2><div class="card-grid">' + card('/planners/', 'Wedding planners', 'Five Rome planners, with villa experience, published starting fees and source links.', 'Planning together') + '</div></section>', 'html.parser'))
+pages['/shortlist/destinations/rome/']['body'].insert(0, BeautifulSoup('<aside class="quiet-note"><strong>Build the Rome team:</strong> <a href="/planners/">Compare wedding planners →</a> Villa experience, fees and work with American couples.</aside>', 'html.parser'))
 pages['/research/curated/napa/']['body'].insert(0, BeautifulSoup('<aside class="notice"><strong>Current-name and pricing correction:</strong> <a href="/shortlist/venues/tre-posti/">Brindare Estate</a> is the current name of the venue this original report calls Tre Posti. <a href="/venues/brindare-estate/">Read the current official seasonal packet and updated model →</a> The historical wording, estimates and source URLs below are retained unchanged; they are not the latest published rate card.</aside>', 'html.parser'))
 ranking_locations = {key: {'title': title, 'region': region} for key, title, region, _ in legacy_locations}
 ranking_locations['queens'] = {'title': 'Queens / Long Island City', 'region': 'New York'}
@@ -269,6 +272,7 @@ nav.insert(1, ('Venue deep dives', [(url, title) for _, url, title, _ in venue_r
 nav = [('Your venue shortlist', [('/', 'Start with your venues'),('/shortlist/','Compare venues'),('/destinations/','Italy & U.S. locations'),('/shortlist/method/','The style & cost brief')]), ('Planning together', [('/plan/','Preferences & decisions'),('/travel/','Guest travel research')]), ('Original research', [('/compare/','Regional budget archive'),('/budget-chart/','Original budget chart'),('/venues/','Earlier venue shortlists'),('/research/','Research & sources'),('/research/destination-index/','Original destination index')])]
 nav[0][1].insert(2, (ranking.PATH, 'Tune your venue ranking'))
 nav[1][1].insert(0, (guest_list.PATH, 'Our guest list · private'))
+nav[1][1].insert(1, ('/planners/', 'Wedding planners'))
 base_style = audit.style.string
 (OUT/'assets/audit.css').write_text(base_style)
 (OUT/'assets/tables.js').write_text('\n'.join(s.get_text() for s in audit.find_all('script')))
@@ -364,7 +368,7 @@ for path, page in pages.items():
                 cell.append(link)
     # Avoid repeating the old section title below the new page title.
     first = doc.find(['h1','h2'])
-    if not path.startswith('/shortlist/') and path not in ['/', '/destinations/', '/research/', '/plan/', '/search/', ranking.PATH, guest_list.PATH] + [item[1] for item in research] and first:
+    if not path.startswith('/shortlist/') and path not in ['/', '/destinations/', '/research/', '/plan/', '/planners/', '/search/', ranking.PATH, guest_list.PATH] + [item[1] for item in research] and first:
         first.name = 'h2'
         first['class'] = first.get('class', []) + ['source-heading']
     headings = [h for h in doc.select('h2,h3,h4') if 'source-heading' not in h.get('class',[])]
