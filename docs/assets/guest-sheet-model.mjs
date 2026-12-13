@@ -101,7 +101,7 @@ export class GuestSheet {
         if (entry.conflict) throw new Error('Review the latest version of this row first.');
         const valid = validateGuest(this.row(id));
         // A stable client-generated UUID makes a retried new row non-duplicating.
-        const changes = entry.isNew ? { ...valid, id } : Object.fromEntries(Object.entries(valid).filter(([key, value]) => value !== entry.base[key]));
+        const changes = entry.isNew ? { ...valid, id } : Object.fromEntries(Object.keys(entry.draft).filter(key => valid[key] !== entry.base[key]).map(key => [key, valid[key]]));
         if (Object.keys(changes).length) plan.push({ id, base: entry.isNew ? null : { ...entry.base }, changes });
         else { entry.draft = {}; entry.error = ''; }
       } catch (error) { entry.error = error.message; error.rowId = id; throw error; }

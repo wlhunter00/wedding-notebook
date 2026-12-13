@@ -26,6 +26,19 @@ test('only known editable fields can be staged; group counts survive unrelated e
   assert.deepEqual(sheet.prepare()[0].changes, { name: 'Example household' });
 });
 
+test('saving an edited field does not normalize untouched imported text', () => {
+  const base = guest('one', { name: ' Example Person ', relationship: ' Family ', branch: ' Group ', notes: '\n Keep spacing. \n' });
+  const sheet = new GuestSheet([base]);
+  sheet.edit('one', 'tier', 'B');
+  assert.deepEqual(sheet.prepare()[0].changes, { tier: 'B' });
+  sheet.conflict('one', { ...base, notes: '\n Updated elsewhere. \n', version: 2 });
+  sheet.resolve('one', true);
+  assert.deepEqual(sheet.prepare()[0].changes, { tier: 'B' });
+  assert.equal(sheet.row('one').notes, '\n Updated elsewhere. \n');
+  sheet.edit('one', 'name', '  Example Lastname  ');
+  assert.deepEqual(sheet.prepare()[0].changes, { name: 'Example Lastname', tier: 'B' });
+});
+
 test('quoted TSV preserves multiline notes, literal tabs and quotes', () => {
   assert.deepEqual(parseTSV('Example\t"Two lines\nwith a ""quote"" and\ttab"\r\nSecond\tPlain\r\n'), [['Example', 'Two lines\nwith a "quote" and\ttab'], ['Second', 'Plain']]);
   assert.deepEqual(parseTSV('A\t\r\nB\t\r\n'), [['A', ''], ['B', '']]);
