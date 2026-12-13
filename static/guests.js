@@ -339,6 +339,7 @@ window.addEventListener('pagehide', () => {
   get('search').value = '';
   get('result-count').textContent = '';
   get('password').value = '';
+  get('save-status').textContent = '';
   get('lock').hidden = false;
 });
 window.addEventListener('pageshow', event => {
