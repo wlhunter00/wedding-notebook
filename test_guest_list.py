@@ -56,6 +56,23 @@ class GuestListTest(unittest.TestCase):
         self.assertNotIn('sessionStorage', js)
         self.assertNotIn('innerHTML', js)
 
+    def test_spreadsheet_is_a_separate_locked_shell_with_the_same_privacy_policy(self):
+        for base, prefix in [('dist', ''), ('docs', '/wedding-notebook')]:
+            doc = BeautifulSoup((ROOT / base / 'guests/sheet/index.html').read_text(), 'html.parser')
+            self.assertIsNotNone(doc.select_one('#sheet-workspace[hidden]'))
+            self.assertEqual(doc.select_one('#sheet-rows').get_text(), '')
+            self.assertEqual(doc.select_one('#sheet-review').get_text(), '')
+            self.assertEqual(doc.select_one('#guest-password')['type'], 'password')
+            self.assertIsNotNone(doc.select_one(f'script[type="module"][src="{prefix}/assets/guest-sheet.js"]'))
+            self.assertIsNotNone(doc.select_one(f'a[href="{prefix}/guests/"]'))
+            self.assertEqual(doc.select_one('meta[name="robots"]')['content'], 'noindex,nofollow')
+            self.assertIn("form-action 'none'", doc.select_one('meta[http-equiv="Content-Security-Policy"]')['content'])
+            self.assertEqual(doc.select_one('#guest-unlock')['method'], 'post')
+        for name in ['guest-sheet.js', 'guest-sheet-model.mjs']:
+            code = (ROOT / 'static' / name).read_text()
+            for forbidden in ['localStorage', 'sessionStorage', 'innerHTML']:
+                self.assertNotIn(forbidden, code)
+
     def test_import_preserves_unassigned_and_duplicate_names(self):
         sheet = '''<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>
           <row r="1"><c r="A1" t="inlineStr"><is><t>Name</t></is></c></row>
