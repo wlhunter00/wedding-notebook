@@ -42,6 +42,7 @@ PATH = '/guests/'
 
 BODY = '''
 <div id="guest-app">
+  <nav class="guest-view-switch" aria-label="Guest list view"><a href="/guests/" aria-current="page">Cards</a><a href="/guests/sheet/">Spreadsheet</a></nav>
   <section id="guest-lock" class="guest-lock" aria-labelledby="guest-lock-title">
     <p class="eyebrow">Just for the two of you</p>
     <h2 id="guest-lock-title">Who's coming along?</h2>
