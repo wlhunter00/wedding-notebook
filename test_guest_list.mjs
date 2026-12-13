@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { headcounts, filteredGuests, validateGuest } from './static/guest-model.mjs';
+import { headcounts, filteredGuests, guestSource, validateGuest } from './static/guest-model.mjs';
 import { GuestStore } from './static/guest-api.mjs';
 
 const config = { url: 'https://example-project.supabase.co', key: 'public-test-key', login: 'planner@example.test' };
@@ -29,6 +29,21 @@ test('invalid or empty guest records cannot be saved', () => {
   assert.equal(validateGuest(guest({ name: '  Example Person  ', people: '2' })).people, 2);
   for (const values of [{ name: '' }, { people: 0 }, { people: 1.5 }, { people: 21 }, { tier: 'D' }, { section: 'unknown' }, { notes: 'x'.repeat(2001) }]) assert.throws(() => validateGuest(guest(values)));
   assert.throws(() => headcounts([], 101));
+});
+
+test('source tags preserve original provenance after name and section edits, without displaying raw identifiers', () => {
+  for (const [source_key, label] of [
+    ['workbook:ally:2', 'Original guest list'],
+    ['engagement-party-2026:sample', 'Partiful'],
+    ['aranda-markup-2026-12-12:sample', 'Aranda family list'],
+    ['manual-will-2026-12-12:sample', 'Added in chat'],
+    [null, 'Added here'],
+    ['unknown:private-identifier', 'Source not recorded'],
+  ]) {
+    const original = guest({ source_key });
+    assert.equal(guestSource(original), label);
+    assert.equal(guestSource({ ...original, name: 'Example Newlastname', section: 'friends' }), label);
+  }
 });
 
 test('unconfigured or non-HTTPS backends fail closed', () => {
@@ -64,6 +79,7 @@ test('the auth password is sent only to auth, never guest reads, and guest fetch
   assert.equal(calls[1].options.body, undefined);
   assert.equal(calls[1].options.cache, 'no-store');
   assert.equal(calls[1].options.referrerPolicy, 'no-referrer');
+  assert.ok(new URL(calls[1].url).searchParams.get('select').split(',').includes('source_key'));
 });
 
 test('stale row revisions never report a successful save', async () => {
@@ -72,6 +88,40 @@ test('stale row revisions never report a successful save', async () => {
   store.session = { access_token: 'short-lived' };
   await assert.rejects(store.save(guest({ version: 3 }), { tier: 'A' }), error => error.conflict === true);
   assert.match(savedURL, /id=eq.sample-id&version=eq.3$/);
+});
+
+test('name, plus-one and priority edits preserve each other and reject another screen’s stale version', async () => {
+  let shared = guest({ tier: 'B', source_key: 'workbook:ally:2', notes: 'Attendance note must stay independent of priority.' });
+  const store = new GuestStore(config, async (url, options) => {
+    const target = new URL(url);
+    assert.equal(options.method, 'PATCH');
+    assert.equal(target.searchParams.get('id'), `eq.${shared.id}`);
+    if (target.searchParams.get('version') !== `eq.${shared.version}`) return Response.json([]);
+    shared = { ...shared, ...JSON.parse(options.body), version: shared.version + 1 };
+    return Response.json([shared]);
+  });
+  store.session = { access_token: 'short-lived' };
+  const stale = { ...shared };
+  let current = await store.save(shared, { people: 2 });
+  assert.equal(current.tier, 'B');
+  assert.equal(headcounts([current], 100, 2).scenarios[3].invited, 4);
+  current = await store.save(current, { tier: 'A' });
+  assert.equal(current.people, 2);
+  assert.equal(headcounts([current]).counts.A.people, 2);
+  current = await store.save(current, { name: 'Example Newlastname' });
+  assert.equal(current.id, stale.id);
+  assert.equal(current.source_key, stale.source_key);
+  assert.equal(current.people, 2);
+  assert.equal(current.tier, 'A');
+  assert.equal(current.name, 'Example Newlastname');
+  await assert.rejects(store.save(stale, { people: 1 }), error => error.conflict === true);
+  assert.equal(shared.people, 2);
+  assert.equal(shared.tier, 'A');
+  assert.equal(shared.name, 'Example Newlastname');
+  current = await store.save(current, { people: 1 });
+  assert.equal(current.tier, 'A');
+  assert.equal(current.notes, stale.notes);
+  assert.equal(headcounts([current], 100, 2).scenarios[3].invited, 3);
 });
 
 test('network failures and wrong passwords are explicit, not successful local-only saves', async () => {

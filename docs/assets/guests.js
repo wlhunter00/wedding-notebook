@@ -1,4 +1,4 @@
-import { sections, tiers, validateGuest, filteredGuests, headcounts } from './guest-model.mjs';
+import { sections, tiers, guestSource, validateGuest, filteredGuests, headcounts } from './guest-model.mjs';
 import { GuestStore } from './guest-api.mjs';
 
 const get = id => document.getElementById(`guest-${id}`);
@@ -18,7 +18,12 @@ function node(tag, text, className) {
 
 function setBusy(value) {
   busy = value;
-  for (const el of document.querySelectorAll('#guest-workspace button, #guest-workspace .guest-row select, #guest-editor button')) el.disabled = value;
+  const nameEditor = get('rows').querySelector('.guest-name-edit');
+  for (const el of document.querySelectorAll('#guest-workspace button, #guest-workspace .guest-row input, #guest-editor button, #guest-editor input, #guest-editor select, #guest-editor textarea')) {
+    el.disabled = value || Boolean(nameEditor && !nameEditor.contains(el) && el.id !== 'guest-logout');
+  }
+  for (const id of ['search', 'section', 'tier', 'branch']) get(id).disabled = value || Boolean(nameEditor);
+  if (!value) syncEditorParty();
 }
 
 function status(message, error = false) {
@@ -74,30 +79,127 @@ function renderRows() {
   get('result-count').textContent = `${visible.length} of ${rows.length} entries · ${visible.reduce((sum, row) => sum + row.people, 0)} people shown`;
   const cards = visible.map(row => {
     const card = node('article', undefined, 'guest-row');
+    card.dataset.guestId = row.id;
     const person = node('div', undefined, 'guest-person');
-    person.append(node('strong', row.name), node('small', [sections[row.section], row.relationship, row.branch].filter(Boolean).join(' · ')));
-    if (row.notes) person.append(node('p', row.notes, 'guest-note'));
-    const label = node('label', 'Priority');
-    const select = node('select');
-    select.setAttribute('aria-label', `Priority for ${row.name}`);
-    Object.entries(tiers).forEach(([value, text]) => select.add(new Option(text, value)));
-    select.value = row.tier;
-    select.disabled = busy;
-    select.addEventListener('change', () => saveTier(row, select.value));
-    label.append(select);
-    const people = node('div', undefined, 'guest-people');
-    people.append(node('strong', row.people), node('span', row.people === 1 ? 'person' : 'people'));
-    const edit = node('button', 'Edit');
+    const name = node('button', undefined, 'guest-name-button');
+    name.type = 'button';
+    name.dataset.control = 'name';
+    name.setAttribute('aria-label', `Edit name for ${row.name}`);
+    name.append(node('strong', row.name), node('span', 'Edit name', 'guest-rename-hint'));
+    name.addEventListener('click', () => editName(row, name));
+    const source = node('span', guestSource(row), 'guest-source');
+    source.title = `Original source: ${guestSource(row)}`;
+    person.append(name, node('small', [sections[row.section], row.relationship, row.branch].filter(Boolean).join(' · ')), source);
+    if (row.notes) {
+      const notes = node('details', undefined, 'guest-notes');
+      notes.append(node('summary', 'Notes'), node('p', row.notes, 'guest-note'));
+      person.append(notes);
+    }
+    const priority = node('div', undefined, 'guest-priority');
+    priority.append(node('span', 'Priority', 'guest-control-label'));
+    const choices = node('div', undefined, 'guest-tier-choices');
+    choices.setAttribute('role', 'group');
+    choices.setAttribute('aria-label', `Priority for ${row.name}`);
+    for (const value of ['A', 'B', 'C', '']) {
+      const choice = node('button', value || '—');
+      choice.type = 'button';
+      choice.dataset.control = `tier-${value || 'unassigned'}`;
+      choice.dataset.tier = value;
+      choice.title = tiers[value];
+      choice.setAttribute('aria-label', `${tiers[value]} for ${row.name}`);
+      choice.setAttribute('aria-pressed', String(row.tier === value));
+      choice.disabled = busy;
+      choice.addEventListener('click', () => {
+        if (row.tier !== value) saveQuickChange(row, { tier: value }, choice.dataset.control);
+      });
+      choices.append(choice);
+    }
+    priority.append(choices);
+    const party = node('div', undefined, 'guest-party');
+    party.append(node('span', row.people > 2 ? 'Group entry' : 'Partner / plus-one', 'guest-control-label'));
+    if (row.people > 2) {
+      const group = node('button', `${row.people} people · edit`);
+      group.type = 'button';
+      group.disabled = busy;
+      group.setAttribute('aria-label', `Edit group of ${row.people} for ${row.name}`);
+      group.addEventListener('click', () => openEditor(row));
+      party.append(group);
+    } else {
+      const companion = node('label', undefined, 'guest-companion');
+      const checkbox = node('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = row.people === 2;
+      checkbox.disabled = busy;
+      checkbox.dataset.control = 'plus-one';
+      checkbox.setAttribute('aria-label', `Include plus-one for ${row.name}`);
+      checkbox.addEventListener('change', () => saveQuickChange(row, { people: checkbox.checked ? 2 : 1 }, 'plus-one'));
+      companion.append(checkbox, node('span', 'Include +1'));
+      party.append(companion);
+    }
+    const edit = node('button', 'Edit details', 'guest-edit-button');
     edit.type = 'button';
+    edit.disabled = busy;
+    edit.dataset.control = 'edit';
     edit.setAttribute('aria-label', `Edit ${row.name}`);
     edit.addEventListener('click', () => openEditor(row));
-    card.append(person, label, people, edit);
+    card.append(person, priority, party, edit);
     return card;
   });
   get('rows').replaceChildren(...(cards.length ? cards : [node('p', rows.length ? 'No one matches these filters. Try another search or priority.' : 'A fresh page. Add the first person whenever you’re ready.')]));
 }
 
 function render() { renderBranches(); renderRows(); renderTotals(); }
+
+function editName(row, button, draft = row.name) {
+  if (busy) return;
+  const active = get('rows').querySelector('.guest-name-edit input');
+  if (active) { active.focus(); return; }
+  const editor = node('form', undefined, 'guest-name-edit');
+  editor.method = 'post';
+  const label = node('label', 'First and last name');
+  const input = node('input');
+  input.value = draft;
+  input.required = true;
+  input.maxLength = 160;
+  input.autocomplete = 'off';
+  input.addEventListener('input', () => input.setCustomValidity(''));
+  label.append(input);
+  const actions = node('div', undefined, 'guest-name-actions');
+  const save = node('button', 'Save name', 'primary');
+  save.type = 'submit';
+  const cancel = node('button', 'Cancel');
+  cancel.type = 'button';
+  const close = () => {
+    if (busy) return;
+    editor.replaceWith(button);
+    setBusy(false);
+    button.focus();
+  };
+  cancel.addEventListener('click', close);
+  editor.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); close(); } });
+  actions.append(save, cancel);
+  editor.append(label, node('small', `Current name: ${row.name}`), node('small', 'Save or cancel this name before making other changes.'), actions);
+  editor.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (busy) return;
+    let name;
+    try { name = validateGuest({ ...row, name: input.value }).name; }
+    catch (error) { input.setCustomValidity(error.message); input.reportValidity(); return; }
+    if (name === row.name) { close(); return; }
+    const run = epoch;
+    const saved = await saveQuickChange(row, { name }, 'name');
+    if (!saved && run === epoch) {
+      const current = rows.find(item => item.id === row.id);
+      const card = [...get('rows').children].find(item => item.dataset.guestId === row.id);
+      const target = card?.querySelector('[data-control="name"]');
+      if (current && target) editName(current, target, name);
+    }
+  });
+  button.replaceWith(editor);
+  setBusy(false);
+  input.focus();
+  input.setSelectionRange(input.value.length, input.value.length);
+}
 
 async function refresh() {
   if (busy || !store?.session) return;
@@ -114,26 +216,56 @@ async function refresh() {
   finally { setBusy(false); }
 }
 
-async function saveTier(row, tier) {
+async function saveQuickChange(row, changes, control) {
   if (busy) return;
   setBusy(true);
-  status('Saving priority…');
+  const field = Object.hasOwn(changes, 'name') ? 'name' : Object.hasOwn(changes, 'tier') ? 'priority' : 'plus-one';
+  status(`Saving ${field}…`);
   const run = epoch;
   try {
-    const saved = await store.save(row, { tier });
+    const saved = await store.save(row, changes);
     if (run !== epoch) return;
     rows = rows.map(item => item.id === saved.id ? saved : item);
     render();
-    status('Saved to your shared list');
+    status(field === 'name' ? `Saved name · ${saved.name}` : field === 'priority' ? `Saved · ${row.name} · ${tiers[saved.tier]}` : `Saved · ${row.name} · ${saved.people === 2 ? 'plus-one included' : 'no plus-one'}`);
+    return saved;
   } catch (error) {
     if (run !== epoch) return;
+    let message = error.message;
     if (error.conflict) {
-      try { rows = await store.load(); } catch { /* Keep the last known records until refresh works. */ }
+      try {
+        rows = await store.load();
+        message = 'This guest changed on another screen. The latest shared list is shown; review it and try your change again.';
+      } catch {
+        message = "This guest changed on another screen, but we couldn't reload the list. Your change wasn't saved. Refresh before editing again.";
+      }
     }
     if (run !== epoch) return;
+    if (field === 'name') {
+      const current = rows.find(item => item.id === row.id);
+      const matches = current && filteredGuests([current], { query: get('search').value, section: get('section').value, tier: get('tier').value, branch: get('branch').value }).length;
+      if (current && !matches) {
+        for (const id of ['search', 'section', 'tier', 'branch']) get(id).value = '';
+        message += ' Filters cleared so your name draft stays visible.';
+      }
+    }
     render();
-    status(error.message, true);
-  } finally { setBusy(false); }
+    status(message, true);
+  } finally {
+    setBusy(false);
+    if (run === epoch) {
+      const card = [...get('rows').children].find(item => item.dataset.guestId === row.id);
+      const target = card ? [...card.querySelectorAll('[data-control]')].find(item => item.dataset.control === control) : null;
+      (target || get('result-count')).focus({ preventScroll: true });
+    }
+  }
+}
+
+function syncEditorParty() {
+  const people = Number(form.elements.namedItem('people').value);
+  get('edit-plus-one').checked = people === 2;
+  get('edit-plus-one').disabled = busy || people > 2;
+  get('edit-party-summary').textContent = people > 2 ? `${people} people · use the group total below` : `${people} ${people === 1 ? 'person' : 'people'} in this entry`;
 }
 
 function openEditor(row = null) {
@@ -144,7 +276,9 @@ function openEditor(row = null) {
     if (row) form.elements.namedItem(key).value = row[key];
   }
   if (!row && get('section').value) form.elements.namedItem('section').value = get('section').value;
-  get('editor-title').textContent = row ? 'A little more about this guest' : 'Add a guest';
+  get('edit-group').open = Boolean(row && row.people > 2);
+  syncEditorParty();
+  get('editor-title').textContent = row ? 'Edit guest' : 'Add a guest';
   get('editor-message').textContent = '';
   get('remove').hidden = !row;
   get('editor').showModal();
@@ -204,7 +338,7 @@ get('unlock').addEventListener('submit', async event => {
     get('login-message').textContent = error.message;
     if (store?.session) await store.lock();
   } finally {
-    busy = false;
+    setBusy(false);
     get('unlock-button').disabled = false;
   }
 });
@@ -236,6 +370,15 @@ get('add').addEventListener('click', () => openEditor());
 get('close').addEventListener('click', () => { if (!busy) get('editor').close(); });
 get('editor').addEventListener('cancel', event => { if (busy) event.preventDefault(); });
 form.addEventListener('submit', saveEditor);
+get('edit-plus-one').addEventListener('change', event => {
+  form.elements.namedItem('people').value = event.target.checked ? 2 : 1;
+  syncEditorParty();
+});
+form.elements.namedItem('people').addEventListener('input', syncEditorParty);
+form.elements.namedItem('people').addEventListener('invalid', () => {
+  get('edit-group').open = true;
+  get('editor-message').textContent = 'People must be a whole number from 1 to 20.';
+});
 get('remove').addEventListener('click', async () => {
   if (busy || !editing || !confirm('Remove this entry from the active guest list? It will no longer count toward your headcount.')) return;
   setBusy(true);
@@ -273,6 +416,7 @@ window.addEventListener('pagehide', () => {
   get('search').value = '';
   get('result-count').textContent = '';
   get('password').value = '';
+  get('save-status').textContent = '';
   get('lock').hidden = false;
 });
 window.addEventListener('pageshow', event => {

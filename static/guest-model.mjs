@@ -1,6 +1,17 @@
 export const sections = { ally: "Ally's family", will: "Will's family", friends: "Friends" };
 export const tiers = { "": "Unassigned", A: "A · Must have", B: "B · Really want", C: "C · If there's room" };
 
+// Original import provenance stays independent of a guest's current list/name.
+// Never display raw source keys: they can contain names or internal identifiers.
+export function guestSource(row) {
+  const key = String(row.source_key ?? '');
+  if (key.startsWith('engagement-party-2026:')) return 'Partiful';
+  if (key.startsWith('workbook:')) return 'Original guest list';
+  if (/^aranda-markup-\d{4}-\d{2}-\d{2}:/.test(key)) return 'Aranda family list';
+  if (/^manual-will-\d{4}-\d{2}-\d{2}:/.test(key)) return 'Added in chat';
+  return key ? 'Source not recorded' : 'Added here';
+}
+
 export function validateGuest(values) {
   const out = {};
   for (const [key, max] of Object.entries({ name: 160, relationship: 240, branch: 160, notes: 2000 })) {
