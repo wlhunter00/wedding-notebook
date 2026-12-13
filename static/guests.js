@@ -1,4 +1,4 @@
-import { sections, tiers, validateGuest, filteredGuests, headcounts } from './guest-model.mjs';
+import { sections, tiers, guestSource, validateGuest, filteredGuests, headcounts } from './guest-model.mjs';
 import { GuestStore } from './guest-api.mjs';
 
 const get = id => document.getElementById(`guest-${id}`);
@@ -77,7 +77,15 @@ function renderRows() {
     const card = node('article', undefined, 'guest-row');
     card.dataset.guestId = row.id;
     const person = node('div', undefined, 'guest-person');
-    person.append(node('strong', row.name), node('small', [sections[row.section], row.relationship, row.branch].filter(Boolean).join(' · ')));
+    const name = node('button', undefined, 'guest-name-button');
+    name.type = 'button';
+    name.dataset.control = 'name';
+    name.setAttribute('aria-label', `Edit name for ${row.name}`);
+    name.append(node('strong', row.name), node('span', 'Edit name', 'guest-rename-hint'));
+    name.addEventListener('click', () => editName(row, name));
+    const source = node('span', guestSource(row), 'guest-source');
+    source.title = `Original source: ${guestSource(row)}`;
+    person.append(name, node('small', [sections[row.section], row.relationship, row.branch].filter(Boolean).join(' · ')), source);
     if (row.notes) {
       const notes = node('details', undefined, 'guest-notes');
       notes.append(node('summary', 'Notes'), node('p', row.notes, 'guest-note'));
@@ -138,6 +146,51 @@ function renderRows() {
 
 function render() { renderBranches(); renderRows(); renderTotals(); }
 
+function editName(row, button, draft = row.name) {
+  if (busy) return;
+  const active = get('rows').querySelector('.guest-name-edit input');
+  if (active) { active.focus(); return; }
+  const editor = node('form', undefined, 'guest-name-edit');
+  editor.method = 'post';
+  const label = node('label', 'First and last name');
+  const input = node('input');
+  input.value = draft;
+  input.required = true;
+  input.maxLength = 160;
+  input.autocomplete = 'off';
+  input.addEventListener('input', () => input.setCustomValidity(''));
+  label.append(input);
+  const actions = node('div', undefined, 'guest-name-actions');
+  const save = node('button', 'Save name', 'primary');
+  save.type = 'submit';
+  const cancel = node('button', 'Cancel');
+  cancel.type = 'button';
+  const close = () => { editor.replaceWith(button); button.focus(); };
+  cancel.addEventListener('click', close);
+  input.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); close(); } });
+  actions.append(save, cancel);
+  editor.append(label, node('small', `Current name: ${row.name}`), actions);
+  editor.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (busy) return;
+    let name;
+    try { name = validateGuest({ ...row, name: input.value }).name; }
+    catch (error) { input.setCustomValidity(error.message); input.reportValidity(); return; }
+    if (name === row.name) { close(); return; }
+    const run = epoch;
+    const saved = await saveQuickChange(row, { name }, 'name');
+    if (!saved && run === epoch) {
+      const current = rows.find(item => item.id === row.id);
+      const card = [...get('rows').children].find(item => item.dataset.guestId === row.id);
+      const target = card?.querySelector('[data-control="name"]');
+      if (current && target) editName(current, target, name);
+    }
+  });
+  button.replaceWith(editor);
+  input.focus();
+  input.setSelectionRange(input.value.length, input.value.length);
+}
+
 async function refresh() {
   if (busy || !store?.session) return;
   setBusy(true);
@@ -156,14 +209,16 @@ async function refresh() {
 async function saveQuickChange(row, changes, control) {
   if (busy) return;
   setBusy(true);
-  status(Object.hasOwn(changes, 'tier') ? 'Saving priority…' : 'Saving plus-one…');
+  const field = Object.hasOwn(changes, 'name') ? 'name' : Object.hasOwn(changes, 'tier') ? 'priority' : 'plus-one';
+  status(`Saving ${field}…`);
   const run = epoch;
   try {
     const saved = await store.save(row, changes);
     if (run !== epoch) return;
     rows = rows.map(item => item.id === saved.id ? saved : item);
     render();
-    status(Object.hasOwn(changes, 'tier') ? `Saved · ${row.name} · ${tiers[saved.tier]}` : `Saved · ${row.name} · ${saved.people === 2 ? 'plus-one included' : 'no plus-one'}`);
+    status(field === 'name' ? `Saved name · ${saved.name}` : field === 'priority' ? `Saved · ${row.name} · ${tiers[saved.tier]}` : `Saved · ${row.name} · ${saved.people === 2 ? 'plus-one included' : 'no plus-one'}`);
+    return saved;
   } catch (error) {
     if (run !== epoch) return;
     let message = error.message;

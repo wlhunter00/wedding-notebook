@@ -36,6 +36,12 @@
 .guest-person { min-width:0; overflow-wrap:anywhere; }
 .guest-person strong { display:block; font-weight:600; font-size:16px; line-height:1.4; }
 .guest-person small { display:block; color:var(--text-muted); font-size:11px; }
+#guest-app .guest-name-button { display:block; width:100%; min-height:44px; padding:0 0 5px; border:0; background:transparent; text-align:left; overflow-wrap:anywhere; }
+.guest-rename-hint { color:var(--accent); font-size:11px; text-decoration:underline; text-underline-offset:3px; }
+.guest-name-edit { display:grid; gap:7px; margin-bottom:8px; }
+.guest-name-actions { display:flex; flex-wrap:wrap; gap:6px; }
+#guest-app .guest-name-actions button { padding-inline:10px; font-size:12px; }
+.guest-source { display:inline-block; max-width:100%; padding:3px 7px; margin-top:7px; border:1px solid var(--border); border-radius:4px; color:var(--text-muted); background:var(--soft); font-size:10px; line-height:1.5; }
 .guest-person .guest-note { margin:6px 0 0; font-size:12px; white-space:pre-wrap; }
 #guest-app .guest-notes { margin:5px 0 0; font-size:12px; }
 .guest-notes summary { min-height:36px; padding:6px 0; color:var(--text-muted); cursor:pointer; }
