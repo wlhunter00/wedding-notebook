@@ -302,6 +302,10 @@ get('edit-plus-one').addEventListener('change', event => {
   syncEditorParty();
 });
 form.elements.namedItem('people').addEventListener('input', syncEditorParty);
+form.elements.namedItem('people').addEventListener('invalid', () => {
+  get('edit-group').open = true;
+  get('editor-message').textContent = 'People must be a whole number from 1 to 20.';
+});
 get('remove').addEventListener('click', async () => {
   if (busy || !editing || !confirm('Remove this entry from the active guest list? It will no longer count toward your headcount.')) return;
   setBusy(true);
