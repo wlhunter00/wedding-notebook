@@ -74,6 +74,33 @@ test('stale row revisions never report a successful save', async () => {
   assert.match(savedURL, /id=eq.sample-id&version=eq.3$/);
 });
 
+test('plus-one and priority edits preserve each other and reject another screen’s stale version', async () => {
+  let shared = guest({ tier: 'B', notes: 'Attendance note must stay independent of priority.' });
+  const store = new GuestStore(config, async (url, options) => {
+    const target = new URL(url);
+    assert.equal(options.method, 'PATCH');
+    assert.equal(target.searchParams.get('id'), `eq.${shared.id}`);
+    if (target.searchParams.get('version') !== `eq.${shared.version}`) return Response.json([]);
+    shared = { ...shared, ...JSON.parse(options.body), version: shared.version + 1 };
+    return Response.json([shared]);
+  });
+  store.session = { access_token: 'short-lived' };
+  const stale = { ...shared };
+  let current = await store.save(shared, { people: 2 });
+  assert.equal(current.tier, 'B');
+  assert.equal(headcounts([current], 100, 2).scenarios[3].invited, 4);
+  current = await store.save(current, { tier: 'A' });
+  assert.equal(current.people, 2);
+  assert.equal(headcounts([current]).counts.A.people, 2);
+  await assert.rejects(store.save(stale, { people: 1 }), error => error.conflict === true);
+  assert.equal(shared.people, 2);
+  assert.equal(shared.tier, 'A');
+  current = await store.save(current, { people: 1 });
+  assert.equal(current.tier, 'A');
+  assert.equal(current.notes, stale.notes);
+  assert.equal(headcounts([current], 100, 2).scenarios[3].invited, 3);
+});
+
 test('network failures and wrong passwords are explicit, not successful local-only saves', async () => {
   const store = new GuestStore(config, async () => { throw new Error('offline'); });
   store.session = { access_token: 'short-lived' };

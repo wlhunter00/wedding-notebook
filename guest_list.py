@@ -62,17 +62,19 @@ BODY = '''
     <details class="guest-guide">
       <summary>A quick way to work through it</summary>
       <p>Start with everyone you might invite; don't worry about tiers yet. Agree on <strong>A · Must have</strong> together, then use <strong>B · Really want</strong> and <strong>C · If there's room</strong> to explore your options. Blank tiers stay unassigned.</p>
-      <p>Use one row per person, or set People to 2 for a guest with an unnamed plus-one. Name a plus-one on a separate row only after reducing the original row to 1. The two of you are counted separately in the headcount planner.</p>
+      <p>Tap <strong>Include +1</strong> beside a guest to count their partner or plus-one. Tap a priority letter to change their tier; the dash leaves it unassigned. Both save straight away. If you add their partner as a separate guest, turn off +1 here so they aren't counted twice.</p>
+      <p>Use <strong>Edit details</strong> for names, family, notes or a group of more than two people. The two of you are counted separately in the headcount planner.</p>
       <p>Changes save to the same private list for both of you. Refresh to see the latest changes from the other person. If you both edit the same entry, you'll be asked to review it instead of overwriting each other.</p>
     </details>
-    <div class="guest-list-heading"><h2>The people</h2><button class="primary" id="guest-add" type="button">Add a guest</button></div>
+    <div class="guest-list-heading"><div><p class="eyebrow">Your shared list</p><h2>The people</h2></div><button class="primary" id="guest-add" type="button">+ Add a guest</button></div>
+    <p class="guest-edit-hint">Tap a tier or check a plus-one to save it. <strong>A</strong> Must have · <strong>B</strong> Really want · <strong>C</strong> If there's room. Priorities aren't RSVPs or attendance predictions.</p>
     <div class="guest-filters">
       <label>Search names, relationships or notes<input id="guest-search" type="search" placeholder="Find someone…" autocomplete="off"></label>
       <label>List<select id="guest-section"><option value="">Everyone</option><option value="ally">Ally's family</option><option value="will">Will's family</option><option value="friends">Friends</option></select></label>
       <label>Priority<select id="guest-tier"><option value="">All priorities</option><option value="unassigned">Unassigned</option><option value="A">A · Must have</option><option value="B">B · Really want</option><option value="C">C · If there's room</option></select></label>
       <label>Branch / group<select id="guest-branch"><option value="">All branches / groups</option></select></label>
     </div>
-    <p id="guest-result-count" class="guest-caption" role="status"></p>
+    <p id="guest-result-count" class="guest-caption" role="status" tabindex="-1"></p>
     <div id="guest-rows" class="guest-rows"></div>
     <section class="guest-planner" aria-labelledby="guest-planner-title">
       <p class="eyebrow">Make room for your people</p><h2 id="guest-planner-title">Try a headcount</h2>
@@ -92,7 +94,9 @@ BODY = '''
     <form id="guest-edit-form" method="post">
       <div class="guest-editor-heading"><h2 id="guest-editor-title">Add a guest</h2><button type="button" id="guest-close" aria-label="Close guest editor">×</button></div>
       <label>Name<input name="name" required maxlength="160" autocomplete="off"></label>
-      <div class="guest-edit-pair"><label>List<select name="section"><option value="ally">Ally's family</option><option value="will">Will's family</option><option value="friends">Friends</option></select></label><label>People<input name="people" type="number" min="1" max="20" step="1" value="1" required></label></div>
+      <label>List<select name="section"><option value="ally">Ally's family</option><option value="will">Will's family</option><option value="friends">Friends</option></select></label>
+      <label class="guest-companion guest-editor-companion"><input id="guest-edit-plus-one" type="checkbox"><span>Include a partner / plus-one<small id="guest-edit-party-summary">1 person in this entry</small></span></label>
+      <details id="guest-edit-group" class="guest-group-editor"><summary>More than two people?</summary><label>People in this entry<input name="people" type="number" min="1" max="20" step="1" value="1" required></label><p class="guest-caption">For a household or group. Each person counts once; don't add the same people on separate rows.</p></details>
       <label>Priority<select name="tier"><option value="">Unassigned</option><option value="A">A · Must have</option><option value="B">B · Really want</option><option value="C">C · If there's room</option></select></label>
       <label>Relationship / whose friend<input name="relationship" maxlength="240" autocomplete="off"></label>
       <label>Family branch / friend group<input name="branch" maxlength="160" autocomplete="off"></label>
