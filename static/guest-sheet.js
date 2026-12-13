@@ -129,7 +129,7 @@ function cellKeys(event, id, key) {
 }
 function paste(event, id, key) {
   const text = event.clipboardData?.getData('text/plain');
-  if (busy || !text || (!text.includes('\t') && (!text.includes('\n') || key === 'notes'))) return;
+  if (busy || !text || (!text.includes('\t') && !text.includes('\n'))) return;
   event.preventDefault();
   try {
     model.paste(visibleIds, visibleIds.indexOf(id), columns.findIndex(column => column.key === key), parseTSV(text));

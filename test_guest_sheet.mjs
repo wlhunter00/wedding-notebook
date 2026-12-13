@@ -42,6 +42,16 @@ test('paste follows the current visible order and keeps separate same-named peop
   assert.equal(sheet.pending().length, 2);
 });
 
+test('a pasted single Notes column assigns each unquoted line to its own guest', () => {
+  const sheet = new GuestSheet([guest('one'), guest('two')]);
+  sheet.paste(['one', 'two'], 0, 6, parseTSV('First guest note\r\nSecond guest note\r\n'));
+  assert.equal(sheet.row('one').notes, 'First guest note');
+  assert.equal(sheet.row('two').notes, 'Second guest note');
+  sheet.paste(['one', 'two'], 0, 6, parseTSV('"One guest\nwith two lines"'));
+  assert.equal(sheet.row('one').notes, 'One guest\nwith two lines');
+  assert.equal(sheet.row('two').notes, 'Second guest note');
+});
+
 test('invalid, overflowing and source-overwriting paste leaves every draft unchanged', () => {
   const sheet = new GuestSheet([guest('one'), guest('two')]);
   sheet.edit('one', 'notes', 'Existing draft');
