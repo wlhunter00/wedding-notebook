@@ -61,6 +61,8 @@ class GuestListTest(unittest.TestCase):
             doc = BeautifulSoup((ROOT / base / 'guests/sheet/index.html').read_text(), 'html.parser')
             self.assertIsNotNone(doc.select_one('#sheet-workspace[hidden]'))
             self.assertEqual(doc.select_one('#sheet-rows').get_text(), '')
+            self.assertEqual(doc.select_one('#sheet-table').parent.get('id'), 'sheet-scroll')
+            self.assertIsNone(doc.select_one('#sheet-scroll .scroll'))
             self.assertEqual(doc.select_one('#sheet-review').get_text(), '')
             self.assertEqual(doc.select_one('#guest-password')['type'], 'password')
             self.assertIsNotNone(doc.select_one(f'script[type="module"][src="{prefix}/assets/guest-sheet.js"]'))

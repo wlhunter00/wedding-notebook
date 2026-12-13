@@ -131,6 +131,8 @@ def polish_page(doc, path):
     # Model-generated research tables need the same contained scrolling as
     # imported tables. Keep every cell and source link unchanged.
     for table in doc.select('table'):
+        if table.find_parent(id='sheet-scroll'):
+            continue  # The editor already owns both scroll axes and sticky headings.
         if table.find_parent(class_='scroll') is None:
             table.wrap(doc.new_tag('div', attrs={
                 'class': 'scroll', 'tabindex': '0',
