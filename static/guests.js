@@ -176,7 +176,7 @@ function editName(row, button, draft = row.name) {
     button.focus();
   };
   cancel.addEventListener('click', close);
-  input.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); close(); } });
+  editor.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); close(); } });
   actions.append(save, cancel);
   editor.append(label, node('small', `Current name: ${row.name}`), node('small', 'Save or cancel this name before making other changes.'), actions);
   editor.addEventListener('submit', async event => {
