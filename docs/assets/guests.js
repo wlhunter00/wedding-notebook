@@ -18,7 +18,11 @@ function node(tag, text, className) {
 
 function setBusy(value) {
   busy = value;
-  for (const el of document.querySelectorAll('#guest-workspace button, #guest-workspace .guest-row input, #guest-editor button, #guest-editor input, #guest-editor select, #guest-editor textarea')) el.disabled = value;
+  const nameEditor = get('rows').querySelector('.guest-name-edit');
+  for (const el of document.querySelectorAll('#guest-workspace button, #guest-workspace .guest-row input, #guest-editor button, #guest-editor input, #guest-editor select, #guest-editor textarea')) {
+    el.disabled = value || Boolean(nameEditor && !nameEditor.contains(el) && el.id !== 'guest-logout');
+  }
+  for (const id of ['search', 'section', 'tier', 'branch']) get(id).disabled = value || Boolean(nameEditor);
   if (!value) syncEditorParty();
 }
 
@@ -165,11 +169,16 @@ function editName(row, button, draft = row.name) {
   save.type = 'submit';
   const cancel = node('button', 'Cancel');
   cancel.type = 'button';
-  const close = () => { editor.replaceWith(button); button.focus(); };
+  const close = () => {
+    if (busy) return;
+    editor.replaceWith(button);
+    setBusy(false);
+    button.focus();
+  };
   cancel.addEventListener('click', close);
-  input.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); close(); } });
+  editor.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); close(); } });
   actions.append(save, cancel);
-  editor.append(label, node('small', `Current name: ${row.name}`), actions);
+  editor.append(label, node('small', `Current name: ${row.name}`), node('small', 'Save or cancel this name before making other changes.'), actions);
   editor.addEventListener('submit', async event => {
     event.preventDefault();
     if (busy) return;
@@ -187,6 +196,7 @@ function editName(row, button, draft = row.name) {
     }
   });
   button.replaceWith(editor);
+  setBusy(false);
   input.focus();
   input.setSelectionRange(input.value.length, input.value.length);
 }
@@ -231,6 +241,14 @@ async function saveQuickChange(row, changes, control) {
       }
     }
     if (run !== epoch) return;
+    if (field === 'name') {
+      const current = rows.find(item => item.id === row.id);
+      const matches = current && filteredGuests([current], { query: get('search').value, section: get('section').value, tier: get('tier').value, branch: get('branch').value }).length;
+      if (current && !matches) {
+        for (const id of ['search', 'section', 'tier', 'branch']) get(id).value = '';
+        message += ' Filters cleared so your name draft stays visible.';
+      }
+    }
     render();
     status(message, true);
   } finally {
