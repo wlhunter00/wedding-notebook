@@ -45,6 +45,10 @@ class GuestListTest(unittest.TestCase):
         for form in doc.select('#guest-app form'):
             self.assertEqual(form.get('method'), 'post')
         self.assertIsNotNone(doc.select_one('nav a[href="/guests/"][aria-current]'))
+        for name in ('first_name', 'last_name', 'is_child'):
+            self.assertIsNotNone(doc.select_one(f'#guest-editor [name="{name}"]'))
+        for select in ('#guest-section', '#guest-editor select[name="section"]'):
+            self.assertEqual(doc.select_one(f'{select} option[value="will_family_friends"]').text, 'Will family friends')
 
     def test_workbook_is_never_a_public_build_input(self):
         self.assertNotIn('import_guests', (ROOT / 'build.py').read_text())
@@ -70,6 +74,7 @@ class GuestListTest(unittest.TestCase):
             self.assertEqual(doc.select_one('meta[name="robots"]')['content'], 'noindex,nofollow')
             self.assertIn("form-action 'none'", doc.select_one('meta[http-equiv="Content-Security-Policy"]')['content'])
             self.assertEqual(doc.select_one('#guest-unlock')['method'], 'post')
+            self.assertEqual(doc.select_one('#sheet-section option[value="will_family_friends"]').text, 'Will family friends')
         for name in ['guest-sheet.js', 'guest-sheet-model.mjs']:
             code = (ROOT / 'static' / name).read_text()
             for forbidden in ['localStorage', 'sessionStorage', 'innerHTML']:

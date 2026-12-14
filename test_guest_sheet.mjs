@@ -7,10 +7,10 @@ const guest = (id, overrides = {}) => ({ id, version: 1, name: `Example ${id}`, 
 
 test('staging multiple fields does not change saved headcounts or import metadata', () => {
   const sheet = new GuestSheet([guest('one', { notes: 'Keep this note.' })]);
-  sheet.edit('one', 'name', 'Example Lastname'); sheet.edit('one', 'people', '2'); sheet.edit('one', 'tier', 'B');
+  sheet.edit('one', 'first_name', 'Example'); sheet.edit('one', 'last_name', 'Lastname'); sheet.edit('one', 'people', '2'); sheet.edit('one', 'tier', 'B');
   assert.equal(headcounts(sheet.savedRows()).total, 1);
   const [write] = sheet.prepare();
-  assert.deepEqual(write.changes, { name: 'Example Lastname', people: 2, tier: 'B' });
+  assert.deepEqual(write.changes, { first_name: 'Example', last_name: 'Lastname', name: 'Example Lastname', people: 2, tier: 'B' });
   assert.equal(write.base.version, 1);
   assert.equal(sheet.row('one').source_key, 'workbook:example:one');
   assert.equal(sheet.row('one').notes, 'Keep this note.');
@@ -21,9 +21,9 @@ test('staging multiple fields does not change saved headcounts or import metadat
 test('only known editable fields can be staged; group counts survive unrelated edits', () => {
   const sheet = new GuestSheet([guest('group', { people: 9 })]);
   for (const field of ['source_key', 'id', 'version', 'owner_id', 'archived']) assert.throws(() => sheet.edit('group', field, 'unsafe'), /read-only/);
-  sheet.edit('group', 'name', 'Example household');
+  sheet.edit('group', 'first_name', 'Example household');
   assert.equal(sheet.row('group').people, 9);
-  assert.deepEqual(sheet.prepare()[0].changes, { name: 'Example household' });
+  assert.deepEqual(sheet.prepare()[0].changes, { first_name: 'Example household', last_name: null, name: 'Example household' });
 });
 
 test('saving an edited field does not normalize untouched imported text', () => {
@@ -35,8 +35,8 @@ test('saving an edited field does not normalize untouched imported text', () => 
   sheet.resolve('one', true);
   assert.deepEqual(sheet.prepare()[0].changes, { tier: 'B' });
   assert.equal(sheet.row('one').notes, '\n Updated elsewhere. \n');
-  sheet.edit('one', 'name', '  Example Lastname  ');
-  assert.deepEqual(sheet.prepare()[0].changes, { name: 'Example Lastname', tier: 'B' });
+  sheet.edit('one', 'first_name', '  Example Lastname  ');
+  assert.deepEqual(sheet.prepare()[0].changes, { first_name: 'Example Lastname', last_name: null, name: 'Example Lastname', tier: 'B' });
 });
 
 test('quoted TSV preserves multiline notes, literal tabs and quotes', () => {
@@ -48,19 +48,20 @@ test('quoted TSV preserves multiline notes, literal tabs and quotes', () => {
 
 test('paste follows the current visible order and keeps separate same-named people', () => {
   const sheet = new GuestSheet([guest('one'), guest('two'), guest('three')]);
-  sheet.paste(['three', 'one'], 0, 0, parseTSV("Example Lastname\tWill's family\t2\tB\nExample Lastname\tally\t4\tUnassigned"));
-  assert.equal(sheet.row('three').section, 'will'); assert.equal(sheet.row('three').people, 2);
+  sheet.paste(['three', 'one'], 0, 0, parseTSV("Example\tLastname\tY\tWill family friends\t2\tB\nExample\tLastname\tN\tally\t4\tUnassigned"));
+  assert.equal(sheet.row('three').section, 'will_family_friends'); assert.equal(sheet.row('three').people, 2);
   assert.equal(sheet.row('one').section, 'ally'); assert.equal(sheet.row('one').people, 4);
+  assert.equal(sheet.row('three').is_child, true); assert.equal(sheet.row('one').is_child, false);
   assert.equal(sheet.row('two').people, 1); assert.equal(sheet.entries.size, 3);
   assert.equal(sheet.pending().length, 2);
 });
 
 test('a pasted single Notes column assigns each unquoted line to its own guest', () => {
   const sheet = new GuestSheet([guest('one'), guest('two')]);
-  sheet.paste(['one', 'two'], 0, 6, parseTSV('First guest note\r\nSecond guest note\r\n'));
+  sheet.paste(['one', 'two'], 0, 8, parseTSV('First guest note\r\nSecond guest note\r\n'));
   assert.equal(sheet.row('one').notes, 'First guest note');
   assert.equal(sheet.row('two').notes, 'Second guest note');
-  sheet.paste(['one', 'two'], 0, 6, parseTSV('"One guest\nwith two lines"'));
+  sheet.paste(['one', 'two'], 0, 8, parseTSV('"One guest\nwith two lines"'));
   assert.equal(sheet.row('one').notes, 'One guest\nwith two lines');
   assert.equal(sheet.row('two').notes, 'Second guest note');
 });
@@ -70,22 +71,23 @@ test('invalid, overflowing and source-overwriting paste leaves every draft uncha
   sheet.edit('one', 'notes', 'Existing draft');
   const before = JSON.stringify(sheet.rows());
   for (const matrix of [parseTSV('2\tA\n0\tB'), parseTSV('2\tA\n1.5\tB'), parseTSV('2\tA\n3\tD')]) {
-    assert.throws(() => sheet.paste(['one', 'two'], 0, 2, matrix));
+    assert.throws(() => sheet.paste(['one', 'two'], 0, 4, matrix));
     assert.equal(JSON.stringify(sheet.rows()), before);
   }
-  assert.throws(() => sheet.paste(['one'], 0, 2, [['2'], ['2']]), /visible rows/);
-  assert.throws(() => sheet.paste(['one'], 0, 6, [['note', 'raw-key']]), /read-only/);
+  assert.throws(() => sheet.paste(['one'], 0, 4, [['2'], ['2']]), /visible rows/);
+  assert.throws(() => sheet.paste(['one'], 0, 8, [['note', 'raw-key']]), /read-only/);
+  assert.throws(() => sheet.paste(['one', 'two'], 0, 2, [['Y'], ['maybe']]), /Child/);
   assert.equal(JSON.stringify(sheet.rows()), before);
 });
 
 test('all drafts validate before a save plan is returned', () => {
   const sheet = new GuestSheet([guest('one'), guest('two')]);
-  sheet.edit('one', 'people', 2); sheet.edit('two', 'name', ' ');
+  sheet.edit('one', 'people', 2); sheet.edit('two', 'first_name', ' ');
   assert.throws(() => sheet.prepare(), /name/);
   assert.equal(sheet.pending().length, 2);
   assert.equal(headcounts(sheet.savedRows()).total, 2);
   for (const count of ['', '0', '21', '1.5']) {
-    sheet.edit('two', 'name', 'Example Valid'); sheet.edit('two', 'people', count);
+    sheet.edit('two', 'first_name', 'Example Valid'); sheet.edit('two', 'people', count);
     assert.throws(() => sheet.prepare(), /whole number/);
   }
 });
@@ -96,7 +98,7 @@ test('a conflict cannot silently rebase a draft, and keeping edits changes only 
   const latest = guest('one', { version: 3, name: 'Example Sharedlastname', people: 4, notes: 'A newer shared note.', tier: 'C' });
   sheet.conflict('one', latest);
   assert.throws(() => sheet.prepare(), /Review/);
-  assert.throws(() => sheet.edit('one', 'name', 'Discarded'), /Review/);
+  assert.throws(() => sheet.edit('one', 'first_name', 'Discarded'), /Review/);
   assert.equal(sheet.row('one').tier, 'B');
   sheet.resolve('one', true);
   const [write] = sheet.prepare();
@@ -125,11 +127,20 @@ test('partial save success clears only accepted rows; Escape and discard restore
 test('new-row saves reuse one UUID and do not add a second row after acceptance', () => {
   const sheet = new GuestSheet([guest('one')]);
   sheet.add('ec0c77bf-4267-4a80-9bec-3bcfe7b1ec84');
-  const id = [...sheet.entries.keys()][1]; sheet.edit(id, 'name', 'Example Newguest');
+  const id = [...sheet.entries.keys()][1]; sheet.edit(id, 'first_name', 'Example Newguest');
   const [first] = sheet.prepare(), [retry] = sheet.prepare();
   assert.equal(first.base, null); assert.equal(first.changes.id, retry.changes.id);
   assert.equal(Object.hasOwn(first.changes, 'source_key'), false);
   sheet.accept(id, { ...first.changes, version: 1, source_key: null });
   assert.equal(sheet.entries.size, 2); assert.equal(sheet.pending().length, 0);
   sheet.add('unused'); sheet.discard(); assert.equal(sheet.entries.size, 2);
+});
+
+test('adding a last name preserves the unsplit legacy name and child can be cleared', () => {
+  const sheet = new GuestSheet([guest('one', { name: 'Example legacy', is_child: false })]);
+  sheet.edit('one', 'last_name', 'New');
+  sheet.edit('one', 'is_child', '');
+  assert.equal(sheet.row('one').name, 'Example legacy New');
+  assert.equal(sheet.savedRows()[0].name, 'Example legacy');
+  assert.deepEqual(sheet.prepare()[0].changes, { first_name: 'Example legacy', last_name: 'New', name: 'Example legacy New', is_child: null });
 });

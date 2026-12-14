@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { headcounts, filteredGuests, guestSource, validateGuest } from './static/guest-model.mjs';
+import { headcounts, filteredGuests, guestNameParts, guestSource, validateGuest } from './static/guest-model.mjs';
 import { GuestStore } from './static/guest-api.mjs';
 
 const config = { url: 'https://example-project.supabase.co', key: 'public-test-key', login: 'planner@example.test' };
@@ -29,6 +29,23 @@ test('invalid or empty guest records cannot be saved', () => {
   assert.equal(validateGuest(guest({ name: '  Example Person  ', people: '2' })).people, 2);
   for (const values of [{ name: '' }, { people: 0 }, { people: 1.5 }, { people: 21 }, { tier: 'D' }, { section: 'unknown' }, { notes: 'x'.repeat(2001) }]) assert.throws(() => validateGuest(guest(values)));
   assert.throws(() => headcounts([], 101));
+});
+
+test('split names and three child states support headcounts by people, not rows', () => {
+  const fields = guest({ first_name: ' Example ', last_name: ' Compound Last ', is_child: 'Y', people: 2, section: 'will_family_friends' });
+  const row = validateGuest(fields);
+  assert.equal(row.name, 'Example Compound Last');
+  assert.deepEqual(guestNameParts(row), { first_name: 'Example', last_name: 'Compound Last' });
+  assert.deepEqual(guestNameParts(guest()), { first_name: 'Example Person', last_name: '' });
+  assert.equal(row.is_child, true);
+  const no = validateGuest({ ...fields, first_name: '', is_child: 'N', people: 3 });
+  assert.equal(no.is_child, false);
+  const unset = validateGuest({ ...fields, is_child: '', people: 4 });
+  assert.equal(unset.is_child, null);
+  assert.throws(() => validateGuest({ ...fields, first_name: ' ', last_name: ' ' }), /name/);
+  assert.throws(() => validateGuest({ ...fields, is_child: 'unknown' }), /Child/);
+  const summary = headcounts(filteredGuests([row, no, unset, { ...row, archived: true }], { section: 'will_family_friends' }));
+  assert.deepEqual([summary.total, summary.adults, summary.children, summary.childUnset], [9, 7, 2, 1]);
 });
 
 test('source tags preserve original provenance after name and section edits, without displaying raw identifiers', () => {

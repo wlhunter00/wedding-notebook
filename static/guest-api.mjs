@@ -48,7 +48,7 @@ export class GuestStore {
   async load() {
     const rows = [];
     for (let offset = 0; ; offset += 500) {
-      const batch = await this.request(`/rest/v1/guests?select=id,source_key,section,name,people,tier,relationship,branch,notes,version,archived&archived=eq.false&order=created_at.asc,id.asc&limit=500&offset=${offset}`);
+      const batch = await this.request(`/rest/v1/guests?select=id,source_key,section,name,first_name,last_name,is_child,people,tier,relationship,branch,notes,version,archived&archived=eq.false&order=created_at.asc,id.asc&limit=500&offset=${offset}`);
       if (!Array.isArray(batch)) throw new Error("Couldn't read the shared list.");
       rows.push(...batch);
       if (batch.length < 500) return rows;
