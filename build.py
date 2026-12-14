@@ -238,7 +238,7 @@ pages['/']['body'].insert(0, BeautifulSoup('''<nav class="home-guest-actions" ar
 <a class="primary" href="/guests/sheet/">Guest spreadsheet</a>
 <small>Private · same guest-list password</small>
 </nav>''', 'html.parser'))
-pages['/']['body'].append(BeautifulSoup('<section class="home-section"><h2>Find your planning team</h2><div class="card-grid">' + card('/planners/', 'Wedding planners', 'Five Rome planners, with villa experience, published starting fees and source links.', 'Planning together') + '</div></section>', 'html.parser'))
+pages['/']['body'].append(BeautifulSoup('<section class="home-section"><h2>Find your planning team</h2><div class="card-grid">' + card('/planners/', 'Wedding planners', 'Ranked Rome shortlist and a source-linked scorecard for villa experience, reviews and fees.', 'Planning together') + '</div></section>', 'html.parser'))
 pages['/shortlist/destinations/rome/']['body'].insert(0, BeautifulSoup('<aside class="quiet-note"><strong>Build the Rome team:</strong> <a href="/planners/">Compare wedding planners →</a> Villa experience, fees and work with American couples.</aside>', 'html.parser'))
 pages['/research/curated/napa/']['body'].insert(0, BeautifulSoup('<aside class="notice"><strong>Current-name and pricing correction:</strong> <a href="/shortlist/venues/tre-posti/">Brindare Estate</a> is the current name of the venue this original report calls Tre Posti. <a href="/venues/brindare-estate/">Read the current official seasonal packet and updated model →</a> The historical wording, estimates and source URLs below are retained unchanged; they are not the latest published rate card.</aside>', 'html.parser'))
 ranking_locations = {key: {'title': title, 'region': region} for key, title, region, _ in legacy_locations}

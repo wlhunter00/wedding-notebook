@@ -115,6 +115,21 @@ if not source_links.issubset(library_links): errors.append('Original source cita
 
 # Newly supplied venue research must retain every figure, table, and source.
 markdown=mistune.create_markdown(escape=False, plugins=['table','strikethrough','url'])
+planner_page=docs.get('/planners/')
+if planner_page is None:
+    errors.append('Missing Rome planner page')
+else:
+    planner_source=BeautifulSoup(markdown((ROOT/'content/rome-planners.md').read_text()), 'html.parser')
+    scorecard=planner_page.select_one('.page-content .scroll table')
+    if scorecard is None or texts(scorecard)!=texts(planner_source.table):
+        errors.append('Rome planner scorecard missing or changed')
+    else:
+        for actual, expected in zip(scorecard.select('td'), planner_source.table.select('td')):
+            if [a['href'] for a in actual.select('a[href]')]!=[a['href'] for a in expected.select('a[href]')]:
+                errors.append('Rome planner scorecard citation changed')
+    if 'Draft inquiry' in planner_page.get_text():
+        errors.append('Private inquiry draft published on Rome planner page')
+
 for filename, path in [('foundry-research.md','/venues/the-foundry/'),('tavern-on-the-green.md','/venues/tavern-on-the-green/'),('gather-greene.md','/venues/gather-greene/'),('catskills-venues.md','/research/curated/catskills/')]:
     if not docs[path].select_one('.related a[href="/research/"]'):
         errors.append(f'Original venue related-navigation missing: {path}')
