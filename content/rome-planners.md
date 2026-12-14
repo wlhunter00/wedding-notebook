@@ -1,81 +1,69 @@
-<aside class="notice"><strong>Start with Stefania Zen, The Wedding Issue and Dolce Vita Weddings.</strong> This shortlist focuses on Rome villa experience, working with American couples, and fees that are not at the very top of the luxury market. Nobody has been contacted or booked.</aside>
+<aside class="notice"><strong>Start with Stefania Zen, The Wedding Issue and Dolce Vita Weddings.</strong> Use the scorecard to compare evidence and request matched quotes only after approval.</aside>
 
-Research checked December 12, 2026. These are published starting points and planning estimates, not quotes for a particular date or guest count. Euros and U.S. dollars are shown as published, without conversion. Confirm scope, VAT, staffing, travel and any minimum wedding budget before comparing fees.
+For the [Rome villa shortlist](/shortlist/destinations/rome/), including front-runner Aurelia, Miani and Torcrescenza.
 
-## Rome at a glance
+## Ranked shortlist
 
-For [Villa Aurelia and the Rome villa shortlist](/shortlist/destinations/rome/), including Villa Miani and Castello di Torcrescenza. The linked evidence below supports work at Aurelia or Miani; **prior work at Torcrescenza still needs confirmation**.
+1. **Stefania Zen** — Best first call: both lead villas, a documented 200-guest Miani wedding and planning from €4,000. Get independent references and an itemized quote; the published typical range stops at 150.
+2. **The Wedding Issue** — Best benchmark quote: Aurelia, U.S. clients, 31 WeddingWire reviews at 5.0 and full planning from $4,800. Ask for a comparable 150–200-person villa reference.
+3. **Dolce Vita Weddings** — Owner-led Aurelia alternative with U.S. clients and reported 200-person experience. The fee and the venue for that large wedding are unproven.
+4. **Blanc Weddings** — Best like-for-like Aurelia case: 164 guests and a U.S. couple. The directory lists $9,000 but does not say what it includes; check what the Florence-based team charges for Rome.
+5. **Nicole Sparvieri** — New York couple at Aurelia and a Miani wedding with more than 150 guests. The €500 listing is not a full-planning quote; exact headcount and staffing need confirmation.
 
-| Planner | Published planning fee | Best reason to consider | Main thing to check |
-| --- | --- | --- | --- |
-| [Stefania Zen](https://www.stefaniazenweddings.com/) | From €4,000 | Strongest documented Miani experience; American couples at Aurelia too | Her published typical wedding-budget band stops at 150 guests |
-| [The Wedding Issue](https://www.theweddingissue.com/) | From $4,800 on WeddingWire; €3,500–€5,000 on matrimonio.com | Rome-based team, Aurelia portfolio and a New York couple's review | Different directory figures may cover different scopes |
-| [Dolce Vita Weddings](https://www.dolcevitaweddings.com/) | Not published | Owner-led planning, Aurelia experience and American reviews | Get the fee and team coverage for the proposed headcount |
-| [Lily Happens](https://lilyhappens.com/) | Full planning from $4,000 on WeddingWire | Lower published starting fee; American Aurelia case study | Smaller, newer shop: confirm staffing and scope |
-| [Denise More](https://www.denisemore.it/) | €4,500–€9,000 in a directory | New York couples at Aurelia and Miani | Directory states a €100,000+ total wedding budget minimum |
+## Scorecard
 
-## First choices
+**37 planners scored** against the same five checks. **Unproven** means the public material reviewed did not establish it. Explicit U.S. nationality or residence counts; generic “international” work does not. Ratings are from platforms outside the planner’s site, not quality guarantees. Actual attendance is stronger evidence than estimated attendance, capacity or service claims. Currency and scope are shown as published: total wedding costs are not planner fees.
 
-### 1. Stefania Zen
+| Planner | Completed Rome villa wedding | U.S. couple/client | Independent reviews | Published planner fee | Experience at 150–200 | Total-budget signal (not scored) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **1. Stefania Zen** | [Miani case; claims 100+ at Miani](https://www.stefaniazenweddings.com/a-secret-garden-wedding-at-villa-miani.html); [Aurelia](https://www.italianromewedding.com/rome-weddings/destination-wedding-at-villa-aurelia-in-rome/) | [U.S. couple at Aurelia](https://www.italianromewedding.com/rome-weddings/destination-wedding-at-villa-aurelia-in-rome/) | Unproven; [0 on Matrimonio.com](https://www.matrimonio.com/wedding-planner/stefania-zen-events-and-design--e272296) | [From €4,000](https://www.stefaniazenweddings.com/cost-of-a-wedding-in-italy.html) | [200 at Miani (Aleczander & Sophia)](https://www.stefaniazenweddings.com/blog.html) | [Typical €60–150k for 60–150 guests, not a 200-guest minimum](https://www.stefaniazenweddings.com/cost-of-a-wedding-in-italy.html) |
+| **2. The Wedding Issue** | [Aurelia gallery](https://www.weddingwire.com/biz/the-wedding-issue/5d005b4cfcf78842.html) | [Client planned from the U.S.](https://www.weddingwire.com/reviews/the-wedding-issue/5d005b4cfcf78842.html) | [5.0 (31) · WeddingWire](https://www.weddingwire.com/biz/the-wedding-issue/5d005b4cfcf78842.html); [5.0 (21) · Matrimonio.com](https://www.matrimonio.com/wedding-planner/the-wedding-issue--e237765) | [Full from $4,800](https://www.weddingwire.com/biz/the-wedding-issue/5d005b4cfcf78842.html); [€3,500–€5,000, scope unclear](https://www.matrimonio.com/wedding-planner/the-wedding-issue--e237765) | Unproven at 150–200; [client reports a separate ~400-guest wedding](https://www.theweddingissue.com/reviews-eng/) | Unproven |
+| **3. Dolce Vita Weddings** | [Aurelia case](https://www.dolcevitaweddings.com/wedding-at-villa-aurelia/) | [Washington, D.C. couple](https://www.dolcevitaweddings.com/testimonials/) | [5.0 (24) · WeddingWire (prior snapshot)](https://www.weddingwire.com/reviews/dolce-vita-weddings-rome/535563dbd19e9f37.html) | Unproven | [Planner reports a 200-guest event; venue not named](https://www.dolcevitaweddings.com/wedding-planner-rome/) | Unproven |
+| **4. Blanc Weddings** | [Aurelia case](https://blanc-weddings.com/magazine/real-weddings/wedding-rome-destination-wedding-villa-aurelia/) | [U.S. couple at Aurelia](https://blanc-weddings.com/magazine/real-weddings/wedding-rome-destination-wedding-villa-aurelia/) | [5.0 (14) · Wezoree](https://wezoree.com/it/vendors/profile/21025-planners-blanc-weddings/) | [$9,000 listed; scope unclear](https://wezoree.com/it/vendors/profile/21025-planners-blanc-weddings/) | [164 at Aurelia (Tatiana & Richard)](https://blanc-weddings.com/magazine/real-weddings/wedding-rome-destination-wedding-villa-aurelia/) | Unproven |
+| **5. Nicole Sparvieri** | [Aurelia](https://nicolesparvieri.com/en/past-weddings/chau-jhonny); [Miani](https://nicolesparvieri.com/en/past-weddings/antonella-maurizio) | [New York couple at Aurelia](https://nicolesparvieri.com/en/past-weddings/chau-jhonny) | [4.8 (26) · Exa place listing](https://exa.ai/library/place/zn5fpzlxqq9) | [From €500; full fee unproven](https://www.matrimonio.com/wedding-planner/nicole-sparvieri--e259504) | [150+ at Miani; exact count unproven](https://nicolesparvieri.com/en/past-weddings/antonella-maurizio) | Unproven |
+| Just Amore Weddings by Anna K | [Aurelia](https://justamore.net/realweddings/); [Villa Dino](https://www.arabiaweddings.com/real-weddings/a-joyful-lebanese-wedding-in-rome) | [Anglo-American couple](https://www.justamore.net/realweddings/jessica-and-nick/) | [5.0 (25) · WeddingWire](https://www.weddingwire.com/biz/just-amore-rome/775f1307f1f34e18.html) | [Full from $8,000](https://www.weddingwire.com/biz/just-amore-rome/775f1307f1f34e18.html) | [Planned for 170 at Palazzo Brancaccio; actual attendance unproven](https://www.justamore.net/realweddings/jessica-and-nick/) | Unproven |
+| Charlotte Elise Weddings and Events | [Miani case](https://charlotteelise.co.uk/portfolio_page/sofia-and-will-villa-miani-rome/) | Unproven | [5.0 (6) · 5 Star Wedding Directory](https://5starweddingdirectory.com/wedding-planners/united-kingdom/charlotte-elise-weddings-events/reviews/) | [Full usually 10–15% of total](https://charlotteelise.co.uk/wedding-services/full-wedding-planning/) | [Nearly 200 at Miani; UK-based team](https://charlotteelise.co.uk/portfolio_page/sofia-and-will-villa-miani-rome/) | Unproven |
+| Lily Happens | [Aurelia case](https://lilyhappens.com/annette-and-kyle-case-study) | [U.S. couple at Aurelia](https://lilyhappens.com/annette-and-kyle-case-study) | [5.0 (7) · WeddingWire](https://www.weddingwire.com/biz/lily-happens/0fa27aab17c82fd3.html); [5.0 (19) · Hitched](https://www.hitched.co.uk/wedding-planner/lily-happens_354357.htm) | [Full from $4,000](https://www.weddingwire.com/biz/lily-happens/0fa27aab17c82fd3.html) | Unproven | Unproven |
+| Le Rêve | [Aurelia client review](https://www.weddingwire.com/biz/le-reve-rome/43a4a39763552baf.html) | [California couple at Aurelia](https://www.weddingwire.com/biz/le-reve-rome/43a4a39763552baf.html) | [4.8 (45) · WeddingWire](https://www.weddingwire.com/biz/le-reve-rome/43a4a39763552baf.html) | [Full from $7,000](https://www.weddingwire.com/biz/le-reve-rome/43a4a39763552baf.html) | Unproven | Unproven |
+| Denise More | [Aurelia and Miani cases](https://www.denisemore.it/wedding-stories/) | [New York couples at both](https://www.denisemore.it/wedding-stories/) | [5.0 (1) · Matrimonio.com](https://www.matrimonio.com/wedding-planner/denise-more--e214061); [5.0 (15) · Wezoree](https://wezoree.com/it/vendors/profile/23754-planners-denise-more/) | [€4,500–€9,000](https://www.matrimonio.com/wedding-planner/denise-more--e214061) | Unproven | [€100k+ minimum; at/above the ceiling](https://5starweddingdirectory.com/wedding-planners/italy/denise-more/) |
+| SposiamoVi | [Aurelia photographer credit](https://www.carolinaserafini.com/story/refined-wedding-in-rome-villa-aurelia/); [Miani case](https://sposiamovi.it/portfolio_page/modern-jewish-wedding-at-villa-miani-rome/) | [U.S.-based client review](https://wezoree.com/it/vendors/profile/22113-planners-sposiamovi/) | [5.0 (52) · Wezoree](https://wezoree.com/it/vendors/profile/22113-planners-sposiamovi/) | [$20,000 listed; scope unclear](https://wezoree.com/it/vendors/profile/22113-planners-sposiamovi/) | Unproven | Unproven |
+| Dream Weddings by Francesca Resciniti | [Aurelia](https://www.francescaresciniti.com/weddings/elegant-villa-aurelia-wedding/); [Miani](https://www.francescaresciniti.com/weddings/exclusive-wedding-at-villa-miani-in-rome/) | Unproven | [5.0 (1) · 5 Star Wedding Directory](https://5starweddingdirectory.com/wedding-planners/italy/dream-weddings-by-francesca-resciniti/) | Unproven | Unproven | Unproven |
+| Anita Galafate | [Aurelia case](https://anitagalafate.it/featured_item/destination-wedding-villa-aurelia/) | [Couple from America at Aurelia](https://anitagalafate.it/featured_item/destination-wedding-villa-aurelia/) | [5.0 (38) · Google, via Aisle](https://aisle.wedding/vendors/wedding-planners/rome-italy/anita-galafate-luxury-destination-wedding-planner-rome-italy) | [From €7,000, scope unclear](https://www.matrimonio.com/wedding-planner/anita-galafate-eventi-e-wedding-planner--e45390) | Unproven | Unproven |
+| Barbara Vissani | [Miani gallery](https://www.matrimonio.com/wedding-planner/barbara-vissani--e286665) | Unproven | [4.9 (13) · Matrimonio.com](https://www.matrimonio.com/wedding-planner/barbara-vissani--e286665) | [€3,500–€10,000; full fee unproven](https://www.matrimonio.com/wedding-planner/barbara-vissani--e286665) | Unproven | Unproven |
+| Alessandra Marrone | [Aurelia gallery](https://www.matrimonio.com/wedding-planner/alessandra-marrone-wedding-planner--e177812) | Unproven | [5.0 (30) · Matrimonio.com](https://www.matrimonio.com/wedding-planner/alessandra-marrone-wedding-planner--e177812) | [From €2,000; full fee unproven](https://www.matrimonio.com/wedding-planner/alessandra-marrone-wedding-planner--e177812) | Unproven | Unproven |
+| Carlotta Cioffi Events | [Aurelia gallery](https://www.matrimonio.com/wedding-planner/carlotta-cioffi-events--e319848) | Unproven | [5.0 (3) · Matrimonio.com](https://www.matrimonio.com/wedding-planner/carlotta-cioffi-events--e319848) | [€3,500–€5,000; full fee unproven](https://www.matrimonio.com/wedding-planner/carlotta-cioffi-events--e319848) | Unproven | Unproven |
+| Monica Gobbi D’Alò (MGDA) | Unproven | Unproven | [5.0 (41) · Matrimonio.com](https://www.matrimonio.com/wedding-planner/monica-gobbi-dalo-mgda--e79800) | [From €3,500; full fee unproven](https://www.matrimonio.com/wedding-planner/monica-gobbi-dalo-mgda--e79800) | Unproven | Unproven |
+| Felici & Contenti | [Pocci wedding](http://eventi-feliciecontenti.blogspot.com/2015/04/irene-e-francesco-elegance-wedding.html) | Unproven | [5.0 (137) · Matrimonio.com](https://www.matrimonio.com/wedding-planner/felici-&-contenti--e72076) | [€3,500–€6,000; full fee unproven](https://www.matrimonio.com/wedding-planner/felici-&-contenti--e72076) | Unproven | Unproven |
+| Gold Eventi | [Villa Dino photographer credit](https://www.emotionalwedding.com/en/sonia-and-alessandro-wedding-at-piazza-navona-and-villa-dino/) | Unproven | [5.0 (13) · Matrimonio.com](https://www.matrimonio.com/wedding-planner/gold-eventi--e111394) | [From €500; full fee unproven](https://www.matrimonio.com/wedding-planner/gold-eventi--e111394) | Unproven | Unproven |
+| Diletta Alliata Events | [Torcrescenza case](https://www.dilettaalliataevents.com/giulia-e-markus-lamore-e-la-chiave-di-tutto/) | Unproven | Unproven | [From €3,000; full fee unproven](https://www.matrimonio.com/wedding-planner/diletta-alliata-events--e229196) | Unproven | Unproven |
+| Eventoile | [Torcrescenza case](https://www.eventoile.com/private-castle-wedding-in-rome-expert-rome-wedding-planner-italy-destination-weddings/) | Unproven | Unproven | Unproven | Unproven | Unproven |
+| Chechic!Weddings | [Torcrescenza editorial credit](https://www.rockmywedding.co.uk/wedding-inspiration/real-weddings/traci-jon-castello-di-torcrescenza-wedding) | Unproven | Unproven | Unproven | Unproven | Unproven |
+| Sanda Pandza Events | [Pocci case](https://www.sandapandza.events/portfolio-item/nichole-giacomo/) | Unproven | Unproven | Unproven | Unproven | Unproven |
+| Moretti Events | [Aurelia case](https://www.morettievents.com/kristina-sagar-luxury-wedding-villa-aurelia/) | Unproven | Unproven | Unproven | Unproven | Unproven |
+| Rebecca Marie Weddings | [Miani case](https://www.rebeccamarieweddings.com/portfolio-gallery/villa-miani-rome-wedding-planner) | Unproven | Unproven | Unproven | Unproven | Unproven |
+| Rebecca Rose Events | [Miani case](https://www.rebeccaroseevents.com/gallery-avery-devin-destination-wedding-in-rome-italy) | Unproven | Unproven | Unproven | Unproven | Unproven |
+| Bastonished Events | [Miani case](https://bastonishedevents.com/villa-miani-lauren-and-nate) | Unproven | Unproven | Unproven | Unproven | Unproven |
+| Wild Heart Events | [Miani case](https://wildheartevents.com/2025/10/01/villa-miani-in-rome/) | Unproven | Unproven | Unproven | [Over 200 at Miani; above target](https://wildheartevents.com/2025/10/01/villa-miani-in-rome/) | Unproven |
+| Dream Weddings Europe | [Miani case](https://www.dreamweddingseurope.com/timeless-roman-wedding-at-villa-miani) | Unproven | Unproven | Unproven | [250 at Miani; above target](https://www.dreamweddingseurope.com/timeless-roman-wedding-at-villa-miani) | Unproven |
+| QDC Wedding | Unproven | [U.S. couple’s testimonial](https://qdcwedding.com/reviews/) | [5.0 (12) · Matrimonio.com](https://www.matrimonio.com/wedding-planner/qdc-wedding--e253263) | [From €1,500; full fee unproven](https://www.matrimonio.com/wedding-planner/qdc-wedding--e253263) | Unproven | Unproven |
+| Wed in Rome | Unproven | [American client review](https://www.weddingwire.com/biz/wed-in-rome-new-york/0d3e67940daf54b4.html) | [5.0 (21) · WeddingWire](https://www.weddingwire.com/biz/wed-in-rome-new-york/0d3e67940daf54b4.html) | [$750 full-plan field; also lists $10,000 typical spend, verify scope](https://www.weddingwire.com/biz/wed-in-rome-new-york/0d3e67940daf54b4.html) | Unproven | Unproven |
+| Sabrina Urilli Wedding Planner & Designer | Unproven | Unproven | [5.0 (2) · WeddingWire](https://www.weddingwire.com/biz/sabrina-urilli-wedding-planner-designer/ff4ebe1374cb95dc.html) | [Full from $5,500](https://www.weddingwire.com/biz/sabrina-urilli-wedding-planner-designer/ff4ebe1374cb95dc.html) | Unproven | Unproven |
+| Magic Day | Unproven; [Aurelia guide is not a case study](https://magicdayevents.com/villa-aurelia-wedding/) | Unproven | Unproven | Unproven | Unproven | [Above range: from €150k at 150; €250k recommended at shortlisted venues](https://magicdayevents.com/wedding-in-rome/) |
+| The Extraordinaire | [Aurelia case](https://the-extraordinaire.com/weddings/rome/villa-aurelia/classic-black-tie-affair/) | Unproven | Unproven | Unproven | Unproven | [Above range: estimates from €150k at 100; not a contractual minimum](https://the-extraordinaire.com/weddings/rome/villa-aurelia/) |
+| Roberta Torresan | [Miani case](https://robertatorresan.it/matrimonio-roma-villa-miani/) | Unproven | Unproven | Unproven | Unproven | [Above range: advertised luxury tier from $300,000](https://robertatorresan.com/the-dream-destination-wedding-in-italy-from-300000-and-beyond/) |
+| Vera Weddings | [Torcrescenza case](https://www.weddingsinitaly.com/real-weddings/ezgi-baris/) | Unproven | Unproven | Unproven | Unproven | [Above range: ~€2,000 per guest (~€300–400k at 150–200)](https://5starweddingdirectory.com/wedding-planners/italy/vera-weddings/) |
+| Cocoon Events | [Aurelia and Miani photographer credit](https://www.ettorefranceschi.com/weddings-in-europe/diana-dmitri-rome/) | Unproven | Unproven | Unproven | Unproven | Unproven |
 
-<p><a class="primary" href="https://www.stefaniazenweddings.com/" target="_blank" rel="noopener noreferrer">Visit Stefania Zen’s site ↗</a></p>
+The first five are ranked for venue fit, relevant experience and price evidence around a working **€85–100k** wedding budget; other rows are alternatives and screening leads, not ordinal ranks. **No planner is proven to deliver the full 150–200-person wedding at this budget.**
 
-**Best first conversation for villa experience.** Rome-based with 20+ years of experience; also appears under Italian Rome Wedding and Italian Wedding Company. Her site says she has coordinated **100+ weddings at Villa Miani**. A published Villa Aurelia story features a U.S. couple, Jillian and Sean; the site describes clients as primarily from the U.S., U.K. and France.
+## Venue referrals and how we searched
 
-Planning starts at **€4,000**. Her guide places full weddings for **60–150 guests at roughly €60,000–€150,000 total**, and describes her service as best suited to totals from **€35,000–€40,000**. Those are not estimates for a 200-person villa wedding; the published headline guest band stops at 150.
+The [American Academy in Rome](https://aarome.org/about/history/villa-aurelia) owns [Villa Aurelia](https://villaaurelia.it/en/); the villa explicitly says customers are free to choose suppliers. No planner recommendations were found on the public Academy and villa pages checked. [Villa Miani](https://villamiani.com/en/) lists its [contact details](https://villamiani.com/en/contacts/) and promotes Relais Le Jardin dining, but no public planner list was found on the pages checked. A private list could still exist; portfolio credits are not venue endorsements.
 
-Sources: [Miani experience](https://www.stefaniazenweddings.com/a-secret-garden-wedding-at-villa-miani.html) · [American couple at Aurelia](https://www.italianromewedding.com/rome-weddings/destination-wedding-at-villa-aurelia-in-rome/) · [Published costs](https://www.stefaniazenweddings.com/cost-of-a-wedding-in-italy.html) · [FAQ](https://www.stefaniazenweddings.com/faq.html) · [Lynell & David coverage](https://www.smashingtheglass.com/tag/stefania-zen/)
+Checked Dec 13, 2026. This round: **56 usable Exa search responses** (67 Exa search calls attempted; an 11-call batch was interrupted by rate limiting and excluded), **6 Exa fetch calls**, **0 built-in searches**. Compared [WeddingWire](https://www.weddingwire.com/c/it-italy/italy/wedding-planners/IT-15-rca.html), [Matrimonio.com](https://www.matrimonio.com/wedding-planner/roma/roma--3), [Hitched](https://www.hitched.co.uk/wedding-planning/organising-and-planning/italy-wedding-planners/), [Junebug](https://junebugweddings.com/wedding-blog/romantic-rome-italy-destination-wedding-marisol-and-richard/), [Style Me Pretty](https://www.stylemepretty.com/2023/10/20/a-vibrant-wedding-celebration-at-villa-miani-inspired-by-the-eternal-city/), the [Italian Wedding Planner Association register](https://associazioneitalianaweddingplanner.it/registro-nazionale-aiwp/), real-wedding credits and planner sites. Junebug and the register did not establish shortlist venue/headcount evidence in the results reviewed.
 
-### 2. The Wedding Issue
+## Before comparing quotes
 
-<p><a class="primary" href="https://www.theweddingissue.com/" target="_blank" rel="noopener noreferrer">Visit The Wedding Issue’s site ↗</a></p>
-
-**Best team-based option to compare.** Founder Ilaria Fiorensoli runs a Rome agency with a team and Villa Aurelia weddings in its portfolio. WeddingWire showed **5.0 from 31 reviews**, including a New York City couple, at the research date.
-
-WeddingWire lists full planning from **$4,800**; matrimonio.com lists **€3,500–€5,000**. These separate directory figures are not a currency conversion or a matched-scope quote. Ask what each starting fee includes and who would lead the wedding.
-
-Sources: [Official site and portfolio](https://www.theweddingissue.com/) · [WeddingWire profile, reviews and starting fee](https://www.weddingwire.com/biz/the-wedding-issue/5d005b4cfcf78842.html) · [Italian directory fee](https://www.matrimonio.com/wedding-planner/the-wedding-issue--e237765)
-
-### 3. Dolce Vita Weddings
-
-<p><a class="primary" href="https://www.dolcevitaweddings.com/" target="_blank" rel="noopener noreferrer">Visit Dolce Vita Weddings’ site ↗</a></p>
-
-**Best owner-led alternative.** Rome-born Daniela De Luca has planned destination weddings since 2005, takes only a few weddings each year, and plans them herself. Her work includes Villa Aurelia and events of up to 200 guests. WeddingWire showed **5.0 from 24 reviews**, including couples from Washington, D.C. and San Francisco, at the research date.
-
-**No published fee found.** That makes her worth comparing, not proven less expensive. Request a fee and an explicit staffing plan for the chosen guest count.
-
-Sources: [Official site](https://www.dolcevitaweddings.com/) · [Aurelia wedding](https://www.dolcevitaweddings.com/wedding-at-villa-aurelia/) · [WeddingWire reviews](https://www.weddingwire.com/reviews/dolce-vita-weddings-rome/535563dbd19e9f37.html)
-
-## Two alternates
-
-### Lily Happens
-
-<p><a class="primary" href="https://lilyhappens.com/" target="_blank" rel="noopener noreferrer">Visit Lily Happens’ site ↗</a></p>
-
-Giovanna's smaller, newer shop has an [American-couple case study at Villa Aurelia](https://lilyhappens.com/annette-and-kyle-case-study). WeddingWire lists full planning from **$4,000**. This is the lowest published dollar starting fee in this shortlist, not proof of the lowest final fee. Confirm event-day staffing, villa logistics and precisely what the package includes.
-
-Source: [WeddingWire profile and fee](https://www.weddingwire.com/biz/lily-happens/0fa27aab17c82fd3.html).
-
-### Denise More
-
-<p><a class="primary" href="https://www.denisemore.it/" target="_blank" rel="noopener noreferrer">Visit Denise More’s site ↗</a></p>
-
-Her wedding stories include New York couples at **Villa Aurelia and Villa Miani**. A directory lists fees of **€4,500–€9,000** but states that she takes weddings with a **€100,000+ total budget**. This is the upper-budget alternate, not the low-cost pick; verify both figures directly.
-
-Sources: [Wedding stories](https://www.denisemore.it/wedding-stories/) · [Directory fee and minimum budget](https://5starweddingdirectory.com/wedding-planners/italy/denise-more/).
-
-## Compare the same scope
-
-- Ask for a full-planning fee at the same venue, date options and headcount.
-- Confirm VAT, assistants, travel, overtime, setup and breakdown coverage.
-- Ask who leads the wedding and how many other weddings they take.
-- Confirm experience at the specific villa, especially Torcrescenza.
-- Separate the planner's fee from the expected total wedding budget.
-
-No outreach has been sent. Any contact with a planner waits for an approved message.
-
-## Outside this budget-focused shortlist
-
-The research screened out Magic Day, The Extraordinaire, Roberta Torresan, Vera Weddings and Cocoon Events as higher-luxury options, rather than presenting them as value picks.
+Ask for matched pricing at 150 and 200 guests: full planner fee, VAT, assistants, travel and on-site hours, alongside a separate all-in budget. Ask for a recent reference at the chosen villa and headcount and confirm who leads on-site. **No vendor has been contacted.**
 
 [Back to Rome venues →](/shortlist/destinations/rome/) · [Preferences & decisions →](/plan/)
