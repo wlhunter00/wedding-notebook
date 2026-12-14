@@ -1,5 +1,37 @@
-export const sections = { ally: "Ally's family", will: "Will's family", friends: "Friends" };
+export const sections = { ally: "Ally's family", will: "Will's family", will_family_friends: "Will family friends", friends: "Friends" };
 export const tiers = { "": "Unassigned", A: "A · Must have", B: "B · Really want", C: "C · If there's room" };
+export const childOptions = { "": "—", Y: "Y", N: "N" };
+
+export function guestNameParts(row) {
+  return {
+    first_name: row.first_name ?? (row.last_name == null ? row.name ?? "" : ""),
+    last_name: row.last_name ?? "",
+  };
+}
+
+export function displayName({ first_name, last_name }) {
+  return [first_name, last_name].map(value => String(value ?? "").trim()).filter(Boolean).join(" ");
+}
+
+export function childValue(value) {
+  if (value === true || value === "Y") return true;
+  if (value === false || value === "N") return false;
+  if (value == null || value === "") return null;
+  throw new Error("Choose Y, N, or leave Child blank.");
+}
+
+export function childCode(value) {
+  return value == null ? "" : value ? "Y" : "N";
+}
+
+export function validateGuestName(values) {
+  const first_name = String(values.first_name ?? "").trim() || null;
+  const last_name = String(values.last_name ?? "").trim() || null;
+  const name = displayName({ first_name, last_name });
+  if (!name) throw new Error("Please add a name.");
+  if (name.length > 160) throw new Error("Name is too long.");
+  return { first_name, last_name, name };
+}
 
 // Original import provenance stays independent of a guest's current list/name.
 // Never display raw source keys: they can contain names or internal identifiers.
@@ -14,11 +46,13 @@ export function guestSource(row) {
 
 export function validateGuest(values) {
   const out = {};
-  for (const [key, max] of Object.entries({ name: 160, relationship: 240, branch: 160, notes: 2000 })) {
+  for (const [key, max] of Object.entries({ relationship: 240, branch: 160, notes: 2000 })) {
     out[key] = String(values[key] ?? "").trim();
     if (out[key].length > max) throw new Error(`${key} is too long.`);
   }
-  if (!out.name) throw new Error("Please add a name.");
+  if (Object.hasOwn(values, "first_name") || Object.hasOwn(values, "last_name")) Object.assign(out, validateGuestName(values));
+  else out.name = validateGuestName({ first_name: values.name }).name;
+  if (Object.hasOwn(values, "is_child")) out.is_child = childValue(values.is_child);
   out.section = values.section;
   out.tier = values.tier;
   out.people = Number(values.people);
@@ -40,10 +74,14 @@ export function filteredGuests(rows, filters) {
 export function headcounts(rows, rate = 85, couple = 2, capacity = 150) {
   if (![rate, couple, capacity].every(Number.isFinite) || rate < 0 || rate > 100 || !Number.isInteger(couple) || couple < 0 || couple > 2 || !Number.isInteger(capacity) || capacity < 1) throw new Error("Check the headcount assumptions.");
   const counts = Object.fromEntries(Object.keys(tiers).map(tier => [tier, { names: 0, people: 0 }]));
-  for (const row of rows.filter(row => !row.archived)) {
+  const active = rows.filter(row => !row.archived);
+  let children = 0, childUnset = 0;
+  for (const row of active) {
     if (!counts[row.tier]) throw new Error("Unknown priority in the saved list.");
     counts[row.tier].names += 1;
     counts[row.tier].people += Number(row.people);
+    if (row.is_child === true) children += Number(row.people);
+    if (row.is_child == null) childUnset += 1;
   }
   const total = Object.values(counts).reduce((sum, item) => sum + item.people, 0);
   const scenarios = [
@@ -52,5 +90,5 @@ export function headcounts(rows, rate = 85, couple = 2, capacity = 150) {
     ["A + B + C", counts.A.people + counts.B.people + counts.C.people],
     ["Everyone, including unassigned", total],
   ].map(([label, people]) => ({ label, invited: people + couple, expected: Math.round(people * rate / 100) + couple, remaining: capacity - people - couple }));
-  return { counts, total, names: rows.filter(row => !row.archived).length, scenarios };
+  return { counts, total, names: active.length, adults: total - children, children, childUnset, scenarios };
 }

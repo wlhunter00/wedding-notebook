@@ -1,7 +1,9 @@
-import { sections, tiers, validateGuest } from './guest-model.mjs';
+import { childOptions, childValue, displayName, guestNameParts, sections, tiers, validateGuest } from './guest-model.mjs';
 
 export const columns = [
-  { key: 'name', label: 'Name', width: 230, max: 160 },
+  { key: 'first_name', label: 'First', width: 170, max: 160 },
+  { key: 'last_name', label: 'Last', width: 170, max: 160 },
+  { key: 'is_child', label: 'Child (Y/N)', width: 120, options: childOptions },
   { key: 'section', label: 'List', width: 180, options: sections },
   { key: 'people', label: 'People', width: 150 },
   { key: 'tier', label: 'Priority', width: 180, options: tiers },
@@ -10,7 +12,9 @@ export const columns = [
   { key: 'notes', label: 'Notes', width: 300, max: 2000 },
 ];
 const keys = columns.map(column => column.key);
-const empty = { name: '', section: 'friends', people: 1, tier: '', relationship: '', branch: '', notes: '' };
+const nameKeys = ['first_name', 'last_name'];
+const empty = { name: '', first_name: '', last_name: '', is_child: null, section: 'friends', people: 1, tier: '', relationship: '', branch: '', notes: '' };
+const editable = row => ({ ...row, ...guestNameParts(row), is_child: row.is_child ?? null });
 
 // Excel/Sheets use quoted TSV for cells with tabs, quotes or line breaks.
 export function parseTSV(text) {
@@ -41,6 +45,7 @@ export function parseTSV(text) {
 }
 
 function pasteValue(column, value) {
+  if (column.key === 'is_child') return childValue(value.trim().toUpperCase());
   if (column.options) {
     const text = value.trim().toLocaleLowerCase().replaceAll('’', "'");
     const match = Object.entries(column.options).find(([key, label]) => key.toLowerCase() === text || label.toLowerCase() === text);
@@ -54,9 +59,15 @@ function pasteValue(column, value) {
 export class GuestSheet {
   constructor(rows = []) { this.reset(rows); }
   reset(rows = []) {
-    this.entries = new Map(rows.filter(row => !row.archived).map(row => [row.id, { base: { ...row }, draft: {}, isNew: false, conflict: null, error: '' }]));
+    this.entries = new Map(rows.filter(row => !row.archived).map(row => [row.id, { base: editable(row), draft: {}, isNew: false, conflict: null, error: '' }]));
   }
-  row(id) { const entry = this.entries.get(id); return entry && { ...entry.base, ...entry.draft }; }
+  row(id) {
+    const entry = this.entries.get(id);
+    if (!entry) return;
+    const row = { ...entry.base, ...entry.draft };
+    if (nameKeys.some(key => Object.hasOwn(entry.draft, key))) row.name = displayName(row);
+    return row;
+  }
   rows() { return [...this.entries.keys()].map(id => this.row(id)); }
   savedRows() { return [...this.entries.values()].filter(entry => !entry.isNew).map(entry => entry.conflict ? entry.conflict.latest : entry.base).filter(Boolean); }
   pending() { return [...this.entries].filter(([, entry]) => entry.isNew || Object.keys(entry.draft).length > 0); }
@@ -66,6 +77,7 @@ export class GuestSheet {
     const entry = this.entries.get(id);
     if (!entry || entry.conflict) throw new Error('Review the changed row before editing it.');
     if (key === 'people' && value !== '') value = Number(value);
+    if (key === 'is_child') value = childValue(value);
     if (value === entry.base[key]) delete entry.draft[key];
     else entry.draft[key] = value;
     entry.error = '';
@@ -101,7 +113,11 @@ export class GuestSheet {
         if (entry.conflict) throw new Error('Review the latest version of this row first.');
         const valid = validateGuest(this.row(id));
         // A stable client-generated UUID makes a retried new row non-duplicating.
-        const changes = entry.isNew ? { ...valid, id } : Object.fromEntries(Object.keys(entry.draft).filter(key => valid[key] !== entry.base[key]).map(key => [key, valid[key]]));
+        const changes = entry.isNew ? { ...valid, id } : Object.fromEntries(Object.keys(entry.draft).filter(key =>
+          (nameKeys.includes(key) ? (valid[key] ?? '') : valid[key]) !== entry.base[key]).map(key => [key, valid[key]]));
+        if (!entry.isNew && nameKeys.some(key => Object.hasOwn(changes, key))) {
+          for (const key of [...nameKeys, 'name']) changes[key] = valid[key];
+        }
         if (Object.keys(changes).length) plan.push({ id, base: entry.isNew ? null : { ...entry.base }, changes });
         else { entry.draft = {}; entry.error = ''; }
       } catch (error) { entry.error = error.message; error.rowId = id; throw error; }
@@ -110,12 +126,12 @@ export class GuestSheet {
   }
   accept(id, saved) {
     const entry = this.entries.get(id);
-    entry.base = { ...saved }; entry.draft = {}; entry.isNew = false; entry.conflict = null; entry.error = '';
+    entry.base = editable(saved); entry.draft = {}; entry.isNew = false; entry.conflict = null; entry.error = '';
     if (id !== saved.id) { this.entries.delete(id); this.entries.set(saved.id, entry); }
   }
   conflict(id, latest) {
     const entry = this.entries.get(id);
-    entry.conflict = { latest: latest && !latest.archived ? { ...latest } : null };
+    entry.conflict = { latest: latest && !latest.archived ? editable(latest) : null };
     entry.error = 'Changed on another screen. Review the latest version below.';
   }
   resolve(id, keep) {

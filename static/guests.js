@@ -1,4 +1,4 @@
-import { sections, tiers, guestSource, validateGuest, filteredGuests, headcounts } from './guest-model.mjs';
+import { sections, tiers, childCode, guestNameParts, guestSource, validateGuest, validateGuestName, filteredGuests, headcounts } from './guest-model.mjs';
 import { GuestStore } from './guest-api.mjs';
 
 const get = id => document.getElementById(`guest-${id}`);
@@ -61,6 +61,7 @@ function renderTotals() {
     card.append(node('span', title), node('strong', count), node('small', caption));
     return card;
   });
+  cards[0].append(node('small', `${summary.adults} adults · ${summary.children} children · ${summary.childUnset} entries not marked (counted as adults)`));
   get('totals').replaceChildren(...cards);
   renderScenarios();
 }
@@ -89,7 +90,8 @@ function renderRows() {
     name.addEventListener('click', () => editName(row, name));
     const source = node('span', guestSource(row), 'guest-source');
     source.title = `Original source: ${guestSource(row)}`;
-    person.append(name, node('small', [sections[row.section], row.relationship, row.branch].filter(Boolean).join(' · ')), source);
+    person.append(name, node('small', [sections[row.section], row.relationship, row.branch,
+      row.is_child == null ? '' : `Child: ${childCode(row.is_child)}`].filter(Boolean).join(' · ')), source);
     if (row.notes) {
       const notes = node('details', undefined, 'guest-notes');
       notes.append(node('summary', 'Notes'), node('p', row.notes, 'guest-note'));
@@ -150,20 +152,23 @@ function renderRows() {
 
 function render() { renderBranches(); renderRows(); renderTotals(); }
 
-function editName(row, button, draft = row.name) {
+function editName(row, button, draft = guestNameParts(row)) {
   if (busy) return;
   const active = get('rows').querySelector('.guest-name-edit input');
   if (active) { active.focus(); return; }
   const editor = node('form', undefined, 'guest-name-edit');
   editor.method = 'post';
-  const label = node('label', 'First and last name');
-  const input = node('input');
-  input.value = draft;
-  input.required = true;
-  input.maxLength = 160;
-  input.autocomplete = 'off';
-  input.addEventListener('input', () => input.setCustomValidity(''));
-  label.append(input);
+  const makeInput = (caption, value) => {
+    const label = node('label', caption), input = node('input');
+    input.value = value ?? '';
+    input.maxLength = 160;
+    input.autocomplete = 'off';
+    label.append(input);
+    return [label, input];
+  };
+  const [firstLabel, first] = makeInput('First name', draft.first_name);
+  const [lastLabel, last] = makeInput('Last name', draft.last_name);
+  for (const input of [first, last]) input.addEventListener('input', () => first.setCustomValidity(''));
   const actions = node('div', undefined, 'guest-name-actions');
   const save = node('button', 'Save name', 'primary');
   save.type = 'submit';
@@ -178,27 +183,28 @@ function editName(row, button, draft = row.name) {
   cancel.addEventListener('click', close);
   editor.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); close(); } });
   actions.append(save, cancel);
-  editor.append(label, node('small', `Current name: ${row.name}`), node('small', 'Save or cancel this name before making other changes.'), actions);
+  editor.append(firstLabel, lastLabel, node('small', `Current name: ${row.name}`), node('small', 'Save or cancel this name before making other changes.'), actions);
   editor.addEventListener('submit', async event => {
     event.preventDefault();
     if (busy) return;
-    let name;
-    try { name = validateGuest({ ...row, name: input.value }).name; }
-    catch (error) { input.setCustomValidity(error.message); input.reportValidity(); return; }
-    if (name === row.name) { close(); return; }
+    let changes;
+    try { changes = validateGuestName({ first_name: first.value, last_name: last.value }); }
+    catch (error) { first.setCustomValidity(error.message); first.reportValidity(); return; }
+    if (changes.first_name === (row.first_name ?? null) && changes.last_name === (row.last_name ?? null) &&
+        changes.name === row.name) { close(); return; }
     const run = epoch;
-    const saved = await saveQuickChange(row, { name }, 'name');
+    const saved = await saveQuickChange(row, changes, 'name');
     if (!saved && run === epoch) {
       const current = rows.find(item => item.id === row.id);
       const card = [...get('rows').children].find(item => item.dataset.guestId === row.id);
       const target = card?.querySelector('[data-control="name"]');
-      if (current && target) editName(current, target, name);
+      if (current && target) editName(current, target, changes);
     }
   });
   button.replaceWith(editor);
   setBusy(false);
-  input.focus();
-  input.setSelectionRange(input.value.length, input.value.length);
+  first.focus();
+  first.setSelectionRange(first.value.length, first.value.length);
 }
 
 async function refresh() {
@@ -272,8 +278,11 @@ function openEditor(row = null) {
   if (busy) return;
   editing = row;
   form.reset();
-  for (const key of ['name', 'section', 'people', 'tier', 'relationship', 'branch', 'notes']) {
-    if (row) form.elements.namedItem(key).value = row[key];
+  if (row) {
+    const values = { ...row, ...guestNameParts(row), is_child: childCode(row.is_child) };
+    for (const key of ['first_name', 'last_name', 'is_child', 'section', 'people', 'tier', 'relationship', 'branch', 'notes']) {
+      form.elements.namedItem(key).value = values[key];
+    }
   }
   if (!row && get('section').value) form.elements.namedItem('section').value = get('section').value;
   get('edit-group').open = Boolean(row && row.people > 2);
@@ -282,7 +291,7 @@ function openEditor(row = null) {
   get('editor-message').textContent = '';
   get('remove').hidden = !row;
   get('editor').showModal();
-  form.elements.namedItem('name').focus();
+  form.elements.namedItem('first_name').focus();
 }
 
 async function saveEditor(event) {
@@ -291,6 +300,12 @@ async function saveEditor(event) {
   let changes;
   try { changes = validateGuest(Object.fromEntries(new FormData(form))); }
   catch (error) { get('editor-message').textContent = error.message; return; }
+  if (editing) {
+    const savedParts = guestNameParts(editing);
+    if (Object.keys(savedParts).every(key => (changes[key] ?? '') === savedParts[key].trim())) {
+      for (const key of ['name', 'first_name', 'last_name']) delete changes[key];
+    }
+  }
   setBusy(true);
   get('editor-message').textContent = 'Saving…';
   const run = epoch;

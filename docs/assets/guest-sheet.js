@@ -1,4 +1,4 @@
-import { sections, tiers, guestSource, filteredGuests, headcounts } from './guest-model.mjs';
+import { sections, tiers, childCode, guestSource, filteredGuests, headcounts } from './guest-model.mjs';
 import { GuestStore } from './guest-api.mjs';
 import { columns, GuestSheet, parseTSV } from './guest-sheet-model.mjs';
 
@@ -34,7 +34,7 @@ function metadata() {
   get('refresh').disabled = busy || Boolean(pending);
   get('save').textContent = pending ? `Save changes (${pending})` : 'Save changes';
   const summary = headcounts(model.savedRows());
-  get('totals').textContent = `Saved list: ${summary.total} people + 2 of you · A ${summary.counts.A.people} · B ${summary.counts.B.people} · C ${summary.counts.C.people} · Unassigned ${summary.counts[''].people}. Unsaved edits aren't counted yet.`;
+  get('totals').textContent = `Saved list: ${summary.total} people + 2 of you · ${summary.adults} adults · ${summary.children} children · ${summary.childUnset} entries not marked (counted as adults) · A ${summary.counts.A.people} · B ${summary.counts.B.people} · C ${summary.counts.C.people} · Unassigned ${summary.counts[''].people}. Unsaved edits aren't counted yet.`;
   get('count').textContent = `${visibleIds.length} of ${model.entries.size} entries shown · ${pending} unsaved ${pending === 1 ? 'row' : 'rows'} across the whole sheet`;
 }
 function setBusy(value) { busy = value; metadata(); }
@@ -45,11 +45,12 @@ function staged() {
 }
 function control(id, key) { return rowNodes.get(id)?.querySelector(`[data-column="${key}"]`); }
 function focusCell(id, key) { control(id, key)?.focus({ preventScroll: false }); }
+function cellValue(row, key) { return key === 'is_child' ? childCode(row[key]) : row[key]; }
 function syncRow(id) {
   const row = model.row(id), entry = model.entries.get(id), tr = rowNodes.get(id);
   for (const column of columns) {
     const input = control(id, column.key);
-    if (document.activeElement !== input) input.value = row[column.key];
+    if (document.activeElement !== input) input.value = cellValue(row, column.key);
     input.parentElement.classList.toggle('sheet-dirty', entry.isNew || Object.hasOwn(entry.draft, column.key));
     input.parentElement.classList.toggle('sheet-invalid', Boolean(entry.error));
     input.setAttribute('aria-label', `${column.label} for ${row.name || 'new guest'}`);
@@ -82,13 +83,13 @@ function renderRows(keepOrder = false) {
     const number = node('th', String(index + 1), 'sheet-number');
     number.scope = 'row'; tr.append(number); rowNodes.set(id, tr);
     for (const column of columns) {
-      const td = node('td', undefined, column.key === 'name' ? 'sheet-name' : undefined);
+      const td = node('td', undefined, column.key === 'first_name' ? 'sheet-name' : undefined);
       const input = node(column.options ? 'select' : column.key === 'notes' ? 'textarea' : 'input');
       input.dataset.column = column.key;
       if (column.options) for (const [value, label] of Object.entries(column.options)) input.add(new Option(label, value));
       else if (column.key === 'people') { input.type = 'number'; input.min = '1'; input.max = '20'; input.step = '1'; }
       else { input.maxLength = column.max; input.autocomplete = 'off'; input.spellcheck = false; }
-      input.value = row[column.key];
+      input.value = cellValue(row, column.key);
       input.addEventListener(column.options ? 'change' : 'input', () => edit(id, column.key, input.value));
       input.addEventListener('focus', () => { if (typeof input.select === 'function' && column.key !== 'notes') input.select(); });
       input.addEventListener('keydown', event => cellKeys(event, id, column.key));
@@ -115,7 +116,7 @@ function cellKeys(event, id, key) {
   if (busy || event.isComposing) return;
   if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); save(); return; }
   if (event.key === 'Escape') {
-    event.preventDefault(); model.revert(id, key); event.target.value = model.row(id)[key]; syncRow(id); staged(); return;
+    event.preventDefault(); model.revert(id, key); event.target.value = cellValue(model.row(id), key); syncRow(id); staged(); return;
   }
   if (key === 'notes' && event.key === 'Enter' && event.altKey) {
     event.preventDefault(); event.target.setRangeText('\n', event.target.selectionStart, event.target.selectionEnd, 'end'); edit(id, key, event.target.value); return;
@@ -137,7 +138,11 @@ function paste(event, id, key) {
   } catch (error) { feedback(`Nothing pasted. ${error.message}`, true); }
 }
 
-function display(key, value) { return key === 'section' ? sections[value] : key === 'tier' ? tiers[value] : String(value ?? '') || '(blank)'; }
+function display(key, value) {
+  if (key === 'section') return sections[value];
+  if (key === 'tier') return tiers[value];
+  return (key === 'is_child' ? childCode(value) : String(value ?? '')) || '(blank)';
+}
 function renderReview() {
   const errors = [...model.entries].filter(([, entry]) => entry.error || entry.conflict);
   get('review').hidden = !errors.length;
@@ -160,7 +165,7 @@ function renderReview() {
       discard.addEventListener('click', () => { model.resolve(id, false); renderRows(); staged(); }); card.append(discard);
     } else {
       const find = node('button', 'Go to this row'); find.type = 'button'; find.disabled = busy;
-      find.addEventListener('click', () => { clearFilters(); renderRows(); focusCell(id, 'name'); }); card.append(find);
+      find.addEventListener('click', () => { clearFilters(); renderRows(); focusCell(id, 'first_name'); }); card.append(find);
     }
     return card;
   }));
@@ -245,7 +250,7 @@ gate('unlock').addEventListener('submit', async event => {
     store = activeStore; model.reset(rows); opened = true; busy = false;
     gate('password').value = ''; gate('login-message').textContent = ''; gate('lock').hidden = true; get('workspace').hidden = false;
     renderRows(); feedback('Up to date · edit cells, then Save changes.');
-    (visibleIds.length ? control(visibleIds[0], 'name') : get('add')).focus({ preventScroll: true });
+    (visibleIds.length ? control(visibleIds[0], 'first_name') : get('add')).focus({ preventScroll: true });
   } catch (error) {
     if (activeStore?.session) await activeStore.lock();
     if (run === epoch) gate('login-message').textContent = error.message;
@@ -262,7 +267,7 @@ get('discard').addEventListener('click', () => {
 get('add').addEventListener('click', () => {
   if (busy) return;
   clearFilters(); sort = null; syncHeadings();
-  const id = model.add(crypto.randomUUID()); renderRows(); focusCell(id, 'name'); staged();
+  const id = model.add(crypto.randomUUID()); renderRows(); focusCell(id, 'first_name'); staged();
 });
 for (const id of ['search', 'section', 'tier']) get(id).addEventListener(id === 'search' ? 'input' : 'change', () => { if (!busy) renderRows(); });
 window.addEventListener('beforeunload', event => { if (opened && model.pending().length) { event.preventDefault(); event.returnValue = ''; } });
@@ -271,7 +276,7 @@ window.addEventListener('pageshow', event => { if (event.persisted) { clearPriva
 
 // Layout only; never store private data or credentials in browser storage.
 const headerColumns = [...columns, { key: 'source', label: 'Source · read-only', width: 180 }];
-const widths = headerColumns.map(column => column.key === 'name' && window.innerWidth < 600 ? 170 : column.width);
+const widths = headerColumns.map(column => column.width);
 function dimensions() {
   [...get('columns').children].slice(1).forEach((col, index) => { col.style.width = `${widths[index]}px`; });
   const numberWidth = parseInt(getComputedStyle(document.getElementById('guest-app')).getPropertyValue('--sheet-number'), 10);
@@ -289,7 +294,7 @@ get('columns').append(node('col'));
 get('head').append(node('th', '#', 'sheet-number'));
 headerColumns.forEach((column, index) => {
   get('columns').append(node('col'));
-  const th = node('th', undefined, column.key === 'name' ? 'sheet-name' : undefined); th.scope = 'col'; th.dataset.sort = column.key;
+  const th = node('th', undefined, column.key === 'first_name' ? 'sheet-name' : undefined); th.scope = 'col'; th.dataset.sort = column.key;
   const button = node('button', column.label, 'sheet-sort'); button.type = 'button';
   button.addEventListener('click', () => { if (busy) return; sort = { key: column.key, direction: sort?.key === column.key ? -sort.direction : 1 }; syncHeadings(); renderRows(); });
   const handle = node('span', undefined, 'sheet-resize'); handle.tabIndex = 0; handle.setAttribute('role', 'separator'); handle.setAttribute('aria-orientation', 'vertical'); handle.setAttribute('aria-label', `Resize ${column.label} column`);
