@@ -180,3 +180,13 @@ test('filtered guests are ordered by last name, using placeholders and plus-ones
   assert.equal(lastNameKey(guest({ name: 'Solo' })), 'Solo');
   assert.deepEqual(rows.map(row => row.id), ['z', 'fam', 'split', 'plus', 'jr']);
 });
+
+test('the unlikely-to-show flag is validated and counted separately from priority', () => {
+  assert.equal(validateGuest(guest({ unlikely: 'Y' })).unlikely, true);
+  assert.equal(validateGuest(guest({ unlikely: '' })).unlikely, false);
+  assert.equal(Object.hasOwn(validateGuest(guest()), 'unlikely'), false);
+  assert.throws(() => validateGuest(guest({ unlikely: 'maybe' })), /Unlikely/);
+  const summary = headcounts([guest({ tier: 'A', people: 2, unlikely: true }), guest({ tier: 'A' }), guest({ unlikely: true, archived: true })]);
+  assert.equal(summary.unlikely, 2);
+  assert.equal(summary.counts.A.people, 3);
+});

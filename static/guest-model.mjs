@@ -20,6 +20,15 @@ export function childValue(value) {
   throw new Error("Choose Y, N, or leave Child blank.");
 }
 
+// "Don't think they'd show up": an attendance guess, separate from A/B/C priority.
+export const unlikelyOptions = { "": "—", Y: "Unlikely to come" };
+
+export function unlikelyValue(value) {
+  if (value === true || value === "Y") return true;
+  if (value === false || value == null || value === "" || value === "N") return false;
+  throw new Error("Choose Y or leave Unlikely blank.");
+}
+
 export function childCode(value) {
   return value == null ? "" : value ? "Y" : "N";
 }
@@ -53,6 +62,7 @@ export function validateGuest(values) {
   if (Object.hasOwn(values, "first_name") || Object.hasOwn(values, "last_name")) Object.assign(out, validateGuestName(values));
   else out.name = validateGuestName({ first_name: values.name }).name;
   if (Object.hasOwn(values, "is_child")) out.is_child = childValue(values.is_child);
+  if (Object.hasOwn(values, "unlikely")) out.unlikely = unlikelyValue(values.unlikely);
   out.section = values.section;
   out.tier = values.tier;
   out.people = Number(values.people);
@@ -95,13 +105,14 @@ export function headcounts(rows, rate = 85, couple = 2, capacity = 150) {
   if (![rate, couple, capacity].every(Number.isFinite) || rate < 0 || rate > 100 || !Number.isInteger(couple) || couple < 0 || couple > 2 || !Number.isInteger(capacity) || capacity < 1) throw new Error("Check the headcount assumptions.");
   const counts = Object.fromEntries(Object.keys(tiers).map(tier => [tier, { names: 0, people: 0 }]));
   const active = rows.filter(row => !row.archived);
-  let children = 0, childUnset = 0;
+  let children = 0, childUnset = 0, unlikely = 0;
   for (const row of active) {
     if (!counts[row.tier]) throw new Error("Unknown priority in the saved list.");
     counts[row.tier].names += 1;
     counts[row.tier].people += Number(row.people);
     if (row.is_child === true) children += Number(row.people);
     if (row.is_child == null) childUnset += 1;
+    if (row.unlikely === true) unlikely += Number(row.people);
   }
   const total = Object.values(counts).reduce((sum, item) => sum + item.people, 0);
   const scenarios = [
@@ -110,5 +121,5 @@ export function headcounts(rows, rate = 85, couple = 2, capacity = 150) {
     ["A + B + C", counts.A.people + counts.B.people + counts.C.people],
     ["Everyone, including unassigned", total],
   ].map(([label, people]) => ({ label, invited: people + couple, expected: Math.round(people * rate / 100) + couple, remaining: capacity - people - couple }));
-  return { counts, total, names: active.length, adults: total - children, children, childUnset, scenarios };
+  return { counts, total, names: active.length, adults: total - children, children, childUnset, unlikely, scenarios };
 }
