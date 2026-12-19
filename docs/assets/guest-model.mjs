@@ -62,13 +62,33 @@ export function validateGuest(values) {
   return out;
 }
 
+const suffixes = /^(jr\.?|sr\.?|ii|iii|iv)$/i;
+const collate = { sensitivity: "base", numeric: true };
+
+// Rows without a saved last name fall back to the display name: "X family — guest 3"
+// sorts under X, and trailing "+1" or suffixes are ignored.
+export function lastNameKey(row) {
+  const last = String(row.last_name ?? "").trim();
+  if (last) return last;
+  const base = String(row.name ?? "").split(" — ")[0].replace(/\([^)]*\)/g, " ").replace(/\s*\+\s*\d*\s*$/, "").trim();
+  const family = base.match(/(\S+)\s+family\b/i);
+  if (family) return family[1];
+  return base.split(/\s+/).filter(word => word && !suffixes.test(word)).at(-1) ?? "";
+}
+
+export function compareByLastName(a, b) {
+  return lastNameKey(a).localeCompare(lastNameKey(b), undefined, collate) ||
+    String(guestNameParts(a).first_name).localeCompare(String(guestNameParts(b).first_name), undefined, collate) ||
+    String(a.name ?? "").localeCompare(String(b.name ?? ""), undefined, collate);
+}
+
 export function filteredGuests(rows, filters) {
   const query = (filters.query || "").trim().toLocaleLowerCase();
   return rows.filter(row => !row.archived &&
     (!filters.section || row.section === filters.section) &&
     (!filters.tier || row.tier === (filters.tier === "unassigned" ? "" : filters.tier)) &&
     (!filters.branch || row.branch === filters.branch) &&
-    (!query || [row.name, row.relationship, row.branch, row.notes].join(" ").toLocaleLowerCase().includes(query)));
+    (!query || [row.name, row.relationship, row.branch, row.notes].join(" ").toLocaleLowerCase().includes(query))).sort(compareByLastName);
 }
 
 export function headcounts(rows, rate = 85, couple = 2, capacity = 150) {
