@@ -77,7 +77,7 @@ function renderBranches() {
 
 function renderRows() {
   const visible = filteredGuests(rows, { query: get('search').value, section: get('section').value, tier: get('tier').value, branch: get('branch').value });
-  get('result-count').textContent = `${visible.length} of ${rows.length} entries · ${visible.reduce((sum, row) => sum + row.people, 0)} people shown`;
+  get('result-count').textContent = `${visible.length} of ${rows.length} entries · ${visible.reduce((sum, row) => sum + row.people, 0)} people shown · sorted by last name`;
   const cards = visible.map(row => {
     const card = node('article', undefined, 'guest-row');
     card.dataset.guestId = row.id;

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { headcounts, filteredGuests, guestNameParts, guestSource, validateGuest } from './static/guest-model.mjs';
+import { headcounts, filteredGuests, lastNameKey, guestNameParts, guestSource, validateGuest } from './static/guest-model.mjs';
 import { GuestStore } from './static/guest-api.mjs';
 
 const config = { url: 'https://example-project.supabase.co', key: 'public-test-key', login: 'planner@example.test' };
@@ -166,4 +166,17 @@ test('expired sessions refresh once; Lock clears this session before contacting 
   assert.equal(store.session, null);
   await locking;
   assert.match(calls.at(-1).url, /logout\?scope=local$/);
+});
+
+test('filtered guests are ordered by last name, using placeholders and plus-ones sensibly', () => {
+  const rows = [
+    guest({ id: 'z', name: 'Avery Zeller' }),
+    guest({ id: 'fam', name: 'Moss family — guest 2' }),
+    guest({ id: 'split', first_name: 'Blair', last_name: 'baker', name: 'Blair baker' }),
+    guest({ id: 'plus', name: 'Casey Lund +1' }),
+    guest({ id: 'jr', name: 'Drew Kent Jr.' }),
+  ];
+  assert.deepEqual(filteredGuests(rows, {}).map(row => row.id), ['split', 'jr', 'plus', 'fam', 'z']);
+  assert.equal(lastNameKey(guest({ name: 'Solo' })), 'Solo');
+  assert.deepEqual(rows.map(row => row.id), ['z', 'fam', 'split', 'plus', 'jr']);
 });
