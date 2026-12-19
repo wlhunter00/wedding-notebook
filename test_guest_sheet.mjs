@@ -58,10 +58,10 @@ test('paste follows the current visible order and keeps separate same-named peop
 
 test('a pasted single Notes column assigns each unquoted line to its own guest', () => {
   const sheet = new GuestSheet([guest('one'), guest('two')]);
-  sheet.paste(['one', 'two'], 0, 8, parseTSV('First guest note\r\nSecond guest note\r\n'));
+  sheet.paste(['one', 'two'], 0, 9, parseTSV('First guest note\r\nSecond guest note\r\n'));
   assert.equal(sheet.row('one').notes, 'First guest note');
   assert.equal(sheet.row('two').notes, 'Second guest note');
-  sheet.paste(['one', 'two'], 0, 8, parseTSV('"One guest\nwith two lines"'));
+  sheet.paste(['one', 'two'], 0, 9, parseTSV('"One guest\nwith two lines"'));
   assert.equal(sheet.row('one').notes, 'One guest\nwith two lines');
   assert.equal(sheet.row('two').notes, 'Second guest note');
 });
@@ -75,7 +75,7 @@ test('invalid, overflowing and source-overwriting paste leaves every draft uncha
     assert.equal(JSON.stringify(sheet.rows()), before);
   }
   assert.throws(() => sheet.paste(['one'], 0, 4, [['2'], ['2']]), /visible rows/);
-  assert.throws(() => sheet.paste(['one'], 0, 8, [['note', 'raw-key']]), /read-only/);
+  assert.throws(() => sheet.paste(['one'], 0, 9, [['note', 'raw-key']]), /read-only/);
   assert.throws(() => sheet.paste(['one', 'two'], 0, 2, [['Y'], ['maybe']]), /Child/);
   assert.equal(JSON.stringify(sheet.rows()), before);
 });
@@ -143,4 +143,17 @@ test('adding a last name preserves the unsplit legacy name and child can be clea
   assert.equal(sheet.row('one').name, 'Example legacy New');
   assert.equal(sheet.savedRows()[0].name, 'Example legacy');
   assert.deepEqual(sheet.prepare()[0].changes, { first_name: 'Example legacy', last_name: 'New', name: 'Example legacy New', is_child: null });
+});
+
+test('the unlikely-to-come column stages a boolean and pastes Y, the label or blank', () => {
+  const sheet = new GuestSheet([guest('one'), guest('two', { unlikely: true })]);
+  assert.equal(sheet.row('one').unlikely, false);
+  sheet.edit('one', 'unlikely', 'Y');
+  assert.deepEqual(sheet.prepare()[0].changes, { unlikely: true });
+  sheet.edit('one', 'unlikely', '');
+  assert.equal(sheet.pending().length, 0);
+  sheet.paste(['one', 'two'], 0, 5, parseTSV('A\tUnlikely to come\nB\t'));
+  assert.equal(sheet.row('one').unlikely, true); assert.equal(sheet.row('two').unlikely, false);
+  assert.equal(sheet.row('one').tier, 'A');
+  assert.throws(() => sheet.paste(['one'], 0, 6, [['maybe']]), /Unlikely/);
 });

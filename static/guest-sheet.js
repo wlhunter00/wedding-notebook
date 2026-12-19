@@ -45,7 +45,7 @@ function staged() {
 }
 function control(id, key) { return rowNodes.get(id)?.querySelector(`[data-column="${key}"]`); }
 function focusCell(id, key) { control(id, key)?.focus({ preventScroll: false }); }
-function cellValue(row, key) { return key === 'is_child' ? childCode(row[key]) : row[key]; }
+function cellValue(row, key) { return key === 'is_child' ? childCode(row[key]) : key === 'unlikely' ? (row[key] ? 'Y' : '') : row[key]; }
 function syncRow(id) {
   const row = model.row(id), entry = model.entries.get(id), tr = rowNodes.get(id);
   for (const column of columns) {
@@ -141,7 +141,7 @@ function paste(event, id, key) {
 function display(key, value) {
   if (key === 'section') return sections[value];
   if (key === 'tier') return tiers[value];
-  return (key === 'is_child' ? childCode(value) : String(value ?? '')) || '(blank)';
+  return (key === 'is_child' ? childCode(value) : key === 'unlikely' ? (value ? 'Y' : '') : String(value ?? '')) || '(blank)';
 }
 function renderReview() {
   const errors = [...model.entries].filter(([, entry]) => entry.error || entry.conflict);

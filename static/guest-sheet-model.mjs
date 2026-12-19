@@ -1,4 +1,4 @@
-import { childOptions, childValue, displayName, guestNameParts, sections, tiers, validateGuest } from './guest-model.mjs';
+import { childOptions, childValue, unlikelyOptions, unlikelyValue, displayName, guestNameParts, sections, tiers, validateGuest } from './guest-model.mjs';
 
 export const columns = [
   { key: 'first_name', label: 'First', width: 170, max: 160 },
@@ -7,14 +7,15 @@ export const columns = [
   { key: 'section', label: 'List', width: 180, options: sections },
   { key: 'people', label: 'People', width: 150 },
   { key: 'tier', label: 'Priority', width: 180, options: tiers },
+  { key: 'unlikely', label: 'Unlikely to come', width: 170, options: unlikelyOptions },
   { key: 'relationship', label: 'Relationship', width: 210, max: 240 },
   { key: 'branch', label: 'Branch / group', width: 200, max: 160 },
   { key: 'notes', label: 'Notes', width: 300, max: 2000 },
 ];
 const keys = columns.map(column => column.key);
 const nameKeys = ['first_name', 'last_name'];
-const empty = { name: '', first_name: '', last_name: '', is_child: null, section: 'friends', people: 1, tier: '', relationship: '', branch: '', notes: '' };
-const editable = row => ({ ...row, ...guestNameParts(row), is_child: row.is_child ?? null });
+const empty = { name: '', first_name: '', last_name: '', is_child: null, section: 'friends', people: 1, tier: '', unlikely: false, relationship: '', branch: '', notes: '' };
+const editable = row => ({ ...row, ...guestNameParts(row), is_child: row.is_child ?? null, unlikely: row.unlikely === true });
 
 // Excel/Sheets use quoted TSV for cells with tabs, quotes or line breaks.
 export function parseTSV(text) {
@@ -46,6 +47,10 @@ export function parseTSV(text) {
 
 function pasteValue(column, value) {
   if (column.key === 'is_child') return childValue(value.trim().toUpperCase());
+  if (column.key === 'unlikely') {
+    const text = value.trim().toUpperCase();
+    return unlikelyValue(text === 'UNLIKELY TO COME' ? 'Y' : ['-', '—'].includes(text) ? '' : text);
+  }
   if (column.options) {
     const text = value.trim().toLocaleLowerCase().replaceAll('’', "'");
     const match = Object.entries(column.options).find(([key, label]) => key.toLowerCase() === text || label.toLowerCase() === text);
@@ -78,6 +83,7 @@ export class GuestSheet {
     if (!entry || entry.conflict) throw new Error('Review the changed row before editing it.');
     if (key === 'people' && value !== '') value = Number(value);
     if (key === 'is_child') value = childValue(value);
+    if (key === 'unlikely') value = unlikelyValue(value);
     if (value === entry.base[key]) delete entry.draft[key];
     else entry.draft[key] = value;
     entry.error = '';

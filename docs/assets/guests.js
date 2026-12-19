@@ -61,7 +61,7 @@ function renderTotals() {
     card.append(node('span', title), node('strong', count), node('small', caption));
     return card;
   });
-  cards[0].append(node('small', `${summary.adults} adults · ${summary.children} children · ${summary.childUnset} entries not marked (counted as adults)`));
+  cards[0].append(node('small', `${summary.adults} adults · ${summary.children} children · ${summary.childUnset} entries not marked (counted as adults)`), node('small', `${summary.unlikely} people flagged "don't think they'd show up" · ${summary.total - summary.unlikely} without them`));
   get('totals').replaceChildren(...cards);
   renderScenarios();
 }
@@ -138,6 +138,16 @@ function renderRows() {
       companion.append(checkbox, node('span', 'Include +1'));
       party.append(companion);
     }
+    const doubt = node('label', undefined, 'guest-companion guest-unlikely');
+    const doubtBox = node('input');
+    doubtBox.type = 'checkbox';
+    doubtBox.checked = row.unlikely === true;
+    doubtBox.disabled = busy;
+    doubtBox.dataset.control = 'unlikely';
+    doubtBox.setAttribute('aria-label', `Don't think ${row.name} would show up`);
+    doubtBox.addEventListener('change', () => saveQuickChange(row, { unlikely: doubtBox.checked }, 'unlikely'));
+    doubt.append(doubtBox, node('span', "Don't think they'd show up"));
+    party.append(doubt);
     const edit = node('button', 'Edit details', 'guest-edit-button');
     edit.type = 'button';
     edit.disabled = busy;
@@ -225,7 +235,7 @@ async function refresh() {
 async function saveQuickChange(row, changes, control) {
   if (busy) return;
   setBusy(true);
-  const field = Object.hasOwn(changes, 'name') ? 'name' : Object.hasOwn(changes, 'tier') ? 'priority' : 'plus-one';
+  const field = Object.hasOwn(changes, 'name') ? 'name' : Object.hasOwn(changes, 'tier') ? 'priority' : Object.hasOwn(changes, 'unlikely') ? 'attendance guess' : 'plus-one';
   status(`Saving ${field}…`);
   const run = epoch;
   try {
@@ -233,7 +243,7 @@ async function saveQuickChange(row, changes, control) {
     if (run !== epoch) return;
     rows = rows.map(item => item.id === saved.id ? saved : item);
     render();
-    status(field === 'name' ? `Saved name · ${saved.name}` : field === 'priority' ? `Saved · ${row.name} · ${tiers[saved.tier]}` : `Saved · ${row.name} · ${saved.people === 2 ? 'plus-one included' : 'no plus-one'}`);
+    status(field === 'name' ? `Saved name · ${saved.name}` : field === 'priority' ? `Saved · ${row.name} · ${tiers[saved.tier]}` : field === 'attendance guess' ? `Saved · ${row.name} · ${saved.unlikely ? "marked unlikely to show up" : "no longer marked unlikely"}` : `Saved · ${row.name} · ${saved.people === 2 ? 'plus-one included' : 'no plus-one'}`);
     return saved;
   } catch (error) {
     if (run !== epoch) return;
