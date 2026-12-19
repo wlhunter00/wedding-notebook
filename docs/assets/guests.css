@@ -65,6 +65,10 @@
 .guest-planner>p:not(.eyebrow) { font-size:13px; color:var(--text-muted); }
 .guest-scenario-inputs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; margin:24px 0; }
 .guest-scenarios { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.guest-distribution { grid-column:1 / -1; width:100%; border-collapse:collapse; font-size:14px; background:var(--surface); }
+.guest-distribution th, .guest-distribution td { padding:9px 10px; border:1px solid var(--border); text-align:right; }
+.guest-distribution th:first-child, .guest-distribution td:first-child { text-align:left; font-weight:600; }
+.guest-distribution tr:last-child td { font-weight:600; }
 .guest-scenarios article { min-width:0; padding:20px; border:1px solid var(--border); background:var(--surface); border-radius:var(--radius); }
 .guest-scenarios h3 { margin:0 0 12px; font-size:21px; }
 .guest-scenarios strong { font:29px Georgia,serif; }

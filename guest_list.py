@@ -79,14 +79,14 @@ BODY = '''
     <div id="guest-rows" class="guest-rows"></div>
     <section class="guest-planner" aria-labelledby="guest-planner-title">
       <p class="eyebrow">Make room for your people</p><h2 id="guest-planner-title">Try a headcount</h2>
-      <p>These scenarios use everyone in your list, not just the search results above. They are planning estimates, not invitations or confirmed attendance.</p>
+      <p>These scenarios use everyone in your list, not just the search results above. Each one first takes out the people you checked <strong>Don't think they'd show up</strong>, then applies the percentage to everyone left. They are planning estimates, not invitations or confirmed attendance.</p>
       <div class="guest-scenario-inputs">
-        <label>Attendance assumption (%)<input id="guest-rate" type="number" min="0" max="100" step="1" value="85"></label>
+        <label>Of the likely guests, % who come<input id="guest-rate" type="number" min="0" max="100" step="1" value="85"></label>
         <label>Count the two of you<input id="guest-couple" type="number" min="0" max="2" step="1" value="2"></label>
         <label>Venue capacity to explore<input id="guest-capacity" type="number" min="1" max="2000" step="1" value="150"></label>
       </div>
       <div id="guest-scenarios" class="guest-scenarios"></div>
-      <p class="guest-caption">The percentage is a what-if assumption, not a prediction. Check the full invited count against capacity; don't rely on declines. Venue capacity still needs a confirmed seated-dinner-and-dancing plan.</p>
+      <p class="guest-caption">The flags and the percentage are what-if guesses, not predictions. Check the full invited count against capacity; don't rely on declines. Venue capacity still needs a confirmed seated-dinner-and-dancing plan.</p>
       <a href="/shortlist/">Compare venues and their capacity notes →</a>
     </section>
   </div>

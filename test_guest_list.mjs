@@ -190,3 +190,10 @@ test('the unlikely-to-show flag is validated and counted separately from priorit
   assert.equal(summary.unlikely, 2);
   assert.equal(summary.counts.A.people, 3);
 });
+
+test('scenarios remove flagged guests first, then apply the attendance percentage', () => {
+  const rows = [guest({ tier: 'A', people: 10 }), guest({ tier: 'A', people: 4, unlikely: true }), guest({ tier: 'B', people: 2, unlikely: true }), guest({ tier: '', people: 1 })];
+  const result = headcounts(rows, 80, 2, 150).scenarios;
+  assert.deepEqual(result.map(row => [row.invited, row.unlikely, row.likely, row.expected]), [[16, 4, 12, 10], [18, 6, 12, 10], [18, 6, 12, 10], [19, 6, 13, 11]]);
+  assert.equal(result[0].remaining, 134);
+});
