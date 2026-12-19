@@ -103,7 +103,7 @@ export function filteredGuests(rows, filters) {
 
 export function headcounts(rows, rate = 85, couple = 2, capacity = 150) {
   if (![rate, couple, capacity].every(Number.isFinite) || rate < 0 || rate > 100 || !Number.isInteger(couple) || couple < 0 || couple > 2 || !Number.isInteger(capacity) || capacity < 1) throw new Error("Check the headcount assumptions.");
-  const counts = Object.fromEntries(Object.keys(tiers).map(tier => [tier, { names: 0, people: 0 }]));
+  const counts = Object.fromEntries(Object.keys(tiers).map(tier => [tier, { names: 0, people: 0, unlikely: 0 }]));
   const active = rows.filter(row => !row.archived);
   let children = 0, childUnset = 0, unlikely = 0;
   for (const row of active) {
@@ -112,14 +112,19 @@ export function headcounts(rows, rate = 85, couple = 2, capacity = 150) {
     counts[row.tier].people += Number(row.people);
     if (row.is_child === true) children += Number(row.people);
     if (row.is_child == null) childUnset += 1;
-    if (row.unlikely === true) unlikely += Number(row.people);
+    if (row.unlikely === true) { unlikely += Number(row.people); counts[row.tier].unlikely += Number(row.people); }
   }
   const total = Object.values(counts).reduce((sum, item) => sum + item.people, 0);
+  // Flagged "don't think they'd show up" people come out first; the percentage applies to who is left.
   const scenarios = [
-    ["A only", counts.A.people],
-    ["A + B", counts.A.people + counts.B.people],
-    ["A + B + C", counts.A.people + counts.B.people + counts.C.people],
-    ["Everyone, including unassigned", total],
-  ].map(([label, people]) => ({ label, invited: people + couple, expected: Math.round(people * rate / 100) + couple, remaining: capacity - people - couple }));
+    ["A only", ["A"]],
+    ["A + B", ["A", "B"]],
+    ["A + B + C", ["A", "B", "C"]],
+    ["Everyone, including unassigned", Object.keys(counts)],
+  ].map(([label, keys]) => {
+    const people = keys.reduce((sum, key) => sum + counts[key].people, 0);
+    const flagged = keys.reduce((sum, key) => sum + counts[key].unlikely, 0);
+    return { label, invited: people + couple, unlikely: flagged, likely: people - flagged + couple, expected: Math.round((people - flagged) * rate / 100) + couple, remaining: capacity - people - couple };
+  });
   return { counts, total, names: active.length, adults: total - children, children, childUnset, unlikely, scenarios };
 }

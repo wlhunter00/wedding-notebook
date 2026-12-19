@@ -40,11 +40,25 @@ function renderScenarios() {
       card.append(node('h3', item.label));
       const invited = node('p');
       invited.append(node('strong', item.invited), document.createTextNode(' people invited, including you'));
-      card.append(invited, node('p', `About ${item.expected} attending at this assumption`));
+      const rate = Number(get('rate').value);
+      card.append(invited,
+        node('p', `− ${item.unlikely} you don't think would show up = ${item.likely} likely`),
+        node('p', `About ${item.expected} attending if ${rate}% of the likely guests come`));
       card.append(node('p', item.remaining >= 0 ? `${item.remaining} places left if everyone comes` : `${-item.remaining} over capacity if everyone comes`, item.remaining >= 0 ? 'guest-fit' : 'guest-over'));
       return card;
     });
-    output.replaceChildren(...cards);
+    const table = node('table', undefined, 'guest-distribution');
+    const head = node('tr');
+    for (const label of ['Priority', 'People', "Don't think they'd show up", 'Likely to come']) head.append(node('th', label));
+    table.append(head);
+    const lines = Object.entries(summary.counts).filter(([key, item]) => key || item.people).map(([key, item]) => [key || 'Unassigned', item.people, item.unlikely]);
+    lines.push(['Total', summary.total, summary.unlikely]);
+    for (const [label, people, flagged] of lines) {
+      const line = node('tr');
+      for (const value of [label, people, flagged, people - flagged]) line.append(node('td', value));
+      table.append(line);
+    }
+    output.replaceChildren(table, ...cards);
   } catch (error) { output.replaceChildren(node('p', error.message, 'guest-over')); }
 }
 
